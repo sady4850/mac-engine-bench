@@ -1,13 +1,14 @@
 {
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
-  "versions": "Splash 1.7.7-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp 1.1.1 · Strata 0.1.77 · Kapitsa 0.2.45",
-  "note": "8-9 Dec 2026, macOS 27.2.1, on AC. Medians of 3 requests, 256 tokens out, temperature 0, thinking off. Speed only.",
+  "date": "Measured 8-9 Dec 2026",
+  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp 1.1.1 · Strata 0.1.77 · Kapitsa 0.2.45",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "rows": [
     {
       "engine": "Splash",
-      "detail": "UD-IQ4_XS GGUF, DFlash2 draft",
-      "file": "splash.json"
+      "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
+      "file": "splash_180_inco.json"
     },
     {
       "engine": "uzu",

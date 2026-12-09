@@ -59,6 +59,8 @@ def main(folder):
     y = PAD + 36
     out.append(text(PAD, y, spec["title"], "t1", 36, weight=600))
     out.append(text(PAD, y + 40, spec["subtitle"], "t2", 24))
+    if spec.get("date"):
+        out.append(text(W - PAD, y, spec["date"], "t1", 24, "end"))
     y += 80
     out.append(f'<line class="rule" x1="0" x2="{W}" y1="{y}" y2="{y}"/>')
     y += 92

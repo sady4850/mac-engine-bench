@@ -12,7 +12,7 @@ Temperature 0, thinking off, 256 tokens out.
 
 | Engine | Weights | Draft | Prefill ~770 | Prefill ~5,880 | Decode code | Decode prose |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Splash (splash-m1 1.7.7-m1) | UD-IQ4_XS GGUF | DFlash2 | **478** | **463** | **93.7** | **48.8** |
+| Splash (splash-m1 1.8.0-m1) | UD-IQ4_XS GGUF | DFlash2 (Inco) | **460** | **460** | **94.2** | **49.7** |
 | uzu (mirai CLI 0.7.11) | Mirai-M (4-bit) | own speculator | 338 | 340 | 80.5 | 37.5 |
 | oMLX 0.8.6rc1, FP16 activations | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 366 | 413 | 67.0 | 45.6 |
 | oMLX 0.8.6rc1 | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 300 | 326 | 60.1 | 38.7 |
@@ -28,7 +28,7 @@ of one verify pass, the second is how well the draft guesses:
 
 | Engine, draft | Tokens per cycle, code / prose | Cycles per second |
 | --- | --- | ---: |
-| Splash, DFlash2 (16-row block) | ~5.8 / ~3 | ~16 |
+| Splash, Inco DFlash2 (16-row block) | 6.1-6.2 / 2.9 | 15-17 |
 | uzu Mirai-M, own speculator | 5.6-5.8 / 2.6 | ~14.4 |
 | uzu Mirai-S, own speculator | 5.6-5.7 / 2.3-2.5 | ~8.0 |
 | oMLX, DFlash2, block 4, adaptive (default) | 3.3-3.4 / 1.9 | ~18-20 |
@@ -52,7 +52,7 @@ The same 256-token answers after a 29.3K-token Wikipedia text, 2 repetitions:
 
 | Engine | Cold prefill | Decode code | Decode prose |
 | --- | ---: | --- | --- |
-| Splash | 415 | 84.0 / 87.0 | 38.2 / 39.5 |
+| Splash | 415 | 83.7 / 81.5 | 40.8 / 39.4 |
 | uzu, Mirai-M | 349-359 | 74.8 / 75.7 | 35.8 / 33.2 |
 | uzu, Mirai-S | 301-311 | 43.0 / 40.6 | 20.8 / 19.6 |
 | llama.cpp, DFlash2, 3 tokens | 288-289 | 33.8 / 35.5 | 25.2 / 24.5 |
@@ -64,7 +64,7 @@ The same 256-token answers after a 29.3K-token Wikipedia text, 2 repetitions:
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
 document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
-cache did not take it); Splash reused it once of two.
+cache did not take it); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again).
 
 ### What stands out
 
@@ -72,17 +72,29 @@ cache did not take it); Splash reused it once of two.
   as well as DFlash2 on code, and llama.cpp's verify pass costs about 2.3 single steps for 4 rows and
   3.4 for 8, so on llama.cpp a draft barely pays (code +21% at best) and prose is faster without one.
 - uzu with Mirai-M is the closest, and the gap shrinks with a long document: at 29K, Splash leads
-  by about 1.13x on decode and 1.17x on prefill.
+  by about 1.1x on decode and 1.17x on prefill.
 - The MTP setups (Kapitsa, Strata, llama.cpp with MTP) all land at 28-35 tok/s: an MTP head drafts 2-3
   tokens, so 2-2.8 tokens per cycle at ~12-14 cycles per second. Kapitsa's KFlash tree has only the MTP
   head's candidates to work with here: it takes no block drafter for Qwen4.
 - oMLX has the cheapest verify cycle here (18-21 per second) but drafts short: its default block of 4
-  verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~5.8. A block of 8
+  verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~6. A block of 8
   does not help on this Mac: its adaptive controller still verifies 3-4 rows, and verifying all 8 halves
   the cycles per second (code 52.4, prose 24.9).
 - FP16 activations (oMLX's opt-in `activation_fp16_enabled`) add 22-27% to prefill and 11-18% to decode.
   M1 and M2 have no native bfloat16 arithmetic, so a bf16 forward is emulated. The table keeps both rows
   because the option is off by default; nothing here checks whether FP16 changes answer quality.
+- Splash's own update did not move it much here. 1.8.0-m1 brought faster Qwen4 decode and Inco's DFlash2
+  draft (fine-tuned from RadixArk's on long contexts) as the default. On this Mac the engine change alone is
+  within run-to-run noise, and the new draft adds about 3% on code and 4% on prose from tokens per cycle
+  (prose in both runs, code only in the pooled median). The 1.8.0-m1 rows are medians of 6 requests from two
+  server starts each, run in the order Inco, RadixArk, RadixArk, Inco:
+
+  | Splash | Draft | Prefill ~770 / ~5,880 | Decode code | Decode prose |
+  | --- | --- | --- | ---: | ---: |
+  | 1.7.7-m1 | RadixArk @cb9d9b2 (its default) | 478 / 463 | 93.7 | 48.8 |
+  | 1.8.0-m1 | RadixArk @cb9d9b2 | 444 / 457 | 91.5 | 47.9 |
+  | 1.8.0-m1 | Inco @c5a9152 (its default) | 460 / 460 | 94.2 | 49.7 |
+
 - Mirai-S decodes at about half Mirai-M's speed with the same acceptance: on M1 a trellis-coded
   weight costs more to decode than a 4-bit one, so each verify cycle takes ~1.8x longer.
 - No measurable battery effect: the Mirai-M and llama.cpp runs were repeated on AC after a first set
@@ -95,7 +107,7 @@ temperature 0, thinking off, the same prompts.
 
 | Engine | Files | Server |
 | --- | --- | --- |
-| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118, draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2 | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --draft-model RadixArk/Qwen4-35B-A3B-Dflash2 --draft-revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7 --language-only --max-memory 24G --max-context 131072`; request `reasoning_effort: none` |
+| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118 (the main branch has a newer first part since 7 December), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152, 1.8.0-m1's default (1.7.7-m1 rows: `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2) | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --revision 85a51187d937d87d799be9a10fa30732ee31432c --language-only --max-memory 24G --max-context 131072`, plus `--draft-model <draft> --draft-revision <rev>` to pin a draft; request `reasoning_effort: none`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings` |
 | uzu | `trymirai/Qwen4-35B-A3B-M` @7822ea7a and `trymirai/Qwen4-35B-A3B-S` @91e7a5a, the revisions mirai 0.7.11 pins | `mirai server --model trymirai/Qwen4-35B-A3B-M --port 8090`; request `reasoning_effort: disabled`; tokens per cycle from `usage.spec_verify_ct` |
 | llama.cpp | the same UD-IQ4_XS GGUF; the same RadixArk draft converted to GGUF Q8_0 ([how](../../README.md#llamacpp-converting-a-dflash2-draft)) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` or `--spec-type draft-mtp --spec-draft-n-max 3`; request `reasoning_effort: none` |
 | Strata | the same UD-IQ4_XS GGUF, imported into Strata's own pack; MTP sidecar `Qwen4-35B-A3B-MTP.strata` (sha256 a88c15d2...) | 128K context, all 10,240 experts in its arena, `--mtp rt --spec 3`; request `reasoning_effort: off` |
@@ -114,8 +126,9 @@ SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load. Splash, Str
 - Different drafts: DFlash2 on Splash, llama.cpp and oMLX, Mirai's speculator on uzu, MTP on Strata and Kapitsa.
   An MTP head drafts 2-3 tokens, a DFlash2 block up to 7-15: on code that caps MTP at about half DFlash2's tokens per cycle.
 - Mirai-S is the revision mirai 0.7.11 pins; the repository has newer weights since.
-- One run of each setup. At temperature 0 Splash does not always repeat its text between
-  server starts, so one prompt's tokens per cycle can move by about 5%.
+- One run of each setup. At temperature 0 Splash 1.7.7-m1 did not always repeat its text between
+  server starts, so one prompt's tokens per cycle could move by about 5% (1.8.0-m1 fixes a race on
+  M1/M2 that made Qwen4's output vary, paperniuk/splash#145; not re-checked here).
 - Some engines' fastest paths need newer GPUs (uzu's persistent MoE kernel is for M3 and later).
   This is what an M1 owner gets today, not what each engine does at its best.
 - This is speed only. Nothing here measures answer quality.

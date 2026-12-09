@@ -1,0 +1,898 @@
+{
+ "label": "Splash 1.8.0-m1 Inco, 2 server starts",
+ "url": "http://127.0.0.1:8000/v1/chat/completions",
+ "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+ "extra": {
+  "reasoning_effort": "none"
+ },
+ "rows": [
+  {
+   "prompt_tokens": 773,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.6780834590317681,
+   "wall_s": 1.6782309590489604,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 773,
+    "prompt_ms": 1675.167,
+    "prompt_per_second": 461.44653040562525,
+    "predicted_n": 1,
+    "predicted_ms": 0.027,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 773,
+    "completion_tokens": 1,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 774,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.7397557919612154,
+   "wall_s": 1.7398401249665767,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 774,
+    "prompt_ms": 1736.301,
+    "prompt_per_second": 445.775242887034,
+    "predicted_n": 1,
+    "predicted_ms": 0.03,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 774,
+    "completion_tokens": 1,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 773,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.742219749954529,
+   "wall_s": 1.7422872500028461,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 773,
+    "prompt_ms": 1738.754,
+    "prompt_per_second": 444.57122744217986,
+    "predicted_n": 1,
+    "predicted_ms": 0.024,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 773,
+    "completion_tokens": 1,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 5882,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.791598874959163,
+   "wall_s": 12.791856416966766,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5882,
+    "prompt_ms": 12781.919,
+    "prompt_per_second": 460.1812920266511,
+    "predicted_n": 1,
+    "predicted_ms": 0.068,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5882,
+    "completion_tokens": 1,
+    "total_tokens": 5883,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "bench",
+   "group": "prefill 8K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 5881,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.841748541977722,
+   "wall_s": 12.84187991701765,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5881,
+    "prompt_ms": 12828.485,
+    "prompt_per_second": 458.43293264949057,
+    "predicted_n": 1,
+    "predicted_ms": 0.024,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5881,
+    "completion_tokens": 1,
+    "total_tokens": 5882,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "The",
+   "group": "prefill 8K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 5879,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.787025041005109,
+   "wall_s": 12.787182250001933,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5879,
+    "prompt_ms": 12776.415,
+    "prompt_per_second": 460.1447276094272,
+    "predicted_n": 1,
+    "predicted_ms": 0.028,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5879,
+    "completion_tokens": 1,
+    "total_tokens": 5880,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "The",
+   "group": "prefill 8K",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.26610337500460446,
+   "wall_s": 2.912758041988127,
+   "decode_tok_s": 96.35396287224634,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 262.033,
+    "prompt_per_second": 53.428384974411614,
+    "predicted_n": 256,
+    "predicted_ms": 2646.094,
+    "predicted_per_second": 96.36845856571989,
+    "cache_n": 352,
+    "draft_n": 303,
+    "draft_n_accepted": 215
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupBySiteAndSummarize(\n  entries: DataEntry[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");\n  }\n",
+   "group": "code",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.09591091697802767,
+   "wall_s": 2.8312215839978307,
+   "decode_tok_s": 93.23388589708658,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 92.161,
+    "prompt_per_second": 151.90807391412852,
+    "predicted_n": 256,
+    "predicted_ms": 2734.671,
+    "predicted_per_second": 93.24704873090768,
+    "cache_n": 352,
+    "draft_n": 312,
+    "draft_n_accepted": 214
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSitesByMinimumCount(\n  entries: DataEntry[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");\n  }",
+   "group": "code",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.09897616697708145,
+   "wall_s": 2.7720582089968957,
+   "decode_tok_s": 95.39979684245924,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 95.076,
+    "prompt_per_second": 147.25062055618665,
+    "predicted_n": 256,
+    "predicted_ms": 2672.47,
+    "predicted_per_second": 95.41734799642279,
+    "cache_n": 352,
+    "draft_n": 294,
+    "draft_n_accepted": 215
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupBySiteAndSummarize(\n  entries: DataEntry[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");\n  }\n",
+   "group": "code",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.08726262499112636,
+   "wall_s": 5.399085125012789,
+   "decode_tok_s": 48.0072315832839,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 82.838,
+    "prompt_per_second": 132.7892995968034,
+    "predicted_n": 256,
+    "predicted_ms": 5311.401,
+    "predicted_per_second": 48.00993184284147,
+    "cache_n": 32,
+    "draft_n": 583,
+    "draft_n_accepted": 168
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two different keys produce the same index, a collision occurs, and the hash",
+   "group": "prose",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.09187891596229747,
+   "wall_s": 5.233868165989406,
+   "decode_tok_s": 49.593490578843266,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 87.662,
+    "prompt_per_second": 125.48196481942004,
+    "predicted_n": 256,
+    "predicted_ms": 5141.625,
+    "predicted_per_second": 49.59521552038509,
+    "cache_n": 32,
+    "draft_n": 562,
+    "draft_n_accepted": 168
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two different keys produce the same index, a collision occurs, and the hash",
+   "group": "prose",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.0838242499739863,
+   "wall_s": 5.166228833957575,
+   "decode_tok_s": 50.174167896789,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 80.458,
+    "prompt_per_second": 136.7172934947426,
+    "predicted_n": 256,
+    "predicted_ms": 5081.978,
+    "predicted_per_second": 50.17731284944563,
+    "cache_n": 32,
+    "draft_n": 539,
+    "draft_n_accepted": 170
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two distinct keys produce the same index, a collision occurs, and the hash ",
+   "group": "prose",
+   "run": 1
+  },
+  {
+   "prompt_tokens": 773,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.6422892920090817,
+   "wall_s": 1.6423570420010947,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 773,
+    "prompt_ms": 1639.409,
+    "prompt_per_second": 471.51138001560315,
+    "predicted_n": 1,
+    "predicted_ms": 0.026,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 773,
+    "completion_tokens": 1,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 775,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.6868550829822198,
+   "wall_s": 1.6869288749876432,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 775,
+    "prompt_ms": 1684.048,
+    "prompt_per_second": 460.2006593636286,
+    "predicted_n": 1,
+    "predicted_ms": 0.028,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 1,
+    "total_tokens": 776,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 774,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.6349903339869343,
+   "wall_s": 1.635052125027869,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 774,
+    "prompt_ms": 1631.916,
+    "prompt_per_second": 474.2891178222409,
+    "predicted_n": 1,
+    "predicted_ms": 0.026,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 774,
+    "completion_tokens": 1,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 1K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 5881,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.811905374983326,
+   "wall_s": 12.812123709009029,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5881,
+    "prompt_ms": 12802.568,
+    "prompt_per_second": 459.36096570625523,
+    "predicted_n": 1,
+    "predicted_ms": 0.022,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5881,
+    "completion_tokens": 1,
+    "total_tokens": 5882,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 8K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 5879,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.733304291032255,
+   "wall_s": 12.733457333000842,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5879,
+    "prompt_ms": 12723.372,
+    "prompt_per_second": 462.0630442936039,
+    "predicted_n": 1,
+    "predicted_ms": 0.023,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5879,
+    "completion_tokens": 1,
+    "total_tokens": 5880,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "It",
+   "group": "prefill 8K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 5881,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.70990899996832,
+   "wall_s": 12.710043957980815,
+   "decode_tok_s": null,
+   "server_timings": {
+    "prompt_n": 5881,
+    "prompt_ms": 12700.303,
+    "prompt_per_second": 463.05981833661764,
+    "predicted_n": 1,
+    "predicted_ms": 0.027,
+    "predicted_per_second": 0.0,
+    "cache_n": 0
+   },
+   "usage": {
+    "prompt_tokens": 5881,
+    "completion_tokens": 1,
+    "total_tokens": 5882,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false,
+     "reuse_end": "nothing_matched",
+     "reuse_end_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "#",
+   "group": "prefill 8K",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.19872379198204726,
+   "wall_s": 3.0361508339992724,
+   "decode_tok_s": 89.87778472686645,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 194.519,
+    "prompt_per_second": 71.9724037240578,
+    "predicted_n": 256,
+    "predicted_ms": 2836.54,
+    "predicted_per_second": 89.89825632636945,
+    "cache_n": 352,
+    "draft_n": 302,
+    "draft_n_accepted": 214
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupBySiteAndSummarize(\n  entries: DataEntry[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");\n  }\n",
+   "group": "code",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.1024195840000175,
+   "wall_s": 2.783655083971098,
+   "decode_tok_s": 95.11166599147073,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 98.303,
+    "prompt_per_second": 142.41681332207563,
+    "predicted_n": 256,
+    "predicted_ms": 2681.115,
+    "predicted_per_second": 95.10968384422154,
+    "cache_n": 352,
+    "draft_n": 291,
+    "draft_n_accepted": 215
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupBySite(\n  entries: DataEntry[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");\n  }\n  if (typeof",
+   "group": "code",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 352,
+   "ttft_s": 0.09422008297406137,
+   "wall_s": 2.919057541002985,
+   "decode_tok_s": 90.27255939660569,
+   "server_timings": {
+    "prompt_n": 366,
+    "prompt_ms": 90.194,
+    "prompt_per_second": 155.22096813535268,
+    "predicted_n": 256,
+    "predicted_ms": 2824.374,
+    "predicted_per_second": 90.28549335180115,
+    "cache_n": 352,
+    "draft_n": 315,
+    "draft_n_accepted": 211
+   },
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+     "cached_tokens": 352,
+     "prefix_tokens": 352,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 352
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface DataEntry {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSitesByMinimumEntries(\n  entries: DataEntry[],\n  minimumEntries: number\n): SiteSummary[] {\n  if (!Array.isArray(entries)) {\n    throw new TypeError(\"entries must be an array\");",
+   "group": "code",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.09230550000211224,
+   "wall_s": 5.223784749978222,
+   "decode_tok_s": 49.69379770271941,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 79.371,
+    "prompt_per_second": 138.58966121127364,
+    "predicted_n": 256,
+    "predicted_ms": 5131.017,
+    "predicted_per_second": 49.69774997822069,
+    "cache_n": 32,
+    "draft_n": 576,
+    "draft_n_accepted": 169
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "disk",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two different keys produce the same index, a collision occurs, and the hash",
+   "group": "prose",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.0839876250247471,
+   "wall_s": 4.902626458031591,
+   "decode_tok_s": 52.92121473505274,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 80.569,
+    "prompt_per_second": 136.52893792898013,
+    "predicted_n": 256,
+    "predicted_ms": 4818.059,
+    "predicted_per_second": 52.925877412460075,
+    "cache_n": 32,
+    "draft_n": 528,
+    "draft_n_accepted": 173
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two different keys produce the same index, a collision occurs, and the hash",
+   "group": "prose",
+   "run": 2
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 32,
+   "ttft_s": 0.08534624997992069,
+   "wall_s": 5.207913082966115,
+   "decode_tok_s": 49.78122899028773,
+   "server_timings": {
+    "prompt_n": 43,
+    "prompt_ms": 81.59,
+    "prompt_per_second": 134.82044368182375,
+    "predicted_n": 256,
+    "predicted_ms": 5122.003,
+    "predicted_per_second": 49.785210980938515,
+    "cache_n": 32,
+    "draft_n": 553,
+    "draft_n_accepted": 168
+   },
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false,
+     "reuse_end": "prefix_end",
+     "reuse_end_tokens": 32
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "text": "A hash map stores key-value pairs by converting the key into a numeric index through a hash function, which determines where the data lives in an underlying array. Ideally, every key maps to a unique slot, but this is impossible in practice because the number of possible keys far exceeds the number of available slots. When two different keys produce the same index, a collision occurs, and the hash",
+   "group": "prose",
+   "run": 2
+  }
+ ]
+}
