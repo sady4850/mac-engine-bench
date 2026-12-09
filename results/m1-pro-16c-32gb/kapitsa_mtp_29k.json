@@ -1,0 +1,114 @@
+{
+ "label": "kapitsa",
+ "model": "nace-ai/Qwen4-35B-A3B-MLX-4bit",
+ "rows": [
+  {
+   "prompt_tokens": 29454,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 128.50513579096878,
+   "wall_s": 137.20994054101175,
+   "decode_tok_s": 29.313656229596965,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29454,
+    "completion_tokens": 256,
+    "total_tokens": 29710,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "kapitsa": {
+     "prefill_ms": 128227.7,
+     "kflash": {
+      "source": "MTP",
+      "cycles": 99
+     }
+    }
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  observationCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByDay(\n  dataPoints: DataPoint[],\n  minimumObservations: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new Typ",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29131,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 128.8227009580005,
+   "wall_s": 139.36710074997973,
+   "decode_tok_s": 24.194166630644453,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29131,
+    "completion_tokens": 256,
+    "total_tokens": 29387,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "kapitsa": {
+     "prefill_ms": 128511.8,
+     "kflash": {
+      "source": "MTP",
+      "cycles": 124
+     }
+    }
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Ideally every key maps to a unique slot, but in practice different keys often produce the same index. This is called a collision, and since the hash function is deterministic, collisions are inevitable whenever the number of possible keys exceeds the number ",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29454,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 122.94316816702485,
+   "wall_s": 130.15311720903264,
+   "decode_tok_s": 35.391904214508756,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29454,
+    "completion_tokens": 256,
+    "total_tokens": 29710,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "kapitsa": {
+     "prefill_ms": 122659.8,
+     "kflash": {
+      "source": "MTP",
+      "cycles": 101
+     }
+    }
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByDay(\n  dataPoints: DataPoint[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29131,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 109.16941529198084,
+   "wall_s": 117.71805370901711,
+   "decode_tok_s": 29.84168037823503,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29131,
+    "completion_tokens": 256,
+    "total_tokens": 29387,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "kapitsa": {
+     "prefill_ms": 108926.5,
+     "kflash": {
+      "source": "MTP",
+      "cycles": 122
+     }
+    }
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Ideally every key maps to a unique slot, but since the number of possible keys usually exceeds the number of available slots, two different keys can produce the same index. This is a collision, and every hash map must have a strategy for resolving it.\n\nThe t",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}

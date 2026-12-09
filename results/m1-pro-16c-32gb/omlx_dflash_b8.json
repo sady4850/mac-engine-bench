@@ -1,0 +1,382 @@
+{
+ "label": "oMLX 0.8.6rc1 DFlash2 block 8",
+ "url": "http://127.0.0.1:8093/v1/chat/completions",
+ "model": "Qwen4-35B-A3B-4bit-text",
+ "extra": {
+  "reasoning_effort": "none"
+ },
+ "rows": [
+  {
+   "prompt_tokens": 772,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 2.538506790995598,
+   "wall_s": 2.5391651659738272,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 772,
+    "completion_tokens": 1,
+    "total_tokens": 773,
+    "input_tokens": 772,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 2.52,
+    "time_to_first_visible_token": 2.53,
+    "total_time": 2.53,
+    "prompt_eval_duration": 2.52,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 306.06,
+    "generation_tokens_per_second": 88.43
+   },
+   "text": "#",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 774,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 2.6082671669428237,
+   "wall_s": 2.609076999942772,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 774,
+    "completion_tokens": 1,
+    "total_tokens": 775,
+    "input_tokens": 774,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 2.59,
+    "time_to_first_visible_token": 2.6,
+    "total_time": 2.6,
+    "prompt_eval_duration": 2.59,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 298.39,
+    "generation_tokens_per_second": 93.32
+   },
+   "text": "#",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 771,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 2.5797945829690434,
+   "wall_s": 2.5804905419936404,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 771,
+    "completion_tokens": 1,
+    "total_tokens": 772,
+    "input_tokens": 771,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 2.57,
+    "time_to_first_visible_token": 2.58,
+    "total_time": 2.58,
+    "prompt_eval_duration": 2.57,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 300.24,
+    "generation_tokens_per_second": 119.72
+   },
+   "text": "#",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 5883,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 17.95575533399824,
+   "wall_s": 17.956371041946113,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5883,
+    "completion_tokens": 1,
+    "total_tokens": 5884,
+    "input_tokens": 5883,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 17.93,
+    "time_to_first_visible_token": 17.95,
+    "total_time": 17.95,
+    "prompt_eval_duration": 17.93,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 328.09,
+    "generation_tokens_per_second": 68.48
+   },
+   "text": "The",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 5880,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 17.97170841699699,
+   "wall_s": 17.972454666974954,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5880,
+    "completion_tokens": 1,
+    "total_tokens": 5881,
+    "input_tokens": 5880,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 17.95,
+    "time_to_first_visible_token": 17.96,
+    "total_time": 17.96,
+    "prompt_eval_duration": 17.95,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 327.61,
+    "generation_tokens_per_second": 72.18
+   },
+   "text": "**",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 5879,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 17.696949290984776,
+   "wall_s": 17.697660082951188,
+   "decode_tok_s": null,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5879,
+    "completion_tokens": 1,
+    "total_tokens": 5880,
+    "input_tokens": 5879,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 17.67,
+    "time_to_first_visible_token": 17.69,
+    "total_time": 17.69,
+    "prompt_eval_duration": 17.67,
+    "generation_duration": 0.01,
+    "prompt_tokens_per_second": 332.66,
+    "generation_tokens_per_second": 71.71
+   },
+   "text": "bench",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.2315274159773253,
+   "wall_s": 4.775014290993568,
+   "decode_tok_s": 56.13519732982598,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.23,
+    "time_to_first_visible_token": 0.23,
+    "total_time": 4.77,
+    "prompt_eval_duration": 0.23,
+    "generation_duration": 4.54,
+    "prompt_tokens_per_second": 22.08,
+    "generation_tokens_per_second": 56.34
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n ",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.1142596669960767,
+   "wall_s": 4.656745749991387,
+   "decode_tok_s": 56.15082104040526,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.11,
+    "time_to_first_visible_token": 0.11,
+    "total_time": 4.65,
+    "prompt_eval_duration": 0.11,
+    "generation_duration": 4.54,
+    "prompt_tokens_per_second": 46.04,
+    "generation_tokens_per_second": 56.36
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n ",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.1242196669918485,
+   "wall_s": 4.672128167003393,
+   "decode_tok_s": 56.080755187322,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.12,
+    "time_to_first_visible_token": 0.12,
+    "total_time": 4.67,
+    "prompt_eval_duration": 0.12,
+    "generation_duration": 4.55,
+    "prompt_tokens_per_second": 42.4,
+    "generation_tokens_per_second": 56.29
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n ",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.11782008298905566,
+   "wall_s": 6.671606292016804,
+   "decode_tok_s": 38.91331564688088,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.11,
+    "time_to_first_visible_token": 0.11,
+    "total_time": 6.67,
+    "prompt_eval_duration": 0.11,
+    "generation_duration": 6.55,
+    "prompt_tokens_per_second": 44.23,
+    "generation_tokens_per_second": 39.06
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array, placing each value at the slot corresponding to its key. Problems arise when two different keys produce the same index. This is called a collision, and it is inevitable once enough keys are inserted.\n\nThe most common strategy for resolving collisions is called separate chaining. Here, each slot",
+   "group": "prose"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.11118837498361245,
+   "wall_s": 6.79871154204011,
+   "decode_tok_s": 38.13475272331096,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.11,
+    "time_to_first_visible_token": 0.11,
+    "total_time": 6.79,
+    "prompt_eval_duration": 0.11,
+    "generation_duration": 6.69,
+    "prompt_tokens_per_second": 46.79,
+    "generation_tokens_per_second": 38.28
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array, placing each value at the slot corresponding to its key. Problems arise when two different keys produce the same index. This is called a collision, and it is inevitable once enough keys are inserted.\n\nThe most common strategy for resolving collisions is called separate chaining. Here, each slot",
+   "group": "prose"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.10800070798723027,
+   "wall_s": 6.498318166995887,
+   "decode_tok_s": 39.90920603018862,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.1,
+    "time_to_first_visible_token": 0.1,
+    "total_time": 6.49,
+    "prompt_eval_duration": 0.1,
+    "generation_duration": 6.39,
+    "prompt_tokens_per_second": 48.18,
+    "generation_tokens_per_second": 40.06
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array, placing each value at the slot corresponding to its key. Problems arise when two different keys produce the same index. This is called a collision, and it is inevitable once enough keys are inserted.\n\nThe most common strategy for resolving collisions is called separate chaining. Here, each slot",
+   "group": "prose"
+  }
+ ]
+}

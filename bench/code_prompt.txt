@@ -1,0 +1,42 @@
+Rewrite this TypeScript function with clearer names and add input validation. Answer only with code.
+
+function group(a: { day: string; site: string; value: number }[], n: number) {
+  const m = new Map<string, number[]>();
+  const d = new Map<string, Set<string>>();
+  for (const x of a) {
+    const k = x.site;
+    let v = m.get(k);
+    if (!v) {
+      v = [];
+      m.set(k, v);
+    }
+    v.push(x.value);
+    let s = d.get(k);
+    if (!s) {
+      s = new Set();
+      d.set(k, s);
+    }
+    s.add(x.day);
+  }
+  const r = [];
+  for (const [k, v] of m) {
+    if (v.length < n) continue;
+    let t = 0;
+    let lo = v[0];
+    let hi = v[0];
+    for (const x of v) {
+      t += x;
+      if (x < lo) lo = x;
+      if (x > hi) hi = x;
+    }
+    r.push({
+      site: k,
+      days: d.get(k)!.size,
+      count: v.length,
+      mean: t / v.length,
+      low: lo,
+      high: hi,
+    });
+  }
+  return r.sort((x, y) => y.mean - x.mean);
+}

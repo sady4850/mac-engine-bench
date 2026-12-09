@@ -1,0 +1,121 @@
+# M1 Pro, 16-core GPU, 32 GB
+
+Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026.
+`python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files here.
+
+## Results
+
+![Decode and prefill speed of each engine on this Mac](chart.svg)
+
+Prefill in prompt tokens per second, decode in generated tokens per second, medians of 3 requests.
+Temperature 0, thinking off, 256 tokens out.
+
+| Engine | Weights | Draft | Prefill ~770 | Prefill ~5,880 | Decode code | Decode prose |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Splash (splash-m1 1.7.7-m1) | UD-IQ4_XS GGUF | DFlash2 | **478** | **463** | **93.7** | **48.8** |
+| uzu (mirai CLI 0.7.11) | Mirai-M (4-bit) | own speculator | 338 | 340 | 80.5 | 37.5 |
+| oMLX 0.8.6rc1, FP16 activations | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 366 | 413 | 67.0 | 45.6 |
+| oMLX 0.8.6rc1 | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 300 | 326 | 60.1 | 38.7 |
+| uzu (mirai CLI 0.7.11) | Mirai-S (trellis) | own speculator | 270 | 294 | 45.5 | 19.0 |
+| llama.cpp 1.1.1 | UD-IQ4_XS GGUF | DFlash2, 3 tokens | 334 | 276 | 37.2 | 27.3 |
+| llama.cpp 1.1.1 | UD-IQ4_XS GGUF | none | 347 | 318 | 30.8 | 30.8 |
+| Strata 0.1.77 | UD-IQ4_XS GGUF (own pack) | MTP, 3 tokens | 259 | 310 | 35.5 | 27.2 |
+| Kapitsa 0.2.45 | Nace MLX 4-bit | MTP, depth 2 | 295 | 307 | 35.2 | 28.9 |
+| mlx-lm | | | does not run yet: see below | | | |
+
+Decode with a draft model is cycles per second times tokens per cycle. The first is the engine's cost
+of one verify pass, the second is how well the draft guesses:
+
+| Engine, draft | Tokens per cycle, code / prose | Cycles per second |
+| --- | --- | ---: |
+| Splash, DFlash2 (16-row block) | ~5.8 / ~3 | ~16 |
+| uzu Mirai-M, own speculator | 5.6-5.8 / 2.6 | ~14.4 |
+| uzu Mirai-S, own speculator | 5.6-5.7 / 2.3-2.5 | ~8.0 |
+| oMLX, DFlash2, block 4, adaptive (default) | 3.3-3.4 / 1.9 | ~18-20 |
+| oMLX, the same with FP16 activations | 3.2-3.6 / 2.1 | ~20-21 |
+| oMLX, DFlash2, block 8, adaptive | 3.5-3.7 / 1.85 | ~15-21 |
+| oMLX, DFlash2, block 8, all rows verified | 5.22 / 2.44 | ~10 |
+| llama.cpp, DFlash2, 3 tokens | 2.86 / 2.09 | ~13 |
+| llama.cpp, DFlash2, 7 tokens | 3.91 / 2.22 | ~9 |
+| llama.cpp, MTP, 3 tokens | 2.84 / 2.39 | ~12 |
+| Strata, MTP, 3 tokens | 2.7 / 2.06 | ~13.2 |
+| Kapitsa, MTP depth 2 (KFlash) | 2.56 / 2.12 | ~13.7 |
+
+mlx-lm 0.32.2 has no Qwen4-35B-A3B yet: support is in an open pull request
+([ml-explore/mlx-lm#2140](https://github.com/ml-explore/mlx-lm/pull/2140)), and it loads the 11 GB n-gram (PLE)
+table into memory with the rest, 31.3 GB for the 4-bit text checkpoint against this Mac's 26.8 GB
+Metal working set. The other engines here keep that table on the SSD. To be measured when it can run.
+
+### A ~29K-token document
+
+The same 256-token answers after a 29.3K-token Wikipedia text, 2 repetitions:
+
+| Engine | Cold prefill | Decode code | Decode prose |
+| --- | ---: | --- | --- |
+| Splash | 415 | 84.0 / 87.0 | 38.2 / 39.5 |
+| uzu, Mirai-M | 349-359 | 74.8 / 75.7 | 35.8 / 33.2 |
+| uzu, Mirai-S | 301-311 | 43.0 / 40.6 | 20.8 / 19.6 |
+| llama.cpp, DFlash2, 3 tokens | 288-289 | 33.8 / 35.5 | 25.2 / 24.5 |
+| oMLX, FP16 activations | 368-398 | 52.8 / 59.9 | 34.5 / 38.1 |
+| oMLX | 309-311 | 41.3 / 52.3 | 34.4 / 34.8 |
+| Kapitsa | 226-267 | 29.3 / 35.4 | 24.2 / 29.8 |
+| Strata | not measured | | |
+
+Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
+document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
+extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
+cache did not take it); Splash reused it once of two.
+
+### What stands out
+
+- Splash leads on every column on this Mac. Its edge is cycles per second: uzu's speculator guesses
+  as well as DFlash2 on code, and llama.cpp's verify pass costs about 2.3 single steps for 4 rows and
+  3.4 for 8, so on llama.cpp a draft barely pays (code +21% at best) and prose is faster without one.
+- uzu with Mirai-M is the closest, and the gap shrinks with a long document: at 29K, Splash leads
+  by about 1.13x on decode and 1.17x on prefill.
+- The MTP setups (Kapitsa, Strata, llama.cpp with MTP) all land at 28-35 tok/s: an MTP head drafts 2-3
+  tokens, so 2-2.8 tokens per cycle at ~12-14 cycles per second. Kapitsa's KFlash tree has only the MTP
+  head's candidates to work with here: it takes no block drafter for Qwen4.
+- oMLX has the cheapest verify cycle here (18-21 per second) but drafts short: its default block of 4
+  verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~5.8. A block of 8
+  does not help on this Mac: its adaptive controller still verifies 3-4 rows, and verifying all 8 halves
+  the cycles per second (code 52.4, prose 24.9).
+- FP16 activations (oMLX's opt-in `activation_fp16_enabled`) add 22-27% to prefill and 11-18% to decode.
+  M1 and M2 have no native bfloat16 arithmetic, so a bf16 forward is emulated. The table keeps both rows
+  because the option is off by default; nothing here checks whether FP16 changes answer quality.
+- Mirai-S decodes at about half Mirai-M's speed with the same acceptance: on M1 a trellis-coded
+  weight costs more to decode than a 4-bit one, so each verify cycle takes ~1.8x longer.
+- No measurable battery effect: the Mirai-M and llama.cpp runs were repeated on AC after a first set
+  on battery, within 2-3% on decode ([`battery/`](battery)).
+
+## Setups
+
+Every engine got the same treatment where it has the option: all routed experts resident in memory,
+temperature 0, thinking off, the same prompts.
+
+| Engine | Files | Server |
+| --- | --- | --- |
+| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118, draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2 | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --draft-model RadixArk/Qwen4-35B-A3B-Dflash2 --draft-revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7 --language-only --max-memory 24G --max-context 131072`; request `reasoning_effort: none` |
+| uzu | `trymirai/Qwen4-35B-A3B-M` @7822ea7a and `trymirai/Qwen4-35B-A3B-S` @91e7a5a, the revisions mirai 0.7.11 pins | `mirai server --model trymirai/Qwen4-35B-A3B-M --port 8090`; request `reasoning_effort: disabled`; tokens per cycle from `usage.spec_verify_ct` |
+| llama.cpp | the same UD-IQ4_XS GGUF; the same RadixArk draft converted to GGUF Q8_0 ([how](../../README.md#llamacpp-converting-a-dflash2-draft)) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` or `--spec-type draft-mtp --spec-draft-n-max 3`; request `reasoning_effort: none` |
+| Strata | the same UD-IQ4_XS GGUF, imported into Strata's own pack; MTP sidecar `Qwen4-35B-A3B-MTP.strata` (sha256 a88c15d2...) | 128K context, all 10,240 experts in its arena, `--mtp rt --spec 3`; request `reasoning_effort: off` |
+| Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
+| oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
+
+Process memory: uzu 18.6-19.7 GB with Mirai-M, 13.6 GB with Mirai-S (its n-gram table stays on the
+SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load. Splash, Strata and oMLX keep their 11 GB n-gram (PLE) table on the SSD too.
+
+## Caveats
+
+- Different weights. Splash, llama.cpp and Strata run the same UD-IQ4_XS file; Kapitsa and oMLX run MLX
+  4-bit builds (Nace's and `mlx-community`'s); uzu runs Mirai's own
+  quantizations, which are closer to bf16 by Mirai's KL chart (Mirai-M ~4.3e-2 against UD-IQ4_XS ~5.3e-2),
+  and Mirai-S keeps about 13 GB in memory against 19-22 GB for the others. Speed per byte is not the same comparison as speed per model.
+- Different drafts: DFlash2 on Splash, llama.cpp and oMLX, Mirai's speculator on uzu, MTP on Strata and Kapitsa.
+  An MTP head drafts 2-3 tokens, a DFlash2 block up to 7-15: on code that caps MTP at about half DFlash2's tokens per cycle.
+- Mirai-S is the revision mirai 0.7.11 pins; the repository has newer weights since.
+- One run of each setup. At temperature 0 Splash does not always repeat its text between
+  server starts, so one prompt's tokens per cycle can move by about 5%.
+- Some engines' fastest paths need newer GPUs (uzu's persistent MoE kernel is for M3 and later).
+  This is what an M1 owner gets today, not what each engine does at its best.
+- This is speed only. Nothing here measures answer quality.

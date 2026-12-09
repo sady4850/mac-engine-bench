@@ -1,0 +1,53 @@
+{
+  "title": "Qwen4-35B-A3B",
+  "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
+  "versions": "Splash 1.7.7-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp 1.1.1 · Strata 0.1.77 · Kapitsa 0.2.45",
+  "note": "8-9 Dec 2026, macOS 27.2.1, on AC. Medians of 3 requests, 256 tokens out, temperature 0, thinking off. Speed only.",
+  "rows": [
+    {
+      "engine": "Splash",
+      "detail": "UD-IQ4_XS GGUF, DFlash2 draft",
+      "file": "splash.json"
+    },
+    {
+      "engine": "uzu",
+      "detail": "Mirai-M (4-bit), own speculator",
+      "file": "uzu_mirai_m.json"
+    },
+    {
+      "engine": "oMLX",
+      "detail": "MLX 4-bit, DFlash2, FP16 activations",
+      "file": "omlx_dflash_fp16.json"
+    },
+    {
+      "engine": "oMLX",
+      "detail": "MLX 4-bit, DFlash2 draft",
+      "file": "omlx_dflash.json"
+    },
+    {
+      "engine": "uzu",
+      "detail": "Mirai-S (trellis), own speculator",
+      "file": "uzu_mirai_s.json"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+      "file": "llamacpp_dflash2_n3.json"
+    },
+    {
+      "engine": "Strata",
+      "detail": "own IQ4_XS pack, MTP, 3 tokens",
+      "file": "strata_mtp.json"
+    },
+    {
+      "engine": "Kapitsa",
+      "detail": "Nace MLX 4-bit, MTP depth 2",
+      "file": "kapitsa_mtp.json"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "UD-IQ4_XS GGUF, no draft",
+      "file": "llamacpp_nospec.json"
+    }
+  ]
+}

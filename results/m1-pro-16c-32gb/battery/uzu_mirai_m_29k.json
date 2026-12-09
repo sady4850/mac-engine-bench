@@ -1,0 +1,90 @@
+{
+ "label": "uzu_mirai_m",
+ "model": "alibaba:qwen4:35b:a3b:mirai:mirai-m:4",
+ "rows": [
+  {
+   "prompt_tokens": 29455,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 83.95289045904065,
+   "wall_s": 87.14025237498572,
+   "decode_tok_s": 80.07842975750691,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29455,
+    "completion_tokens": 256,
+    "total_tokens": 29711,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 44
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByMinimumReadings(\n  measurements: Measurement[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    t",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29132,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 81.492221374996,
+   "wall_s": 88.91097191697918,
+   "decode_tok_s": 34.52314961811182,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29132,
+    "completion_tokens": 256,
+    "total_tokens": 29388,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 103
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Collisions happen when two different keys produce the same index. Since this is inevitable, every hash map needs a strategy for dealing with it.\n\nThe two main approaches are chaining and open addressing.\n\n**Chaining** keeps an array of buckets, where each bu",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29454,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 83.05731599999126,
+   "wall_s": 86.45323225000175,
+   "decode_tok_s": 75.14921632838418,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29454,
+    "completion_tokens": 256,
+    "total_tokens": 29710,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 47
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByMinimumReadings(\n  measurements: Measurement[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    t",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29131,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 80.6566998330527,
+   "wall_s": 87.88346462504705,
+   "decode_tok_s": 35.29873864529546,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29131,
+    "completion_tokens": 256,
+    "total_tokens": 29387,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 101
+   },
+   "text": "A hash map stores key-value pairs by running each key through a hash function, which converts the key into a numeric index that determines where the entry lives in an underlying array. Ideally every key maps to a unique slot, but this is impossible in practice: if the array has a fixed size and the number of possible keys is larger, two different keys will eventually produce the same index. This i",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "label": "uzu_S",
+ "model": "alibaba:qwen4:35b:a3b:mirai:mirai-s:2",
+ "rows": [
+  {
+   "prompt_tokens": 29455,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 97.9142811250058,
+   "wall_s": 103.88932566699805,
+   "decode_tok_s": 42.95709119354589,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29455,
+    "completion_tokens": 256,
+    "total_tokens": 29711,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 46
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction summarizeSitesByMinimumCount(\n  measurements: Measurement[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    throw new TypeError(\"measurements ",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29132,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 93.9584406670183,
+   "wall_s": 106.2249962919741,
+   "decode_tok_s": 20.791544637118346,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29132,
+    "completion_tokens": 256,
+    "total_tokens": 29388,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 96
+   },
+   "text": "A hash map stores key-value pairs in an array of buckets. When a key is inserted, a hash function converts the key into an integer, which is then mapped to a bucket index using the modulo operator (or a bitwise mask). Ideally each key lands in its own bucket, but since the number of possible keys far exceeds the number of buckets, collisions are inevitable. Two keys that hash to the same bucket mu",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29451,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 95.35389179101912,
+   "wall_s": 101.6398503750097,
+   "decode_tok_s": 40.57834753536156,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29451,
+    "completion_tokens": 256,
+    "total_tokens": 29707,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 49
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction summarizeSitesByMinimumMeasurements(\n  measurements: Measurement[],\n  minimumMeasurements: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    throw new TypeError(",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29128,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 93.61606599995866,
+   "wall_s": 106.63810783298686,
+   "decode_tok_s": 19.641950164077574,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29128,
+    "completion_tokens": 256,
+    "total_tokens": 29384,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "spec_verify_ct": 101
+   },
+   "text": "A hash map stores key-value pairs in an array of buckets, using a hash function to convert each key into an index that determines where the pair should live. Collisions occur when two different keys produce the same index. There are two main strategies for dealing with this.\n\n**Separate chaining** is the simpler approach. Each bucket holds a linked list (or in modern implementations, often a small",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}

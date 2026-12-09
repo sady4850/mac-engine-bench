@@ -1,0 +1,134 @@
+{
+ "label": "oMLX 0.8.6rc1 DFlash2",
+ "model": "Qwen4-35B-A3B-4bit-text",
+ "rows": [
+  {
+   "prompt_tokens": 29452,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 95.24922499997774,
+   "wall_s": 101.43143004202284,
+   "decode_tok_s": 41.261671341265505,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29452,
+    "completion_tokens": 256,
+    "total_tokens": 29708,
+    "input_tokens": 29452,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 95.2,
+    "time_to_first_visible_token": 95.2,
+    "total_time": 101.38,
+    "prompt_eval_duration": 95.2,
+    "generation_duration": 6.18,
+    "prompt_tokens_per_second": 309.38,
+    "generation_tokens_per_second": 41.41
+   },
+   "text": "```typescript\ninterface Reading {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\n/**\n * Groups readings by site, then keeps only sites with at least `minReadings`\n * readings, summarising each with its day count and value statistics.\n * Results are sorted by descending mea",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29129,
+   "completion_tokens": 256,
+   "cached": 28672,
+   "ttft_s": 3.083953500026837,
+   "wall_s": 10.493704417021945,
+   "decode_tok_s": 34.419037244379886,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29129,
+    "completion_tokens": 256,
+    "total_tokens": 29385,
+    "input_tokens": 29129,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 28672
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 3.06,
+    "time_to_first_visible_token": 3.06,
+    "total_time": 10.47,
+    "prompt_eval_duration": 3.06,
+    "generation_duration": 7.41,
+    "prompt_tokens_per_second": 149.3,
+    "generation_tokens_per_second": 34.55
+   },
+   "text": "A hash map stores key-value pairs by running each key through a hash function, which produces a number that gets mapped to a slot in an underlying array. Ideally each key lands in its own slot, but since there are usually more possible keys than array slots, two different keys can produce the same hash value and map to the same slot. This is a collision, and there are two broad families of strateg",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29452,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 94.70363941695541,
+   "wall_s": 99.5848037499818,
+   "decode_tok_s": 52.294666462357526,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29452,
+    "completion_tokens": 256,
+    "total_tokens": 29708,
+    "input_tokens": 29452,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 94.64,
+    "time_to_first_visible_token": 94.65,
+    "total_time": 99.52,
+    "prompt_eval_duration": 94.64,
+    "generation_duration": 4.88,
+    "prompt_tokens_per_second": 311.19,
+    "generation_tokens_per_second": 52.47
+   },
+   "text": "```typescript\ninterface Reading {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction summarizeSitesByMinimumReadings(\n  readings: Reading[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(readings)) {\n    throw new TypeError(\"readings must be an arr",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29129,
+   "completion_tokens": 256,
+   "cached": 28672,
+   "ttft_s": 3.1198501250473782,
+   "wall_s": 10.43941024999367,
+   "decode_tok_s": 34.84627369945175,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29129,
+    "completion_tokens": 256,
+    "total_tokens": 29385,
+    "input_tokens": 29129,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 28672
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 3.1,
+    "time_to_first_visible_token": 3.1,
+    "total_time": 10.42,
+    "prompt_eval_duration": 3.1,
+    "generation_duration": 7.32,
+    "prompt_tokens_per_second": 147.31,
+    "generation_tokens_per_second": 34.97
+   },
+   "text": "A hash map stores key-value pairs by running each key through a hash function, which produces a number that gets mapped to a specific slot in an underlying array. Ideally, every key lands in its own unique slot, but this is impossible when the number of possible keys exceeds the number of available slots. Two different keys can produce the same hash value, or be assigned to the same bucket, and th",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}
