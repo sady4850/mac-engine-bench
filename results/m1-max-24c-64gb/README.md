@@ -1,0 +1,58 @@
+# M1 Max, 24-core GPU, 64 GB
+
+Qwen4-35B-A3B. macOS 26.7.3, on AC power, 10 December 2026. Measured with `bench/bench_engine.py` of
+mac-engine-bench, unchanged: temperature 0, thinking off (`reasoning_effort: none`), 256 tokens out,
+medians of 3 requests, client-side timing.
+`python3 summarize.py results/m1-max-24c-64gb` prints the medians below from the JSON files here.
+
+## Results
+
+Prefill in prompt tokens per second, decode in generated tokens per second.
+
+| Engine | Weights | Draft | Prefill ~770 | Prefill ~5,880 | Decode code | Decode prose |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Splash (splash-m1 1.8.0-m1), run 1 | UD-IQ4_XS GGUF | DFlash2 (Inco) | **714** | **696** | **126.6** | 59.9 |
+| Splash (splash-m1 1.8.0-m1), run 2 | UD-IQ4_XS GGUF | DFlash2 (Inco) | 702 | 692 | 117.3 | **64.8** |
+| oMLX 0.8.6rc1, FP16 activations | oQ4e MLX (oMLX's own 4-bit, BF16 tensors) | DFlash2 (Inco), block 4 | 574 | 688 | 94.1 | 61.7 |
+| oMLX 0.8.6rc1 | oQ4e MLX (oMLX's own 4-bit, BF16 tensors) | DFlash2 (Inco), block 4 | 438 | 511 | 74.5 | 52.9 |
+| llama.cpp b13083 | UD-IQ4_XS GGUF | DFlash2 (Inco, Q8_0 GGUF), 3 tokens | 490 | 460 | 52.3 | 38.3 |
+| llama.cpp b13083 | UD-IQ4_XS GGUF | none | 510 | 468 | 41.2 | 41.4 |
+
+Decode with a draft is cycles per second times tokens per cycle:
+
+| Engine, draft | Tokens per cycle, code / prose | Cycles per second, code / prose |
+| --- | --- | --- |
+| Splash, Inco DFlash2 | 6.2-6.4 / 2.6-2.7 | ~20 / ~22 |
+| oMLX, DFlash2 block 4, FP16 activations | 3.5-3.7 / 2.3-2.4 | ~26 / ~26 |
+| oMLX, DFlash2 block 4 | 3.5-3.6 / 2.3 | ~21 / ~23 |
+| llama.cpp, DFlash2, 3 tokens | 2.88 / 2.08 | ~18 / ~18 |
+
+Against the M1 Pro 16-core page, the same harness gives about 1.5x the prefill on every engine (24 against
+16 GPU cores) and 1.2-1.4x the decode: decode depends more on memory bandwidth and on each cycle's latency.
+Tokens per cycle match the M1 Pro's for the same draft, so the order of the engines is the same. FP16
+activations on oMLX add 31-35% to prefill and 17-26% to decode here, more than on the M1 Pro, and bring
+oMLX's prefill level with Splash's at ~5,880 tokens. Splash's code decode moved between two server starts
+(126.6 and 117.3): at temperature 0 its auto row choice still makes runs differ.
+
+## Setups
+
+| Engine | Files | Server |
+| --- | --- | --- |
+| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77 (main, newer first part than @85a5118), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152 | `splash-m1 serve --model-dir <UD-IQ4_XS folder> --draft-model <draft> --offline --language-only --max-memory 24G --max-context 131072` |
+| oMLX | oQ4e MLX build of Qwen4-35B-A3B with its MTP heads (34.4 GB, BF16 non-quantized tensors), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152 | `omlx serve --model-dir <dir> --max-concurrent-requests 1`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `mtp_enabled: false`, `qwen4_ple_ssd_offload: true` (log: PLE mode mmap), `trust_remote_code: true` (the model's Python files are byte-identical to `Qwen/Qwen4-35B-A3B`'s), and `activation_fp16_enabled: true` for the FP16 row; memory guard at 48 GB |
+| llama.cpp | the same UD-IQ4_XS GGUF; the Inco draft converted to GGUF Q8_0 (431 MB) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` |
+
+### Converting the Inco draft for llama.cpp
+
+The workaround of the main README works with the converter of llama.cpp b12999, with one more step: the
+current `tokenizer-compat/tokenizer_config.json` of `Qwen/Qwen4-35B-A3B` names `TokenizersBackend`, a
+tokenizer class that the converter's transformers does not have (`ValueError: Tokenizer class
+TokenizersBackend does not exist`). Setting `tokenizer_class` to `Qwen2TokenizerFast` in the copy in the
+target folder converts it; the vocabulary files are unchanged.
+
+## Caveats
+
+- Different weights on oMLX: an oQ4e build instead of `mlx-community/Qwen4-35B-A3B-4bit-text`, and Inco's
+  draft instead of RadixArk's. The oMLX rows compare engines on this Mac, not the same file as the M1 Pro page.
+- llama.cpp b13083 here, 1.1.1 on the M1 Pro page; UD-IQ4_XS at a newer revision of its first part.
+- One run per setup (two for Splash). Speed only: nothing here measures answer quality.
