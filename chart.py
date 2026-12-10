@@ -6,6 +6,7 @@ import sys
 from xml.sax.saxutils import escape
 
 from summarize import median
+from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 330, 60, 26
 PANELS = [
@@ -13,14 +14,6 @@ PANELS = [
     ("Decode, prose answers", "tok/s", lambda rows: med(rows, "prose", decode), "{:.1f}"),
     ("Prefill, ~5,880-token prompt", "tok/s", lambda rows: med(rows, "prefill 8K", prefill), "{:.0f}"),
 ]
-STYLE = """
-.bg{fill:#ffffff}.rule{stroke:#e5e5e5;stroke-width:2}.t1{fill:#191919}.t2{fill:#666666}
-.bar{fill:#d9d9d9}.lead{fill:#257de0}
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.num{font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){.bg{fill:#191919}.rule{stroke:#333333}.t1{fill:#efefef}
-.t2{fill:#9c9c9c}.bar{fill:#3d3d3d}.lead{fill:#338ced}}
-"""
 
 
 def decode(r):
@@ -95,7 +88,7 @@ def main(folder):
 
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 0 {W} {h:.0f}" '
            f'role="img" aria-label="{escape(spec["title"])} on {escape(spec["subtitle"])}: decode and prefill speed by engine">'
-           f'<style>{STYLE}</style><rect class="bg" width="{W}" height="{h:.0f}"/>' + "".join(out) + "</svg>\n")
+           f'<style>{css()}</style><rect class="bg" width="{W}" height="{h:.0f}"/>' + "".join(out) + "</svg>\n")
     open(os.path.join(folder, "chart.svg"), "w").write(svg)
     print(os.path.join(folder, "chart.svg"))
 

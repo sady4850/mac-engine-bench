@@ -41,8 +41,8 @@ and checks its sha256.
 3. Run both scripts against each server.
 4. Put the JSON files in `results/<chip>-<gpu cores>c-<memory>gb/` (for example `m4-max-40c-128gb`) with a
    `README.md` like the existing ones: macOS, power, engine versions, files with revisions, server
-   commands, and a table from `python3 summarize.py results/<folder>`. For a chart, add a `chart.json`
-   like the existing ones and run `python3 chart.py results/<folder>`. Open a pull request.
+   commands, and a table from `python3 summarize.py results/<folder>`. For charts, add a `chart.json`
+   like the existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`). Open a pull request.
 
 ## Engine notes
 

@@ -50,5 +50,145 @@
       "detail": "UD-IQ4_XS GGUF, no draft",
       "file": "llamacpp_nospec.json"
     }
-  ]
+  ],
+  "decode": {
+    "same_file": {
+      "title": "Qwen4-35B-A3B, one GGUF file, two engines",
+      "subtitle": "M1 Pro 32 GB, decode on code answers, tok/s",
+      "rows": [
+        {
+          "label": "llama.cpp, no draft",
+          "file": "llamacpp_nospec.json",
+          "draft": "none"
+        },
+        {
+          "label": "llama.cpp, RadixArk DFlash2 draft, 3 tokens",
+          "file": "llamacpp_dflash2_n3.json",
+          "draft": "block"
+        },
+        {
+          "label": "Splash, Inco DFlash2 draft",
+          "file": "splash_180_inco.json",
+          "draft": "block"
+        }
+      ],
+      "notes": [
+        "Both engines load the same unsloth UD-IQ4_XS file. llama.cpp's draft is the RadixArk DFlash2 converted to GGUF Q8_0; Splash with that same RadixArk draft: 91.5 tok/s. Passes per second = decode / tokens per pass; tokens per pass from the servers' accepted draft token counts."
+      ]
+    },
+    "passes": {
+      "title": "Where decode speed comes from",
+      "subtitle": "Qwen4-35B-A3B, M1 Pro 32 GB, code answers",
+      "how_to_read": [
+        "Decode = verify passes per second × tokens per pass. Each dot is one setup.",
+        "Further right: the model checks a draft faster. Higher: more drafted tokens",
+        "survive each check. Dashed lines join setups with equal decode speed."
+      ],
+      "points": [
+        {
+          "label": "Splash",
+          "file": "splash_180_inco.json",
+          "draft": "block",
+          "pos": "right"
+        },
+        {
+          "label": "uzu, Mirai-M",
+          "file": "uzu_mirai_m.json",
+          "draft": "block",
+          "pos": "below"
+        },
+        {
+          "label": "uzu, Mirai-S",
+          "file": "uzu_mirai_s.json",
+          "draft": "block",
+          "pos": "left"
+        },
+        {
+          "label": "oMLX, FP16 activations",
+          "file": "omlx_dflash_fp16.json",
+          "draft": "block",
+          "passes_per_s": 20.5,
+          "pos": "right"
+        },
+        {
+          "label": "llama.cpp, DFlash2",
+          "file": "llamacpp_dflash2_n3.json",
+          "draft": "block",
+          "cluster": true
+        },
+        {
+          "label": "llama.cpp, MTP",
+          "file": "llamacpp_mtp3.json",
+          "draft": "mtp",
+          "cluster": true
+        },
+        {
+          "label": "Strata, MTP",
+          "file": "strata_mtp.json",
+          "draft": "mtp",
+          "cluster": true
+        },
+        {
+          "label": "Kapitsa, MTP",
+          "file": "kapitsa_mtp.json",
+          "draft": "mtp",
+          "cluster": true
+        },
+        {
+          "label": "llama.cpp, no draft",
+          "file": "llamacpp_nospec.json",
+          "draft": "none",
+          "pos": "above"
+        }
+      ],
+      "cluster_label": "3 MTP setups + llama.cpp DFlash2",
+      "notes": [
+        "Tokens per pass from each server's counters: uzu verify count, Kapitsa cycles; Splash, llama.cpp and Strata as tokens / (tokens - accepted draft tokens). oMLX's API has no counter: its 20.5 passes per second is from its server log."
+      ]
+    }
+  },
+  "card": {
+    "metric": "Decode, code answers",
+    "rows": [
+      {
+        "engine": "Splash",
+        "weights": "UD-IQ4_XS GGUF",
+        "draft": "DFlash2",
+        "file": "splash_180_inco.json"
+      },
+      {
+        "engine": "uzu",
+        "weights": "Mirai-M",
+        "draft": "own speculator",
+        "file": "uzu_mirai_m.json"
+      },
+      {
+        "engine": "oMLX",
+        "weights": "MLX 4-bit, FP16 activations",
+        "draft": "DFlash2",
+        "file": "omlx_dflash_fp16.json"
+      },
+      {
+        "engine": "llama.cpp",
+        "weights": "UD-IQ4_XS GGUF",
+        "draft": "DFlash2",
+        "file": "llamacpp_dflash2_n3.json"
+      },
+      {
+        "engine": "Strata",
+        "weights": "own IQ4_XS pack",
+        "draft": "MTP",
+        "file": "strata_mtp.json"
+      },
+      {
+        "engine": "Kapitsa",
+        "weights": "Nace MLX 4-bit",
+        "draft": "MTP",
+        "file": "kapitsa_mtp.json"
+      }
+    ],
+    "notes": [
+      "Each engine's fastest setup here, each through its own OpenAI-compatible server. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only: weights differ, nothing here measures answer quality."
+    ]
+  }
 }

@@ -41,6 +41,10 @@ of one verify pass, the second is how well the draft guesses:
 | Strata, MTP, 3 tokens | 2.7 / 2.06 | ~13.2 |
 | Kapitsa, MTP depth 2 (KFlash) | 2.56 / 2.12 | ~13.7 |
 
+![Decode as verify passes per second times tokens per pass, each setup on this Mac](passes.svg)
+
+![The same UD-IQ4_XS file in llama.cpp and Splash](same_file.svg)
+
 mlx-lm 0.32.2 has no Qwen4-35B-A3B yet: support is in an open pull request
 ([ml-explore/mlx-lm#2140](https://github.com/ml-explore/mlx-lm/pull/2140)), and it loads the 11 GB n-gram (PLE)
 table into memory with the rest, 31.3 GB for the 4-bit text checkpoint against this Mac's 26.8 GB
