@@ -12,6 +12,8 @@ const DATA = [
     "engine": "Splash",
     "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
     "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 94.2,
      "prose": 49.7,
@@ -28,6 +30,8 @@ const DATA = [
     "engine": "uzu",
     "detail": "Mirai-M (4-bit), own speculator",
     "draft": "Own speculator",
+    "weights_repo": "trymirai/Qwen4-35B-A3B-M@7822ea7a",
+    "draft_repo": null,
     "short": {
      "code": 80.5,
      "prose": 37.5,
@@ -44,6 +48,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "MLX 4-bit, DFlash2, FP16 activations",
     "draft": "DFlash2",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
     "short": {
      "code": 67.0,
      "prose": 45.6,
@@ -60,6 +66,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "MLX 4-bit, DFlash2 draft",
     "draft": "DFlash2",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
     "short": {
      "code": 60.1,
      "prose": 38.7,
@@ -76,6 +84,8 @@ const DATA = [
     "engine": "uzu",
     "detail": "Mirai-S (trellis), own speculator",
     "draft": "Own speculator",
+    "weights_repo": "trymirai/Qwen4-35B-A3B-S@91e7a5a",
+    "draft_repo": null,
     "short": {
      "code": 45.5,
      "prose": 19.0,
@@ -92,6 +102,8 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
     "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
     "short": {
      "code": 37.2,
      "prose": 27.3,
@@ -108,6 +120,8 @@ const DATA = [
     "engine": "Strata",
     "detail": "own IQ4_XS pack, MTP, 3 tokens",
     "draft": "MTP",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "draft_repo": null,
     "short": {
      "code": 35.5,
      "prose": 27.2,
@@ -120,6 +134,8 @@ const DATA = [
     "engine": "Kapitsa",
     "detail": "Nace MLX 4-bit, MTP depth 2",
     "draft": "MTP",
+    "weights_repo": "nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918",
+    "draft_repo": null,
     "short": {
      "code": 35.2,
      "prose": 28.9,
@@ -136,6 +152,8 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, no draft",
     "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "draft_repo": null,
     "short": {
      "code": 30.8,
      "prose": 30.8,
@@ -158,6 +176,8 @@ const DATA = [
     "engine": "Splash",
     "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
     "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 125.8,
      "prose": 61.2,
@@ -170,6 +190,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2, FP16 activations",
     "draft": "DFlash2",
+    "weights_repo": null,
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 94.1,
      "prose": 61.7,
@@ -182,6 +204,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2 draft",
     "draft": "DFlash2",
+    "weights_repo": null,
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 74.5,
      "prose": 52.9,
@@ -194,6 +218,8 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
     "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 52.3,
      "prose": 38.3,
@@ -206,6 +232,8 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, no draft",
     "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+    "draft_repo": null,
     "short": {
      "code": 41.2,
      "prose": 41.4,

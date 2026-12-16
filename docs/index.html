@@ -6,9 +6,9 @@
 <title>mac-engine-bench</title>
 <meta name="description" content="Local inference engines side by side on Apple silicon Macs: pick a Mac, an engine and a draft, compare decode and prefill speed.">
 <style>
-:root { color-scheme: light dark; --bg: #fff; --t1: #191919; --t2: #6b6b6b; --rule: #e6e6e6; --bar: #dcdcdc; --lead: #009b8e; --hover: #f5f6f6; }
+:root { color-scheme: light dark; --bg: #fff; --t1: #191919; --t2: #6b6b6b; --rule: #e6e6e6; --bar: #dcdcdc; --lead: #009b8e; --hover: #f5f6f6; --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b6b6b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #171a1a; --t1: #eef0ef; --t2: #9aa09e; --rule: #2e3332; --bar: #404645; --lead: #1fbfae; --hover: #1e2222; }
+  :root { --bg: #171a1a; --t1: #eef0ef; --t2: #9aa09e; --rule: #2e3332; --bar: #404645; --lead: #1fbfae; --hover: #1e2222; --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239aa09e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -19,7 +19,12 @@ h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 600; }
 .sub { color: var(--t2); margin: 6px 0 24px; max-width: 68ch; }
 .filters { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 0; border-block: 1px solid var(--rule); }
 .filters label { display: grid; gap: 4px; font-size: 13px; color: var(--t2); }
-select { font: inherit; font-size: 16px; color: var(--t1); background: var(--bg); border: 1px solid var(--t2); border-radius: 6px; padding: 7px 10px; max-width: 100%; }
+select { font: inherit; font-size: 16px; color: var(--t1); background: var(--bg) var(--arrow) no-repeat right 12px center; border: 1px solid var(--t2); border-radius: 6px; padding: 7px 34px 7px 12px; max-width: 100%; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+.stage { position: relative; }
+.actions { position: absolute; right: 0; top: 0; display: flex; gap: 8px; }
+button { font: inherit; font-size: 14px; color: var(--t1); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+button:disabled { opacity: .5; cursor: default; }
+button:hover:enabled { background: var(--hover); }
 :focus-visible { outline: 2px solid var(--lead); outline-offset: 2px; }
 .hero { margin: 32px 0 28px; }
 .hero b { font-size: 60px; line-height: 1; font-weight: 500; }
@@ -35,11 +40,15 @@ tbody th, td { padding: 8px 16px 8px 0; }
 tbody tr:hover { background: var(--hover); }
 .engine { font-size: 18px; display: block; }
 .detail { font-size: 13px; color: var(--t2); display: block; }
+.links { font-size: 13px; display: flex; gap: 12px; margin-top: 2px; }
+.links a { color: var(--t2); }
+.links a:hover { color: var(--t1); }
 .cell { display: flex; align-items: center; gap: 8px; }
 .track { flex: 1; min-width: 0; }
 .bar { display: block; height: 18px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bar); }
 .top .bar { background: var(--lead); }
 .num { font-variant-numeric: tabular-nums; width: 3.2em; }
+.gap { display: block; font-size: 12px; line-height: 1.2; font-weight: 400; color: var(--t2); }
 .top .num { font-weight: 600; }
 .label { display: none; }
 .empty { padding: 32px 0; color: var(--t2); }
@@ -50,6 +59,9 @@ footer p { margin: 0 0 10px; max-width: 90ch; }
   .filters label { flex: 1 1 140px; }
   .filters label:first-child { flex-basis: 100%; }
   select { width: 100%; }
+  .actions { position: static; margin-top: 16px; }
+  .hero { margin-top: 24px; }
+  .actions button { flex: 1; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table, tbody, tr, tbody th, td { display: block; }
   tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
@@ -66,7 +78,10 @@ footer p { margin: 0 0 10px; max-width: 90ch; }
   </header>
   <p class="sub">Local inference engines side by side on Apple silicon Macs, measured with one client-side harness. Speed only: weights differ between engines, and nothing here measures answer quality.</p>
   <div class="filters" id="filters"></div>
-  <div id="view" aria-live="polite"></div>
+  <div class="stage">
+    <div class="actions"><button type="button" id="copy">Copy link</button><button type="button" id="png">Download PNG</button></div>
+    <div id="view" aria-live="polite"></div>
+  </div>
   <footer id="foot"></footer>
 </main>
 <script src="data.js"></script>
@@ -77,6 +92,7 @@ const METRICS = {
   long: [["code", "Decode, code", 1], ["prose", "Decode, prose", 1], ["prefill29k", "Cold prefill, ~29K tokens", 0]],
 };
 const TIE = 0.98;
+const LONG_NOTE = "After a 29K-token document: medians of 2 requests; prefill counts only requests that did not reuse the document from the cache.";
 const uniq = a => [...new Set(a)];
 const rowsAll = DATA.flatMap(m => m.rows.map(r => ({ ...r, mac: m })));
 const options = {
@@ -87,6 +103,12 @@ const options = {
   sort: ["Sort by", []],
 };
 const state = { mac: DATA[0].id, engine: "all", draft: "all", prompt: "short", sort: "code" };
+
+const hash = () => "#" + new URLSearchParams(state);
+const hf = ref => { const [repo, rev] = ref.split("@"); return `https://huggingface.co/${repo}/tree/${rev}`; };
+const where = r => state.mac === "all" ? `${r.mac.name} · ${r.detail}` : r.detail;
+// how far behind the fastest one shown, empty for the fastest itself
+const behind = (v, best) => v === best ? "" : `−${Math.max(1, Math.round(100 * (1 - v / best)))}%`;
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -110,7 +132,7 @@ function drawFilters() {
     select.onchange = () => {
       state[key] = select.value;
       validate();
-      history.replaceState(null, "", "#" + new URLSearchParams(state));
+      history.replaceState(null, "", hash());
       drawFilters();
       draw();
       document.getElementById("f-" + key).focus();
@@ -119,7 +141,7 @@ function drawFilters() {
   }));
 }
 
-function draw() {
+function current() {
   const metrics = METRICS[state.prompt];
   const macs = DATA.filter(m => state.mac === "all" || m.id === state.mac);
   const rows = rowsAll
@@ -127,40 +149,133 @@ function draw() {
     .filter(r => state.engine === "all" || r.engine === state.engine)
     .filter(r => state.draft === "all" || r.draft === state.draft)
     .sort((a, b) => b[state.prompt][state.sort] - a[state.prompt][state.sort]);
+  const best = Object.fromEntries(metrics.map(([id]) => [id, Math.max(...rows.map(r => r[state.prompt][id]))]));
+  return { metrics, macs, rows, best };
+}
+
+function headline({ metrics, rows }) {
+  const [, name, digits] = metrics.find(([id]) => id === state.sort);
+  const r = rows[0];
+  return [r[state.prompt][state.sort].toFixed(digits), `${r.engine} on ${r.mac.name}: ${name[0].toLowerCase() + name.slice(1)}, ${r.mac.model}`];
+}
+
+function draw() {
+  const { metrics, macs, rows, best } = current();
+  document.getElementById("png").disabled = !rows.length;
   const view = document.getElementById("view");
   if (!rows.length) {
     view.replaceChildren(el("p", { className: "empty", textContent: "No measurements for this choice yet. Try another Mac, engine or draft, or add your own results with a pull request." }));
   } else {
-    const best = Object.fromEntries(metrics.map(([id]) => [id, Math.max(...rows.map(r => r[state.prompt][id]))]));
-    const [, sortName, digits] = metrics.find(([id]) => id === state.sort);
-    const first = rows[0];
-    const where = r => state.mac === "all" ? `${r.mac.name} · ${r.detail}` : r.detail;
+    const [value, caption] = headline({ metrics, rows });
     const head = el("tr", {}, el("th", { scope: "col", textContent: "Engine" }),
       ...metrics.map(([, name]) => el("th", { scope: "col", textContent: name })));
     const body = rows.map(r => el("tr", {},
-      el("th", { scope: "row" }, el("span", { className: "engine", textContent: r.engine }), el("span", { className: "detail", textContent: where(r) })),
+      el("th", { scope: "row" }, el("span", { className: "engine", textContent: r.engine }), el("span", { className: "detail", textContent: where(r) }),
+        el("span", { className: "links" }, ...[["weights", r.weights_repo], ["draft", r.draft_repo]].filter(([, ref]) => ref)
+          .map(([name, ref]) => el("a", { href: hf(ref), title: ref, textContent: name, ariaLabel: `${name}: ${ref}` })))),
       ...metrics.map(([id, name, d]) => {
         const v = r[state.prompt][id];
         const bar = el("span", { className: "bar" });
         bar.style.width = 100 * v / best[id] + "%";
         const cell = el("div", { className: "cell" }, el("span", { className: "label", textContent: name }),
-          el("span", { className: "track" }, bar), el("span", { className: "num", textContent: v.toFixed(d) }));
-        const share = Math.round(100 * v / best[id]);
-        return el("td", { className: v >= TIE * best[id] ? "top" : "", title: `${v.toFixed(d)} tok/s, ${share}% of the fastest shown` }, cell);
+          el("span", { className: "track" }, bar), el("span", { className: "num" }, v.toFixed(d), el("span", { className: "gap", textContent: behind(v, best[id]) })));
+        return el("td", { className: v >= TIE * best[id] ? "top" : "" }, cell);
       })));
     view.replaceChildren(
       el("div", { className: "hero" },
-        el("div", {}, el("b", { textContent: first[state.prompt][state.sort].toFixed(digits) }), el("span", { textContent: "tok/s" })),
-        el("p", { textContent: `${first.engine} on ${first.mac.name}: ${sortName[0].toLowerCase() + sortName.slice(1)}, ${first.mac.model}` })),
-      el("p", { className: "key" }, el("span", {}, el("i"), "fastest shown, or within 2% of it"), el("span", { textContent: "tokens per second, higher is better" })),
+        el("div", {}, el("b", { textContent: value }), el("span", { textContent: "tok/s" })),
+        el("p", { textContent: caption })),
+      el("p", { className: "key" }, el("span", {}, el("i"), "fastest shown, or within 2% of it; −% is the gap to the fastest"), el("span", { textContent: "tokens per second, higher is better" })),
       el("table", {}, el("thead", {}, head), el("tbody", {}, ...body)));
   }
   document.getElementById("foot").replaceChildren(
     ...macs.flatMap(m => [el("p", {}, el("a", { href: `${REPO}/tree/main/results/${m.id}`, textContent: m.name }),
       `: files, server commands and caveats. ${m.date}. ${m.versions}. ${m.note}`)]),
-    ...(state.prompt === "long" ? [el("p", { textContent: "After a 29K-token document: medians of 2 requests; prefill counts only requests that did not reuse the document from the cache." })] : []),
+    ...(state.prompt === "long" ? [el("p", { textContent: LONG_NOTE })] : []),
     el("p", {}, el("a", { href: `${REPO}#add-your-mac`, textContent: "Add your Mac" })));
 }
+
+// the current view as a 1200 px wide picture, drawn at 2x
+function picture() {
+  const view = current(), { metrics, macs, rows, best } = view;
+  const W = 1200, PAD = 48, NAME = 340, ROW = 60, colW = (W - 2 * PAD - NAME) / metrics.length;
+  const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const canvas = document.createElement("canvas"), c = canvas.getContext("2d");
+  const font = (size, weight = 400) => { c.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`; };
+  const text = (s, x, y, size, ink = "--t1", weight = 400, align = "left") => { font(size, weight); c.fillStyle = color(ink); c.textAlign = align; c.fillText(s, x, y); };
+  const wrap = (s, size, width) => {
+    font(size);
+    const lines = [""];
+    for (const word of s.split(" ")) {
+      const next = (lines.at(-1) + " " + word).trim();
+      if (c.measureText(next).width > width) lines.push(word); else lines[lines.length - 1] = next;
+    }
+    return lines;
+  };
+  const details = rows.map(r => wrap(where(r), 14, NAME - 16));
+  const heights = details.map(d => ROW + 18 * (d.length - 1));
+  const notes = macs.flatMap(m => wrap(`${m.name}: ${m.date}. ${m.versions}. ${m.note}`, 15, W - 2 * PAD));
+  if (state.prompt === "long") notes.push(...wrap(LONG_NOTE, 15, W - 2 * PAD));
+  const top = 276, bottom = top + heights.reduce((a, b) => a + b, 0) + 20;
+  const H = bottom + 32 + 22 * notes.length + 40;
+  canvas.width = 2 * W; canvas.height = 2 * H; c.scale(2, 2);
+  c.fillStyle = color("--bg"); c.fillRect(0, 0, W, H);
+  const [value, caption] = headline(view);
+  text(value, PAD, 108, 72, "--t1", 500);
+  const valueW = c.measureText(value).width;
+  text("tok/s", PAD + valueW + 12, 108, 30);
+  text("mac-engine-bench", W - PAD, 72, 22, "--lead", 600, "right");
+  text(caption, PAD, 146, 20, "--t2");
+  const filters = [state.engine !== "all" && state.engine, state.draft !== "all" && (state.draft === "None" ? "no draft" : state.draft + " draft"),
+    state.prompt === "long" && "after a 29K-token document"].filter(Boolean).join(", ");
+  if (filters) text("Shown: " + filters, PAD, 174, 16, "--t2");
+  text("tokens per second, higher is better", W - PAD, 146, 16, "--t2", 400, "right");
+  text("fastest shown, or within 2% of it", W - PAD, 174, 16, "--t2", 400, "right");
+  const keyX = W - PAD - c.measureText("fastest shown, or within 2% of it").width - 20;
+  c.fillStyle = color("--lead"); c.beginPath(); c.roundRect(keyX, 162, 12, 12, 3); c.fill();
+  c.fillStyle = color("--rule"); c.fillRect(PAD, 200, W - 2 * PAD, 1);
+  metrics.forEach(([, name], i) => text(name, PAD + NAME + i * colW, 244, 16, "--t2"));
+  let y = top;
+  rows.forEach((r, n) => {
+    text(r.engine, PAD, y + 22, 20);
+    details[n].forEach((line, i) => text(line, PAD, y + 42 + 18 * i, 14, "--t2"));
+    metrics.forEach(([id, , d], i) => {
+      const v = r[state.prompt][id], lead = v >= TIE * best[id], x = PAD + NAME + i * colW, w = Math.max(2, (colW - 88) * v / best[id]);
+      c.fillStyle = color(lead ? "--lead" : "--bar");
+      c.beginPath(); c.roundRect(x, y + 12, w, 20, [0, 4, 4, 0]); c.fill();
+      text(v.toFixed(d), x + w + 8, y + 29, 18, "--t1", lead ? 600 : 400);
+      text(behind(v, best[id]), x + w + 8, y + 46, 13, "--t2");
+    });
+    y += heights[n];
+  });
+  c.fillStyle = color("--rule"); c.fillRect(PAD, bottom, W - 2 * PAD, 1);
+  notes.forEach((line, i) => text(line, PAD, bottom + 32 + 22 * i, 15, "--t2"));
+  text("github.com/sady4850/mac-engine-bench", PAD, H - 24, 15, "--t2");
+  return canvas;
+}
+
+function flash(button, message) {
+  const label = button.dataset.label ||= button.textContent;
+  button.textContent = message;
+  clearTimeout(button.timer);
+  button.timer = setTimeout(() => { button.textContent = label; }, 1500);
+}
+document.getElementById("copy").onclick = async e => {
+  const button = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText(location.href.split("#")[0] + hash());
+    flash(button, "Copied");
+  } catch {
+    history.replaceState(null, "", hash());
+    flash(button, "Copy it from the address bar");
+  }
+};
+document.getElementById("png").onclick = () => picture().toBlob(blob => {
+  const a = el("a", { href: URL.createObjectURL(blob), download: `mac-engine-bench-${state.mac}-${state.prompt}-${state.sort}.png` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+
 validate();
 drawFilters();
 draw();

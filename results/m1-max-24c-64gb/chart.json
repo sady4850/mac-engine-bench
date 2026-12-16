@@ -9,6 +9,8 @@
       "engine": "Splash",
       "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
       "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
       "files": [
         "splash_180_inco.json",
         "splash_180_inco_run2.json"
@@ -18,24 +20,29 @@
       "engine": "oMLX",
       "detail": "oQ4e MLX, DFlash2, FP16 activations",
       "draft": "DFlash2",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
       "file": "omlx_dflash_fp16.json"
     },
     {
       "engine": "oMLX",
       "detail": "oQ4e MLX, DFlash2 draft",
       "draft": "DFlash2",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
       "file": "omlx_dflash.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
       "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
       "file": "llamacpp_dflash2_n3.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, no draft",
       "draft": "None",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
       "file": "llamacpp_nospec.json"
     }
   ]

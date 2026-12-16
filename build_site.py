@@ -37,6 +37,7 @@ def main():
         macs.append({"id": os.path.basename(folder), "name": spec["subtitle"].removeprefix("Apple "), "model": spec["title"],
                      "date": spec.get("date", ""), "versions": spec["versions"], "note": spec["note"],
                      "rows": [{"engine": r["engine"], "detail": r["detail"], "draft": r["draft"],
+                               "weights_repo": r.get("weights_repo"), "draft_repo": r.get("draft_repo"),
                                "short": short(load(folder, r)), "long": long(folder, r)} for r in spec["rows"]]})
     # the Mac with the most setups comes first and opens by default
     macs.sort(key=lambda m: -len(m["rows"]))
