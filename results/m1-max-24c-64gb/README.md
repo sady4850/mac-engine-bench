@@ -22,17 +22,20 @@ Decode with a draft is cycles per second times tokens per cycle:
 
 | Engine, draft | Tokens per cycle, code / prose | Cycles per second, code / prose |
 | --- | --- | --- |
-| Splash, Inco DFlash2 | 6.2-6.4 / 2.6-2.7 | ~20 / ~22 |
+| Splash, Inco DFlash2 | 5.7-6.4 / 2.6-3.0 | ~20 / ~22 |
 | oMLX, DFlash2 block 4, FP16 activations | 3.5-3.7 / 2.3-2.4 | ~26 / ~26 |
 | oMLX, DFlash2 block 4 | 3.5-3.6 / 2.3 | ~21 / ~23 |
 | llama.cpp, DFlash2, 3 tokens | 2.88 / 2.08 | ~18 / ~18 |
 
-Against the M1 Pro 16-core page, the same harness gives about 1.5x the prefill on every engine (24 against
-16 GPU cores) and 1.2-1.4x the decode: decode depends more on memory bandwidth and on each cycle's latency.
-Tokens per cycle match the M1 Pro's for the same draft, so the order of the engines is the same. FP16
-activations on oMLX add 31-35% to prefill and 17-26% to decode here, more than on the M1 Pro, and bring
-oMLX's prefill level with Splash's at ~5,880 tokens. Splash's code decode moved between two server starts
-(126.6 and 117.3): at temperature 0 its auto row choice still makes runs differ.
+The two Splash runs pooled, as on the M1 Pro page (medians of 6 requests), give 710 / 695 prefill, 125.8 on
+code and 61.2 on prose. Splash leads on prefill and code; on prose it is level with oMLX with FP16
+activations (61.7).
+
+Against the M1 Pro 16-core page, the same harness gives 1.5-1.7x the prefill (24 against 16 GPU cores) and
+1.2-1.4x the decode. FP16 activations on oMLX add 31-35% to prefill and 17-26% to decode here, and bring
+oMLX's prefill level with Splash's at ~5,880 tokens. The decode gain on code is approximate: without FP16,
+oMLX was still speeding up over its three requests (64.6, 74.5, 80.8). Splash's code decode moved between
+two server starts (126.6 and 117.3), and its text at temperature 0 also differed within one start.
 
 ## Setups
 
@@ -54,5 +57,7 @@ target folder converts it; the vocabulary files are unchanged.
 
 - Different weights on oMLX: an oQ4e build instead of `mlx-community/Qwen4-35B-A3B-4bit-text`, and Inco's
   draft instead of RadixArk's. The oMLX rows compare engines on this Mac, not the same file as the M1 Pro page.
-- llama.cpp b13083 here, 1.1.1 on the M1 Pro page; UD-IQ4_XS at a newer revision of its first part.
+- llama.cpp b13083 with Inco's draft here, 1.1.1 with RadixArk's on the M1 Pro page; UD-IQ4_XS at a newer
+  revision of its first part.
+- macOS 26.7.3 here, 27.2.1 on the M1 Pro page.
 - One run per setup (two for Splash). Speed only: nothing here measures answer quality.
