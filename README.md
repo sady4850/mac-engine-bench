@@ -6,6 +6,8 @@ for their own setups and newest Macs; this puts them next to each other on the M
 
 ## Macs
 
+[Pick a Mac, engine and draft on the results page](https://sady4850.github.io/mac-engine-bench/).
+
 ![Qwen4-35B-A3B on M1 Pro 32 GB: decode and prefill speed by engine](results/m1-pro-16c-32gb/chart.svg)
 
 | Mac | Model | Engines measured | Fastest: prefill ~5,880 / decode code / prose |
@@ -43,7 +45,8 @@ and checks its sha256.
 4. Put the JSON files in `results/<chip>-<gpu cores>c-<memory>gb/` (for example `m4-max-40c-128gb`) with a
    `README.md` like the existing ones: macOS, power, engine versions, files with revisions, server
    commands, and a table from `python3 summarize.py results/<folder>`. For charts, add a `chart.json`
-   like the existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`). Open a pull request.
+   like the existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`).
+   `python3 build_site.py` adds the same `chart.json` rows to the results page in `docs/`. Open a pull request.
 
 ## Engine notes
 

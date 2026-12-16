@@ -8,46 +8,55 @@
     {
       "engine": "Splash",
       "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
+      "draft": "DFlash2",
       "file": "splash_180_inco.json"
     },
     {
       "engine": "uzu",
       "detail": "Mirai-M (4-bit), own speculator",
+      "draft": "Own speculator",
       "file": "uzu_mirai_m.json"
     },
     {
       "engine": "oMLX",
       "detail": "MLX 4-bit, DFlash2, FP16 activations",
+      "draft": "DFlash2",
       "file": "omlx_dflash_fp16.json"
     },
     {
       "engine": "oMLX",
       "detail": "MLX 4-bit, DFlash2 draft",
+      "draft": "DFlash2",
       "file": "omlx_dflash.json"
     },
     {
       "engine": "uzu",
       "detail": "Mirai-S (trellis), own speculator",
+      "draft": "Own speculator",
       "file": "uzu_mirai_s.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+      "draft": "DFlash2",
       "file": "llamacpp_dflash2_n3.json"
     },
     {
       "engine": "Strata",
       "detail": "own IQ4_XS pack, MTP, 3 tokens",
+      "draft": "MTP",
       "file": "strata_mtp.json"
     },
     {
       "engine": "Kapitsa",
       "detail": "Nace MLX 4-bit, MTP depth 2",
+      "draft": "MTP",
       "file": "kapitsa_mtp.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, no draft",
+      "draft": "None",
       "file": "llamacpp_nospec.json"
     }
   ],

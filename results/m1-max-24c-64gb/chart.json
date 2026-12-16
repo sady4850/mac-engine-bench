@@ -1,0 +1,42 @@
+{
+  "title": "Qwen4-35B-A3B",
+  "subtitle": "Apple M1 Max, 24-core GPU, 64 GB",
+  "date": "Measured 10 Dec 2026",
+  "versions": "Splash 1.8.0-m1 · oMLX 0.8.6rc1 · llama.cpp b13083",
+  "note": "macOS 26.7.3, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "rows": [
+    {
+      "engine": "Splash",
+      "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
+      "draft": "DFlash2",
+      "files": [
+        "splash_180_inco.json",
+        "splash_180_inco_run2.json"
+      ]
+    },
+    {
+      "engine": "oMLX",
+      "detail": "oQ4e MLX, DFlash2, FP16 activations",
+      "draft": "DFlash2",
+      "file": "omlx_dflash_fp16.json"
+    },
+    {
+      "engine": "oMLX",
+      "detail": "oQ4e MLX, DFlash2 draft",
+      "draft": "DFlash2",
+      "file": "omlx_dflash.json"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+      "draft": "DFlash2",
+      "file": "llamacpp_dflash2_n3.json"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "UD-IQ4_XS GGUF, no draft",
+      "draft": "None",
+      "file": "llamacpp_nospec.json"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
-from summarize import median
+from summarize import load, median
 from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 330, 60, 26
@@ -43,7 +43,7 @@ def main(folder):
     spec = json.load(open(os.path.join(folder, "chart.json")))
     rows = []
     for row in spec["rows"]:
-        data = json.load(open(os.path.join(folder, row["file"])))["rows"]
+        data = load(folder, row)
         rows.append({**row, "values": [p[2](data) for p in PANELS]})
     rows.sort(key=lambda r: -r["values"][0])
     lead = rows[0]["engine"]

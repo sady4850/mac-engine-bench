@@ -11,6 +11,11 @@ def median(values):
     return statistics.median(values) if values else None
 
 
+def load(folder, row):
+    """Requests behind one chart.json row: "file", or "files" for several runs pooled"""
+    return [r for f in row.get("files") or [row["file"]] for r in json.load(open(os.path.join(folder, f)))["rows"]]
+
+
 def main(folder):
     print(f"{'file':38} {'prefill 1K':>10} {'prefill 8K':>10} {'code':>7} {'prose':>7}")
     for path in sorted(glob.glob(os.path.join(folder, "*.json"))):

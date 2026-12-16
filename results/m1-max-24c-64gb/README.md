@@ -7,6 +7,8 @@ medians of 3 requests, client-side timing.
 
 ## Results
 
+![Decode and prefill speed of each engine on this Mac](chart.svg)
+
 Prefill in prompt tokens per second, decode in generated tokens per second.
 
 | Engine | Weights | Draft | Prefill ~770 | Prefill ~5,880 | Decode code | Decode prose |
