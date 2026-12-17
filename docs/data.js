@@ -7,6 +7,7 @@ const DATA = [
   "date": "Measured 8-9 Dec 2026",
   "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp 1.1.1 · Strata 0.1.77 · Kapitsa 0.2.45",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "long_note": "",
   "rows": [
    {
     "engine": "Splash",
@@ -171,6 +172,7 @@ const DATA = [
   "date": "Measured 10 Dec 2026",
   "versions": "Splash 1.8.0-m1 · oMLX 0.8.6rc1 · llama.cpp b13083",
   "note": "macOS 26.7.3, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "long_note": "Measured 17 Dec 2026. oMLX's cold prefill differed a lot between its two requests: 392 and 677 with FP16 activations, 383 and 503 without.",
   "rows": [
    {
     "engine": "Splash",
@@ -184,13 +186,17 @@ const DATA = [
      "prefill1k": 710.0,
      "prefill8k": 695.0
     },
-    "long": null
+    "long": {
+     "code": 108.0,
+     "prose": 55.3,
+     "prefill29k": 634.0
+    }
    },
    {
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2, FP16 activations",
     "draft": "DFlash2",
-    "weights_repo": null,
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
     "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 94.1,
@@ -198,13 +204,17 @@ const DATA = [
      "prefill1k": 574.0,
      "prefill8k": 688.0
     },
-    "long": null
+    "long": {
+     "code": 77.3,
+     "prose": 48.9,
+     "prefill29k": 535.0
+    }
    },
    {
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": null,
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
     "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
     "short": {
      "code": 74.5,
@@ -212,7 +222,11 @@ const DATA = [
      "prefill1k": 438.0,
      "prefill8k": 511.0
     },
-    "long": null
+    "long": {
+     "code": 68.8,
+     "prose": 44.6,
+     "prefill29k": 443.0
+    }
    },
    {
     "engine": "llama.cpp",
@@ -226,7 +240,11 @@ const DATA = [
      "prefill1k": 490.0,
      "prefill8k": 460.0
     },
-    "long": null
+    "long": {
+     "code": 45.8,
+     "prose": 32.8,
+     "prefill29k": 435.0
+    }
    },
    {
     "engine": "llama.cpp",
@@ -240,7 +258,11 @@ const DATA = [
      "prefill1k": 510.0,
      "prefill8k": 468.0
     },
-    "long": null
+    "long": {
+     "code": 38.1,
+     "prose": 37.7,
+     "prefill29k": 460.0
+    }
    }
   ]
  }

@@ -41,30 +41,29 @@ two server starts (126.6 and 117.3), and its text at temperature 0 also differed
 
 ### A ~29K-token document
 
-Measured on 17 December 2026 on the M1 Max (24-core GPU, 64 GB, AC power) using unchanged [bench/long_ctx.py](https://github.com/sady4850/mac-engine-bench/blob/dbecea7f97a56ef2c36cde82d9138d67bb073601/bench/long_ctx.py).
-The default 120,000-character Wikipedia excerpt was used with thinking off, 256 output tokens and two repetitions.
-Each repetition starts with code on a fresh prefix, then asks for prose after the same document.
+Measured on 17 December 2026 with `bench/long_ctx.py`, unchanged, and the engine settings under
+[Setups](#setups). Each repetition asks for code after a new 29K-token Wikipedia text, then for prose with the
+same document in front. Two repetitions, both shown in order:
 
-Cold prefill is prompt tokens divided by client-side time to first token (TTFT). Prefill and decode are in tok/s, and prose TTFT is in seconds. Values are listed in repetition order.
-
-| Engine | Cold prefill | Decode code | Decode prose | Prose TTFT | Cached prose tokens |
+| Engine | Cold prefill | Decode code | Decode prose | Second question: first token, s | Cached tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Splash 1.8.0-m1 + DFlash2](long_ctx/splash_dflash2.json) | 633 / 636 | 110.3 / 105.7 | 56.5 / 54.0 | 7.68 / 7.70 | 24576 / 24576 |
-| [oMLX 0.8.6rc1 + DFlash2, FP16 activations](long_ctx/omlx_dflash2_fp16.json) | 392 / 677 | 73.8 / 80.9 | 48.4 / 49.5 | 1.49 / 1.43 | 28672 / 28672 |
-| [oMLX 0.8.6rc1 + DFlash2](long_ctx/omlx_dflash2.json) | 383 / 503 | 64.6 / 72.9 | 45.7 / 43.4 | 1.73 / 1.73 | 28672 / 28672 |
-| [llama.cpp b13083 + DFlash2, 3 tokens](long_ctx/llamacpp_dflash2_n3.json) | 423 / 446 | 41.6 / 49.9 | 32.6 / 33.0 | 0.62 / 0.61 | 28937 / 28939 |
-| [llama.cpp b13083, no draft](long_ctx/llamacpp_nospec.json) | 460 / 461 | 38.2 / 38.0 | 37.5 / 37.9 | 0.60 / 0.59 | 28938 / 28937 |
+| Splash | 633 / 636 | **110.3 / 105.7** | **56.5 / 54.0** | 7.7 / 7.7 | 24,576 |
+| oMLX, FP16 activations | 392 / 677 | 73.8 / 80.9 | 48.4 / 49.5 | 1.5 / 1.4 | 28,672 |
+| oMLX | 383 / 503 | 64.6 / 72.9 | 45.7 / 43.4 | 1.7 / 1.7 | 28,672 |
+| llama.cpp, DFlash2, 3 tokens | 423 / 446 | 41.6 / 49.9 | 32.6 / 33.0 | 0.6 / 0.6 | 28,937-28,939 |
+| llama.cpp, no draft | 460 / 461 | 38.2 / 38.0 | 37.5 / 37.9 | 0.6 / 0.6 | 28,937-28,938 |
 
-The engine settings follow the [short-context setups](#setups). Both oMLX rows used [MLX Community oQ4e-MTP at b2ba2a3](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1), with MTP disabled, SSD n-gram offload enabled and a 48 GB memory guard. All drafted rows used Inco DFlash2 at c5a9152 (converted to Q8_0 GGUF for llama.cpp).
-
-oMLX cold-prefill time was lower on the second repetition in both modes. The individual measurements above preserve that run-to-run variation.
+Splash leads on decode. On cold prefill it is the steady one; oMLX was much slower on its first repetition than
+on its second in both modes, and with FP16 activations its second one (677) is the fastest here, so two
+repetitions do not settle that column. On the second question Splash is the slowest to the first token: it
+reuses 24,576 tokens and prefills the last ~4.6K again, while llama.cpp and oMLX reuse nearly all of the document.
 
 ## Setups
 
 | Engine | Files | Server |
 | --- | --- | --- |
 | Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77 (main, newer first part than @85a5118), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152 | `splash-m1 serve --model-dir <UD-IQ4_XS folder> --draft-model <draft> --offline --language-only --max-memory 24G --max-context 131072` |
-| oMLX | oQ4e MLX build of Qwen4-35B-A3B with its MTP heads (34.4 GB, BF16 non-quantized tensors), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152 | `omlx serve --model-dir <dir> --max-concurrent-requests 1`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `mtp_enabled: false`, `qwen4_ple_ssd_offload: true` (log: PLE mode mmap), `trust_remote_code: true` (the model's Python files are byte-identical to `Qwen/Qwen4-35B-A3B`'s), and `activation_fp16_enabled: true` for the FP16 row; memory guard at 48 GB |
+| oMLX | `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` @b2ba2a3 (34.4 GB, BF16 non-quantized tensors, includes the MTP heads), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152 | `omlx serve --model-dir <dir> --max-concurrent-requests 1`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `mtp_enabled: false`, `qwen4_ple_ssd_offload: true` (log: PLE mode mmap), `trust_remote_code: true` (the model's Python files are byte-identical to `Qwen/Qwen4-35B-A3B`'s), and `activation_fp16_enabled: true` for the FP16 row; memory guard at 48 GB |
 | llama.cpp | the same UD-IQ4_XS GGUF; the Inco draft converted to GGUF Q8_0 (431 MB) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` |
 
 ### Converting the Inco draft for llama.cpp
@@ -82,4 +81,4 @@ target folder converts it; the vocabulary files are unchanged.
 - llama.cpp b13083 with Inco's draft here, 1.1.1 with RadixArk's on the M1 Pro page; UD-IQ4_XS at a newer
   revision of its first part.
 - macOS 26.7.3 here, 27.2.1 on the M1 Pro page.
-- One run per setup (two for Splash). Speed only: nothing here measures answer quality.
+- One run per setup (two for Splash on the short prompts). Speed only: nothing here measures answer quality.

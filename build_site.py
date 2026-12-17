@@ -21,7 +21,8 @@ def short(rows):
 def long(folder, row):
     """The same setup after a ~29K-token document (<file>_29k.json), if it was run; prefill from uncached requests"""
     files = [f.replace(".json", "_29k.json") for f in row.get("files") or [row["file"]]]
-    if not all(os.path.exists(os.path.join(folder, f)) for f in files):
+    files = [f for f in files if os.path.exists(os.path.join(folder, f))]
+    if not files:
         return None
     rows = load(folder, {"files": files})
     decode = lambda g: rounded(median(r["decode_tok_s"] for r in rows if r["group"] == g), 1)
@@ -36,6 +37,7 @@ def main():
         spec = json.load(open(path))
         macs.append({"id": os.path.basename(folder), "name": spec["subtitle"].removeprefix("Apple "), "model": spec["title"],
                      "date": spec.get("date", ""), "versions": spec["versions"], "note": spec["note"],
+                     "long_note": spec.get("long_note", ""),
                      "rows": [{"engine": r["engine"], "detail": r["detail"], "draft": r["draft"],
                                "weights_repo": r.get("weights_repo"), "draft_repo": r.get("draft_repo"),
                                "short": short(load(folder, r)), "long": long(folder, r)} for r in spec["rows"]]})

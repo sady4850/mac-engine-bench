@@ -93,6 +93,7 @@ const METRICS = {
 };
 const TIE = 0.98;
 const LONG_NOTE = "After a 29K-token document: medians of 2 requests; prefill counts only requests that did not reuse the document from the cache.";
+const longNotes = macs => [LONG_NOTE, ...macs.filter(m => m.long_note).map(m => `${m.name}: ${m.long_note}`)];
 const uniq = a => [...new Set(a)];
 const rowsAll = DATA.flatMap(m => m.rows.map(r => ({ ...r, mac: m })));
 const options = {
@@ -191,7 +192,7 @@ function draw() {
   document.getElementById("foot").replaceChildren(
     ...macs.flatMap(m => [el("p", {}, el("a", { href: `${REPO}/tree/main/results/${m.id}`, textContent: m.name }),
       `: files, server commands and caveats. ${m.date}. ${m.versions}. ${m.note}`)]),
-    ...(state.prompt === "long" ? [el("p", { textContent: LONG_NOTE })] : []),
+    ...(state.prompt === "long" ? longNotes(macs).map(t => el("p", { textContent: t })) : []),
     el("p", {}, el("a", { href: `${REPO}#add-your-mac`, textContent: "Add your Mac" })));
 }
 
@@ -215,7 +216,7 @@ function picture() {
   const details = rows.map(r => wrap(where(r), 14, NAME - 16));
   const heights = details.map(d => ROW + 18 * (d.length - 1));
   const notes = macs.flatMap(m => wrap(`${m.name}: ${m.date}. ${m.versions}. ${m.note}`, 15, W - 2 * PAD));
-  if (state.prompt === "long") notes.push(...wrap(LONG_NOTE, 15, W - 2 * PAD));
+  if (state.prompt === "long") notes.push(...longNotes(macs).flatMap(t => wrap(t, 15, W - 2 * PAD)));
   const top = 276, bottom = top + heights.reduce((a, b) => a + b, 0) + 20;
   const H = bottom + 32 + 22 * notes.length + 40;
   canvas.width = 2 * W; canvas.height = 2 * H; c.scale(2, 2);
