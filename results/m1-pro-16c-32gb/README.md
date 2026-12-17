@@ -1,6 +1,7 @@
 # M1 Pro, 16-core GPU, 32 GB
 
-Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026.
+Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
+(Magnitude: 17 December).
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files here.
 
 ## Results
@@ -21,6 +22,9 @@ Temperature 0, thinking off, 256 tokens out.
 | llama.cpp 1.1.1 | UD-IQ4_XS GGUF | none | 347 | 318 | 30.8 | 30.8 |
 | Strata 0.1.77 | UD-IQ4_XS GGUF (own pack) | MTP, 3 tokens | 259 | 310 | 35.5 | 27.2 |
 | Kapitsa 0.2.45 | Nace MLX 4-bit | MTP, depth 2 | 295 | 307 | 35.2 | 28.9 |
+| Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | DFlash2 (Magnitude's) | 275 | 413 | 28.1 | 16.1 |
+| Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | MTP | 274 | 398 | 22.2 | 17.1 |
+| Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | none | 260 | 404 | 17.3 | 17.6 |
 | mlx-lm | | | does not run yet: see below | | | |
 
 Decode with a draft model is cycles per second times tokens per cycle. The first is the engine's cost
@@ -40,6 +44,7 @@ of one verify pass, the second is how well the draft guesses:
 | llama.cpp, MTP, 3 tokens | 2.84 / 2.39 | ~12 |
 | Strata, MTP, 3 tokens | 2.7 / 2.06 | ~13.2 |
 | Kapitsa, MTP depth 2 (KFlash) | 2.56 / 2.12 | ~13.7 |
+| Magnitude, its DFlash2 | 4.3-5.3 / 1.8-2.2 while the draft was on | 5-6.5 on code |
 
 ![Decode as verify passes per second times tokens per pass, each setup on this Mac](passes.svg)
 
@@ -63,12 +68,14 @@ The same 256-token answers after a 29.3K-token Wikipedia text, 2 repetitions:
 | oMLX, FP16 activations | 368-398 | 52.8 / 59.9 | 34.5 / 38.1 |
 | oMLX | 309-311 | 41.3 / 52.3 | 34.4 / 34.8 |
 | Kapitsa | 226-267 | 29.3 / 35.4 | 24.2 / 29.8 |
+| Magnitude, DFlash2 | 271-282 | 21.8 / 21.5 | 14.5 / 14.0 |
+| Magnitude, no draft | 271-275 | 13.1 / 15.5 | 17.7 / 18.6 |
 | Strata | not measured | | |
 
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
 document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
-cache did not take it); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again).
+cache did not take it) and Magnitude's (~105 s to the first token both times); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again).
 
 ### What stands out
 
@@ -99,6 +106,17 @@ cache did not take it); Splash reused it both times (~12 s, the last 4.6K tokens
   | 1.8.0-m1 | RadixArk @cb9d9b2 | 444 / 457 | 91.5 | 47.9 |
   | 1.8.0-m1 | Inco @c5a9152 (its default) | 460 / 460 | 94.2 | 49.7 |
 
+- Magnitude 0.3.36 prefills a ~5,880-token prompt faster than llama.cpp on the same file (413 against 318), but its
+  decode is slow on this Mac: 17 tok/s without a draft against llama.cpp's 31, and 28 on code with its DFlash2.
+  Its draft guesses well on code (4.3-5.3 tokens per cycle); the verify passes are slow, 5-6.5 per second. Its
+  own estimate for this setup was ~43 tok/s. Slow decode of this model on M1 Max and M1 Ultra is reported in
+  [magnitude#532](https://github.com/magnitudedev/magnitude/issues/532).
+  The two server starts with DFlash2 differ (31.2 and 22.7 on code, 19.4 and 13.0 on prose): in the second, its
+  controller turned the draft off during the prose requests.
+- Magnitude needed a memory cap here. In short trials with its automatic limits, decode without a draft was
+  9-12 tok/s, and with DFlash2 a request hung for over 7 minutes, with the log reporting a memory shortage; a
+  22 GB cap failed the first DFlash2 request. 17 to 20.5 GB all worked and were about equally fast with DFlash2;
+  19 GB is what the table uses. The cap leaves part of the experts on the SSD: 44-65% were in memory after the runs.
 - Mirai-S decodes at about half Mirai-M's speed with the same acceptance: on M1 a trellis-coded
   weight costs more to decode than a 4-bit one, so each verify cycle takes ~1.8x longer.
 - No measurable battery effect: the Mirai-M and llama.cpp runs were repeated on AC after a first set
@@ -106,7 +124,8 @@ cache did not take it); Splash reused it both times (~12 s, the last 4.6K tokens
 
 ## Setups
 
-Every engine got the same treatment where it has the option: all routed experts resident in memory,
+Every engine got the same treatment where it has the option: all routed experts resident in memory
+(Magnitude decides that itself, see above),
 temperature 0, thinking off, the same prompts.
 
 | Engine | Files | Server |
@@ -117,20 +136,23 @@ temperature 0, thinking off, the same prompts.
 | Strata | the same UD-IQ4_XS GGUF, imported into Strata's own pack; MTP sidecar `Qwen4-35B-A3B-MTP.strata` (sha256 a88c15d2...) | 128K context, all 10,240 experts in its arena, `--mtp rt --spec 3`; request `reasoning_effort: off` |
 | Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
 | oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
+| Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. Medians of 6 requests from two server starts with DFlash2 and without a draft, 3 from one start with MTP |
 
 Process memory: uzu 18.6-19.7 GB with Mirai-M, 13.6 GB with Mirai-S (its n-gram table stays on the
 SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load. Splash, Strata and oMLX keep their 11 GB n-gram (PLE) table on the SSD too.
 
 ## Caveats
 
-- Different weights. Splash, llama.cpp and Strata run the same UD-IQ4_XS file; Kapitsa and oMLX run MLX
+- Different weights. Splash, llama.cpp, Strata and Magnitude run the same UD-IQ4_XS file; Kapitsa and oMLX run MLX
   4-bit builds (Nace's and `mlx-community`'s); uzu runs Mirai's own
   quantizations, which are closer to bf16 by Mirai's KL chart (Mirai-M ~4.3e-2 against UD-IQ4_XS ~5.3e-2),
   and Mirai-S keeps about 13 GB in memory against 19-22 GB for the others. Speed per byte is not the same comparison as speed per model.
 - Different drafts: DFlash2 on Splash, llama.cpp and oMLX, Mirai's speculator on uzu, MTP on Strata and Kapitsa.
   An MTP head drafts 2-3 tokens, a DFlash2 block up to 7-15: on code that caps MTP at about half DFlash2's tokens per cycle.
 - Mirai-S is the revision mirai 0.7.11 pins; the repository has newer weights since.
-- One run of each setup. At temperature 0 Splash 1.7.7-m1 did not always repeat its text between
+- Magnitude ran the newer upload of that file (@3260a77, the others @85a5118). Comparing a sample of every tensor,
+  only the MTP head differs, so its DFlash2 and no-draft rows use the same model weights as the others.
+- One run of each setup, unless noted. At temperature 0 Splash 1.7.7-m1 did not always repeat its text between
   server starts, so one prompt's tokens per cycle could move by about 5% (1.8.0-m1 fixes a race on
   M1/M2 that made Qwen4's output vary, paperniuk/splash#145; not re-checked here).
 - Some engines' fastest paths need newer GPUs (uzu's persistent MoE kernel is for M3 and later).
