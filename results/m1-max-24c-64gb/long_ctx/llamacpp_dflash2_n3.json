@@ -1,0 +1,134 @@
+{
+ "label": "llama.cpp b13083 DFlash2 M1 Max",
+ "model": "qwen4",
+ "rows": [
+  {
+   "prompt_tokens": 29453,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 69.5883022500202,
+   "wall_s": 75.72308891604189,
+   "decode_tok_s": 41.57205147592036,
+   "server_timings": {
+    "cache_n": 0,
+    "prompt_n": 29453,
+    "prompt_ms": 69565.254,
+    "prompt_per_token_ms": 2.3619072420466507,
+    "prompt_per_second": 423.38665219277425,
+    "predicted_n": 256,
+    "predicted_ms": 6134.476,
+    "predicted_per_token_ms": 24.056768627450978,
+    "predicted_per_second": 41.56834259356464,
+    "draft_n": 294,
+    "draft_n_accepted": 156
+   },
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 29453,
+    "total_tokens": 29709,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByMinimumReadings(\n  measurements: Measurement[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    t",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29130,
+   "completion_tokens": 256,
+   "cached": 28937,
+   "ttft_s": 0.622868665959686,
+   "wall_s": 8.45476074994076,
+   "decode_tok_s": 32.56254542707391,
+   "server_timings": {
+    "cache_n": 28937,
+    "prompt_n": 193,
+    "prompt_ms": 609.932,
+    "prompt_per_token_ms": 3.1602694300518137,
+    "prompt_per_second": 316.4287166438226,
+    "predicted_n": 256,
+    "predicted_ms": 7831.096,
+    "predicted_per_token_ms": 30.71018039215686,
+    "predicted_per_second": 32.56249189130104,
+    "draft_n": 374,
+    "draft_n_accepted": 129
+   },
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 29130,
+    "total_tokens": 29386,
+    "prompt_tokens_details": {
+     "cached_tokens": 28937
+    }
+   },
+   "text": "A hash map stores key-value pairs by running the key through a hash function, which converts it into an integer used to select a bucket (a slot in an underlying array). Ideally each key maps to a unique bucket, but since the number of possible keys far exceeds the number of buckets, two different keys can produce the same hash value. This is called a collision, and it is inevitable once the map gr",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29455,
+   "completion_tokens": 256,
+   "cached": 13,
+   "ttft_s": 66.00929612503387,
+   "wall_s": 71.11696987506002,
+   "decode_tok_s": 49.9309932521648,
+   "server_timings": {
+    "cache_n": 13,
+    "prompt_n": 29442,
+    "prompt_ms": 65926.816,
+    "prompt_per_token_ms": 2.2392098362882957,
+    "prompt_per_second": 446.58610541725534,
+    "predicted_n": 256,
+    "predicted_ms": 5106.866,
+    "predicted_per_token_ms": 20.026925490196078,
+    "predicted_per_second": 49.93277677542351,
+    "draft_n": 257,
+    "draft_n_accepted": 169
+   },
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 29455,
+    "total_tokens": 29711,
+    "prompt_tokens_details": {
+     "cached_tokens": 13
+    }
+   },
+   "text": "```typescript\ninterface Measurement {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  count: number;\n  mean: number;\n  min: number;\n  max: number;\n}\n\nfunction summarizeSitesByMinimumCount(\n  measurements: Measurement[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(measurements)) {\n    throw new TypeError(\"measurem",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29132,
+   "completion_tokens": 256,
+   "cached": 28939,
+   "ttft_s": 0.6093755839392543,
+   "wall_s": 8.346613208996132,
+   "decode_tok_s": 32.96070608787827,
+   "server_timings": {
+    "cache_n": 28939,
+    "prompt_n": 193,
+    "prompt_ms": 596.943,
+    "prompt_per_token_ms": 3.092968911917098,
+    "prompt_per_second": 323.3139512482767,
+    "predicted_n": 256,
+    "predicted_ms": 7736.499,
+    "predicted_per_token_ms": 30.339211764705883,
+    "predicted_per_second": 32.96064537719194,
+    "draft_n": 376,
+    "draft_n_accepted": 128
+   },
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 29132,
+    "total_tokens": 29388,
+    "prompt_tokens_details": {
+     "cached_tokens": 28939
+    }
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Ideally, every key maps to a unique slot, but since the number of possible keys far exceeds the number of available slots, collisions are inevitable \u2014 two different keys produce the same index.\n\nThe most common approach is chaining. Each slot holds a linked ",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}

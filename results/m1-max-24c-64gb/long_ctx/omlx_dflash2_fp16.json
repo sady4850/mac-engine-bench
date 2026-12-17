@@ -1,0 +1,135 @@
+{
+ "label": "oMLX 0.8.6rc1 DFlash2 FP16 M1 Max",
+ "model": "user-qwen4-oq4e-mtp",
+ "rows": [
+  {
+   "prompt_tokens": 29454,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 75.07972616702318,
+   "wall_s": 78.53761716699228,
+   "decode_tok_s": 73.76465091544192,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29454,
+    "completion_tokens": 256,
+    "total_tokens": 29710,
+    "input_tokens": 29454,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "model_load_duration": 26.37,
+    "time_to_first_token": 48.66,
+    "time_to_first_visible_token": 48.66,
+    "total_time": 52.12,
+    "prompt_eval_duration": 48.66,
+    "generation_duration": 3.46,
+    "prompt_tokens_per_second": 605.25,
+    "generation_tokens_per_second": 74.02
+   },
+   "text": "```typescript\ninterface Reading {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByMean(\n  readings: Reading[],\n  minimumReadings: number\n): SiteSummary[] {\n  if (!Array.isArray(readings)) {\n    throw new TypeError(\"reading",
+   "group": "code",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29131,
+   "completion_tokens": 256,
+   "cached": 28672,
+   "ttft_s": 1.491601875051856,
+   "wall_s": 6.761547666974366,
+   "decode_tok_s": 48.39397746174,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29131,
+    "completion_tokens": 256,
+    "total_tokens": 29387,
+    "input_tokens": 29131,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 28672
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 1.48,
+    "time_to_first_visible_token": 1.48,
+    "total_time": 6.75,
+    "prompt_eval_duration": 1.48,
+    "generation_duration": 5.27,
+    "prompt_tokens_per_second": 310.24,
+    "generation_tokens_per_second": 48.57
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Collisions occur when two different keys produce the same index. Since this is inevitable (the number of possible keys far exceeds the number of slots), every hash map needs a strategy for dealing with it.\n\nThe most common approach is chaining. Each bucket h",
+   "group": "prose",
+   "rep": 0
+  },
+  {
+   "prompt_tokens": 29454,
+   "completion_tokens": 256,
+   "cached": 0,
+   "ttft_s": 43.51240054203663,
+   "wall_s": 46.66546237503644,
+   "decode_tok_s": 80.89729054028751,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29454,
+    "completion_tokens": 256,
+    "total_tokens": 29710,
+    "input_tokens": 29454,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 43.5,
+    "time_to_first_visible_token": 43.5,
+    "total_time": 46.65,
+    "prompt_eval_duration": 43.5,
+    "generation_duration": 3.15,
+    "prompt_tokens_per_second": 677.1,
+    "generation_tokens_per_second": 81.17
+   },
+   "text": "```typescript\ninterface Reading {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  uniqueDays: number;\n  readingCount: number;\n  meanValue: number;\n  minValue: number;\n  maxValue: number;\n}\n\nfunction summarizeSitesByMean(\n  readings: Reading[],\n  minimumReadingCount: number\n): SiteSummary[] {\n  if (!Array.isArray(readings)) {\n    throw new TypeError(\"rea",
+   "group": "code",
+   "rep": 1
+  },
+  {
+   "prompt_tokens": 29131,
+   "completion_tokens": 256,
+   "cached": 28672,
+   "ttft_s": 1.4335174160078168,
+   "wall_s": 6.590058333007619,
+   "decode_tok_s": 49.463658759100795,
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 29131,
+    "completion_tokens": 256,
+    "total_tokens": 29387,
+    "input_tokens": 29131,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 28672
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 1.42,
+    "time_to_first_visible_token": 1.42,
+    "total_time": 6.57,
+    "prompt_eval_duration": 1.42,
+    "generation_duration": 5.16,
+    "prompt_tokens_per_second": 323.65,
+    "generation_tokens_per_second": 49.64
+   },
+   "text": "A hash map stores key-value pairs in an array, using a hash function to convert each key into an index that determines where the entry lives. Since the number of possible keys far exceeds the number of array slots, two different keys will sometimes map to the same index. This is a collision, and several strategies exist to resolve it.\n\nThe most common approach is chaining. Each array slot holds a ",
+   "group": "prose",
+   "rep": 1
+  }
+ ]
+}

@@ -39,6 +39,26 @@ oMLX's prefill level with Splash's at ~5,880 tokens. The decode gain on code is 
 oMLX was still speeding up over its three requests (64.6, 74.5, 80.8). Splash's code decode moved between
 two server starts (126.6 and 117.3), and its text at temperature 0 also differed within one start.
 
+### A ~29K-token document
+
+Measured on 17 December 2026 on the M1 Max (24-core GPU, 64 GB, AC power) using unchanged [bench/long_ctx.py](https://github.com/sady4850/mac-engine-bench/blob/dbecea7f97a56ef2c36cde82d9138d67bb073601/bench/long_ctx.py).
+The default 120,000-character Wikipedia excerpt was used with thinking off, 256 output tokens and two repetitions.
+Each repetition starts with code on a fresh prefix, then asks for prose after the same document.
+
+Cold prefill is prompt tokens divided by client-side time to first token (TTFT). Prefill and decode are in tok/s, and prose TTFT is in seconds. Values are listed in repetition order.
+
+| Engine | Cold prefill | Decode code | Decode prose | Prose TTFT | Cached prose tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Splash 1.8.0-m1 + DFlash2](long_ctx/splash_dflash2.json) | 633 / 636 | 110.3 / 105.7 | 56.5 / 54.0 | 7.68 / 7.70 | 24576 / 24576 |
+| [oMLX 0.8.6rc1 + DFlash2, FP16 activations](long_ctx/omlx_dflash2_fp16.json) | 392 / 677 | 73.8 / 80.9 | 48.4 / 49.5 | 1.49 / 1.43 | 28672 / 28672 |
+| [oMLX 0.8.6rc1 + DFlash2](long_ctx/omlx_dflash2.json) | 383 / 503 | 64.6 / 72.9 | 45.7 / 43.4 | 1.73 / 1.73 | 28672 / 28672 |
+| [llama.cpp b13083 + DFlash2, 3 tokens](long_ctx/llamacpp_dflash2_n3.json) | 423 / 446 | 41.6 / 49.9 | 32.6 / 33.0 | 0.62 / 0.61 | 28937 / 28939 |
+| [llama.cpp b13083, no draft](long_ctx/llamacpp_nospec.json) | 460 / 461 | 38.2 / 38.0 | 37.5 / 37.9 | 0.60 / 0.59 | 28938 / 28937 |
+
+The engine settings follow the [short-context setups](#setups). Both oMLX rows used [MLX Community oQ4e-MTP at b2ba2a3](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/tree/b2ba2a33a33b9885ec2795ad418bcf54735499d1), with MTP disabled, SSD n-gram offload enabled and a 48 GB memory guard. All drafted rows used Inco DFlash2 at c5a9152 (converted to Q8_0 GGUF for llama.cpp).
+
+oMLX cold-prefill time was lower on the second repetition in both modes. The individual measurements above preserve that run-to-run variation.
+
 ## Setups
 
 | Engine | Files | Server |
