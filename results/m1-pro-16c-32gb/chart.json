@@ -2,8 +2,8 @@
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
   "date": "Measured 8-18 Dec 2026",
-  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.1.77 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "rows": [
     {
       "engine": "Splash",
@@ -53,10 +53,13 @@
     },
     {
       "engine": "Strata",
-      "detail": "own IQ4_XS pack, MTP, 3 tokens",
+      "detail": "UD-IQ4_XS GGUF in its own pack, MTP, 3 tokens",
       "draft": "MTP",
-      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
-      "file": "strata_mtp.json"
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "files": [
+        "strata_mtp.json",
+        "strata_mtp_run2.json"
+      ]
     },
     {
       "engine": "Kapitsa",
@@ -71,6 +74,13 @@
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "file": "llamacpp_nospec.json"
+    },
+    {
+      "engine": "Strata",
+      "detail": "UD-IQ4_XS GGUF in its own pack, no MTP",
+      "draft": "None",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "file": "strata_nodraft.json"
     },
     {
       "engine": "Magnitude",
@@ -174,9 +184,12 @@
         },
         {
           "label": "Strata, MTP",
-          "file": "strata_mtp.json",
           "draft": "mtp",
-          "cluster": "mtp"
+          "cluster": "mtp",
+          "files": [
+            "strata_mtp.json",
+            "strata_mtp_run2.json"
+          ]
         },
         {
           "label": "Kapitsa, MTP",
@@ -234,9 +247,12 @@
       },
       {
         "engine": "Strata",
-        "weights": "own IQ4_XS pack",
+        "weights": "UD-IQ4_XS GGUF",
         "draft": "MTP",
-        "file": "strata_mtp.json"
+        "files": [
+          "strata_mtp.json",
+          "strata_mtp_run2.json"
+        ]
       },
       {
         "engine": "Kapitsa",

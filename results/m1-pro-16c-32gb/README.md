@@ -1,7 +1,7 @@
 # M1 Pro, 16-core GPU, 32 GB
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
-(Magnitude: 17 December; llama.cpp b13435: 18 December).
+(Magnitude: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December).
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files here.
 
 ## Results
@@ -21,9 +21,10 @@ Temperature 0, thinking off, 256 tokens out.
 | llama.cpp b13435 | UD-IQ4_XS GGUF | DFlash2, 3 tokens | 338 | 306 | 48.4 | 32.4 |
 | llama.cpp b13435 | UD-IQ4_XS GGUF | MTP, 3 tokens | 322 | 294 | 46.0 | 29.8 |
 | uzu (mirai CLI 0.7.11) | Mirai-S (trellis) | own speculator | 270 | 294 | 45.5 | 19.0 |
-| Strata 0.1.77 | UD-IQ4_XS GGUF (own pack) | MTP, 3 tokens | 259 | 310 | 35.5 | 27.2 |
+| Strata 0.2.34 | UD-IQ4_XS GGUF (own pack) | MTP, 3 tokens | 326 | 332 | 37.4 | 28.7 |
 | Kapitsa 0.2.45 | Nace MLX 4-bit | MTP, depth 2 | 295 | 307 | 35.2 | 28.9 |
 | llama.cpp b13435 | UD-IQ4_XS GGUF | none | 354 | 321 | 30.3 | 30.4 |
+| Strata 0.2.34 | UD-IQ4_XS GGUF (own pack) | no MTP (its suffix drafter stays on) | 339 | 355 | 29.6 | 29.1 |
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | DFlash2 (Magnitude's) | 275 | 413 | 28.1 | 16.1 |
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | MTP | 274 | 398 | 22.2 | 17.1 |
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | none | 260 | 404 | 17.3 | 17.6 |
@@ -44,7 +45,7 @@ of one verify pass, the second is how well the draft guesses:
 | llama.cpp, DFlash2, 3 tokens | 3.71 / 2.42 | ~13.0 |
 | llama.cpp, DFlash2, 7 tokens | 5.45 / 2.67 | ~9.1 |
 | llama.cpp, MTP, 3 tokens | 3.71 / 2.39 | ~12.4 |
-| Strata, MTP, 3 tokens | 2.7 / 2.06 | ~13.2 |
+| Strata, MTP, 3 tokens | 2.81 / 2.12 | ~13.2-13.6 |
 | Kapitsa, MTP depth 2 (KFlash) | 2.56 / 2.12 | ~13.7 |
 | Magnitude, its DFlash2 | 4.3-5.3 / 1.8-2.2 while the draft was on | 5-6.5 on code |
 
@@ -74,12 +75,12 @@ of each repetition (code, after a new document), the same two requests for every
 | Kapitsa | 229-240 | 29.3 / 35.4 | 24.2 / 29.8 |
 | Magnitude, DFlash2 | 282 | 21.8 / 21.5 | 14.5 / 14.0 |
 | Magnitude, no draft | 274-275 | 13.1 / 15.5 | 17.7 / 18.6 |
-| Strata | not measured | | |
+| Strata, MTP | 308-331 | 36.7 / 35.8 | 26.5 / 26.0 |
 
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
 document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
-cache did not take it) and Magnitude's (~105 s to the first token both times); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again).
+cache did not take it) and Magnitude's (~105 s to the first token both times); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again), and Strata reused 16K of the ~29K tokens (~39 s).
 
 ### What stands out
 
@@ -97,13 +98,23 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
   [`llamacpp-1.1.1/`](llamacpp-1.1.1).
 - uzu with Mirai-M is the closest, and the gap shrinks with a long document: at 29K, Splash leads
   by about 1.1x on decode and 1.17x on prefill.
-- Kapitsa and Strata with MTP land at about 35 tok/s: an MTP head drafts 2-3 tokens, here 2.6-2.7 tokens
+- Kapitsa and Strata with MTP land at 35-37 tok/s: an MTP head drafts 2-3 tokens, here 2.6-2.8 tokens
   per cycle at ~13-14 cycles per second. Kapitsa's KFlash tree has only the MTP head's candidates to work
   with here: it takes no block drafter for Qwen4. llama.cpp's MTP reaches 46.0 on code with 3.71 tokens per
   cycle (2.81 in 1.1.1): b13435 changed its Qwen4 MTP path
   ([#33702](https://github.com/ggml-org/llama.cpp/pull/33702),
   [#33778](https://github.com/ggml-org/llama.cpp/pull/33778)), and the newer upload of the file it ran has a
   new MTP head; these runs cannot tell the two apart.
+- Strata 0.2.34 against 0.1.77 (8 December): prefill +26% on a ~770-token prompt and +7% on ~5,880 (326 / 332
+  against 259 / 310), decode +5% on code and prose (37.4 / 28.7 against 35.5 / 27.2). The cycle rate is the same
+  (~13.2-13.6 per second); the decode gain is in tokens per cycle (2.81 against 2.7 on code), likely from the new MTP
+  sidecar 0.2.34 pins (made from Qwen's newer draft layer). The two server starts agree within 3%. On this Mac Strata's setup
+  installs the model without MTP (its Mac guide: a Mac under 96 GB skips the MTP layer); `--drafting mtp` turns
+  it on and the server picks `--spec 3`. Without MTP its suffix drafter still guesses from the prompt (28-32 of ~50
+  drafted tokens accepted on code), so that row is 29.6, not a pure single-token figure. DFlash2 is not offered for
+  Qwen4 on a Mac ("DFlash2 is for Qwen3.8-Flash-Next only"), and `STRATA_METAL_F16=1` (fp16 decode windows) changed
+  nothing measurable here (37.6 / 28.8, [`strata_mtp_f16.json`](strata_mtp_f16.json)). The 0.1.77 files are in
+  [`strata-0.1.77/`](strata-0.1.77).
 - oMLX has the cheapest verify cycle here (18-21 per second) but drafts short: its default block of 4
   verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~6. A block of 8
   does not help on this Mac: its adaptive controller still verifies 3-4 rows, and verifying all 8 halves
@@ -152,13 +163,13 @@ temperature 0, thinking off, the same prompts.
 | Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118 (the main branch has a newer first part since 7 December), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152, 1.8.0-m1's default (1.7.7-m1 rows: `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2) | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --revision 85a51187d937d87d799be9a10fa30732ee31432c --language-only --max-memory 24G --max-context 131072`, plus `--draft-model <draft> --draft-revision <rev>` to pin a draft; request `reasoning_effort: none`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings` |
 | uzu | `trymirai/Qwen4-35B-A3B-M` @7822ea7a and `trymirai/Qwen4-35B-A3B-S` @91e7a5a, the revisions mirai 0.7.11 pins | `mirai server --model trymirai/Qwen4-35B-A3B-M --port 8090`; request `reasoning_effort: disabled`; tokens per cycle from `usage.spec_verify_ct` |
 | llama.cpp | b13435 (commit 0c93da0) built from source with Metal; Homebrew's 1.2.0 predates the DFlash2 fix. The UD-IQ4_XS GGUF @3260a77, the newer upload (the 1.1.1 rows: @85a5118, see Caveats); the RadixArk draft @cb9d9b2 converted to GGUF Q8_0 with b13435's converter ([how](../../README.md#llamacpp-converting-a-dflash2-draft)) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` or `--spec-type draft-mtp --spec-draft-n-max 3`; request `reasoning_effort: none` |
-| Strata | the same UD-IQ4_XS GGUF, imported into Strata's own pack; MTP sidecar `Qwen4-35B-A3B-MTP.strata` (sha256 a88c15d2...) | 128K context, all 10,240 experts in its arena, `--mtp rt --spec 3`; request `reasoning_effort: off` |
+| Strata | Strata Terminal 0.2.34 (Control and engine 0.1.84, Metal) from the signed release; the UD-IQ4_XS GGUF @3260a77, placed in Strata's models folder (setup writes a 19.9 GB trunk view of it and its own pack); MTP sidecar `Qwen4-35B-A3B-MTP.strata` sha256 33251c4b..., the one 0.2.34 pins (0.1.77 rows: a88c15d2..., files in [`strata-0.1.77/`](strata-0.1.77)) | `strata launch --family qwen4-35b-a3b --model ud-iq4_xs --context 128k --vision off --parallel 1 --tune skip --drafting mtp` (the engine then runs `--mtp <rt> --spec 3`, all 10,240 experts in its arena) or `--drafting off`; request `reasoning_effort: off`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. MTP rows: medians of 6 requests from two server starts |
 | Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
 | oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
 | Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. Medians of 6 requests from two server starts with DFlash2 and without a draft, 3 from one start with MTP |
 
 Process memory: uzu 18.6-19.7 GB with Mirai-M, 13.6 GB with Mirai-S (its n-gram table stays on the
-SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load. Splash, Strata and oMLX keep their 11 GB n-gram (PLE) table on the SSD too.
+SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load; Strata 0.2.34 24.4 GB after filling its arena (20.6 GB resident). Splash, Strata and oMLX keep their 11 GB n-gram (PLE) table on the SSD too.
 
 ## Caveats
 
@@ -169,9 +180,12 @@ SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load. Splash, Str
 - Different drafts: DFlash2 on Splash, llama.cpp and oMLX, Mirai's speculator on uzu, MTP on Strata and Kapitsa.
   An MTP head drafts 2-3 tokens, a DFlash2 block up to 7-15: on code that caps MTP at about half DFlash2's tokens per cycle.
 - Mirai-S is the revision mirai 0.7.11 pins; the repository has newer weights since.
-- Magnitude and llama.cpp b13435 ran the newer upload of that file (@3260a77; Splash, Strata and llama.cpp 1.1.1
-  @85a5118). Comparing a sample of every tensor, only the MTP head differs, so their DFlash2 and no-draft rows
-  use the same model weights as the others; their MTP rows do not.
+- Magnitude, llama.cpp b13435 and Strata 0.2.34 ran the newer upload of that file (@3260a77; Splash, Strata 0.1.77
+  and llama.cpp 1.1.1 @85a5118). Comparing a sample of every tensor, only the MTP head differs, so their DFlash2 and
+  no-draft rows use the same model weights as the others; the llama.cpp and Magnitude MTP rows do not (Strata's MTP
+  is its own sidecar, not the file's head).
+- One Strata 0.2.34 start without MTP stopped answering for 593 s on a ~5,880-token prompt, and its watchdog
+  restarted the engine; the run was discarded and a new start completed. The MTP runs had no such stall.
 - The llama.cpp b13435 runs were taken with nothing else heavy open. A first attempt with a browser open pushed
   this 32 GB Mac into swap during the draft runs (a cold 29K prompt took 128-227 s instead of ~104 s, and
   decode dropped by up to 40%); it was discarded. The result files record macOS, power and the server command

@@ -5,8 +5,8 @@ const DATA = [
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8-18 Dec 2026",
-  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.1.77 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
    {
@@ -119,17 +119,21 @@ const DATA = [
    },
    {
     "engine": "Strata",
-    "detail": "own IQ4_XS pack, MTP, 3 tokens",
+    "detail": "UD-IQ4_XS GGUF in its own pack, MTP, 3 tokens",
     "draft": "MTP",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
     "short": {
-     "code": 35.5,
-     "prose": 27.2,
-     "prefill1k": 259.0,
-     "prefill8k": 310.0
+     "code": 37.4,
+     "prose": 28.7,
+     "prefill1k": 326.0,
+     "prefill8k": 332.0
     },
-    "long": null
+    "long": {
+     "code": 36.2,
+     "prose": 26.3,
+     "prefill29k": 319.0
+    }
    },
    {
     "engine": "Kapitsa",
@@ -166,6 +170,20 @@ const DATA = [
      "prose": 28.0,
      "prefill29k": 306.0
     }
+   },
+   {
+    "engine": "Strata",
+    "detail": "UD-IQ4_XS GGUF in its own pack, no MTP",
+    "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 29.6,
+     "prose": 29.1,
+     "prefill1k": 339.0,
+     "prefill8k": 355.0
+    },
+    "long": null
    },
    {
     "engine": "Magnitude",
