@@ -1,4 +1,5 @@
 """Decode after a ~29K-token document: cold prefill + code answer, then the same document + prose answer (prefix reused).
+A short warm-up request goes first and is not kept. Set BENCH_ENGINE and BENCH_SERVER_CMD as for bench_engine.py.
 
   long_ctx.py URL MODEL LABEL OUT.json EXTRA_JSON [CHARS]
 """
@@ -29,17 +30,29 @@ def document():
 def main(url, model, label, out, extra_json, chars="120000"):
     extra = json.loads(extra_json)
     doc = document()[: int(chars)]
-    rows = []
+    result = {"label": label, "url": url, "model": model, "extra": extra,
+              "meta": b.manifest(url, model, extra), "rows": []}
+
+    def save():  # after every request, so a failure later keeps what was measured
+        with open(out + ".part", "w") as f:
+            json.dump(result, f, indent=1)
+        os.replace(out + ".part", out)
+
+    # a short request first, so an engine that loads the model on its first request does not count that as prefill
+    w = b.stream(url, model, [{"role": "user", "content": f"warm-up {os.urandom(6).hex()}: say OK"}], 8, extra)
+    print(f"{label:6} warm-up ttft {w['ttft_s']:.1f}s" + (f" load {w['load_s']:.1f}s" if w["load_s"] else ""), flush=True)
     for rep in range(2):
         head = f"Document {rep} {os.urandom(6).hex()}:\n{doc}\n\n"
         for group, q in (("code", b.CODE), ("prose", b.PROSE)):
             r = b.stream(url, model, [{"role": "user", "content": head + q}], 256, extra)
             r.update(group=group, rep=rep)
-            rows.append(r)
+            b.check(r, 256, label)
+            result["rows"].append(r)
+            save()
             u = r.get("usage") or {}
             print(f"{label:6} rep {rep} {group:5} prompt {r['prompt_tokens']} cached {r['cached']} ttft {r['ttft_s']:.1f}s "
                   f"decode {r['decode_tok_s'] or 0:.1f} tok/s out {r['completion_tokens']} spec {u.get('spec_verify_ct')}", flush=True)
-    json.dump({"label": label, "model": model, "rows": rows}, open(out, "w"), indent=1)
+    save()
 
 
 if __name__ == "__main__":

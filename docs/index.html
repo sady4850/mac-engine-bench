@@ -68,6 +68,7 @@ footer p { margin: 0 0 10px; max-width: 90ch; }
   tbody th, td { padding: 2px 0; }
   .label { display: block; flex: 0 0 116px; font-size: 13px; color: var(--t2); }
 }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -80,7 +81,8 @@ footer p { margin: 0 0 10px; max-width: 90ch; }
   <div class="filters" id="filters"></div>
   <div class="stage">
     <div class="actions"><button type="button" id="copy">Copy link</button><button type="button" id="png">Download PNG</button></div>
-    <div id="view" aria-live="polite"></div>
+    <p id="status" class="vh" role="status"></p>
+    <div id="view"></div>
   </div>
   <footer id="foot"></footer>
 </main>
@@ -92,7 +94,9 @@ const METRICS = {
   long: [["code", "Decode, code", 1], ["prose", "Decode, prose", 1], ["prefill29k", "Cold prefill, ~29K tokens", 0]],
 };
 const TIE = 0.98;
-const LONG_NOTE = "After a 29K-token document: medians of 2 requests; prefill counts only requests that did not reuse the document from the cache.";
+const LONG_NOTE = "After a 29K-token document: two repetitions, each a new document with a code question, then the same document with a prose question. Decode: medians of the 2 requests of each kind. Cold prefill: the first question of each repetition.";
+// the short runs' note (sample counts) only under short prompts; the long view has its own notes
+const macNote = m => state.prompt === "long" ? `${m.versions}.` : `${m.date}. ${m.versions}. ${m.note}`;
 const longNotes = macs => [LONG_NOTE, ...macs.filter(m => m.long_note).map(m => `${m.name}: ${m.long_note}`)];
 const uniq = a => [...new Set(a)];
 const rowsAll = DATA.flatMap(m => m.rows.map(r => ({ ...r, mac: m })));
@@ -103,13 +107,18 @@ const options = {
   prompt: ["Prompt", [["short", "Short prompts"], ["long", "After a 29K-token document"]]],
   sort: ["Sort by", []],
 };
-const state = { mac: DATA[0].id, engine: "all", draft: "all", prompt: "short", sort: "code" };
+const DEFAULTS = { mac: DATA[0].id, engine: "all", draft: "all", prompt: "short", sort: "code" };
+const state = { ...DEFAULTS };
 
 const hash = () => "#" + new URLSearchParams(state);
+// links carry the full commit, tooltips the short one
+const short = ref => ref.replace(/@([0-9a-f]{7})[0-9a-f]*$/, "@$1");
 const hf = ref => { const [repo, rev] = ref.split("@"); return `https://huggingface.co/${repo}/tree/${rev}`; };
 const where = r => state.mac === "all" ? `${r.mac.name} · ${r.detail}` : r.detail;
 // how far behind the fastest one shown, empty for the fastest itself
-const behind = (v, best) => v === best ? "" : `−${Math.max(1, Math.round(100 * (1 - v / best)))}%`;
+const behind = (v, best) => v == null || v === best ? "" : `−${Math.max(1, Math.round(100 * (1 - v / best)))}%`;
+// a setup without this measurement shows a dash and sorts last
+const num = (v, digits) => v == null ? "–" : v.toFixed(digits);
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -117,12 +126,16 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-// the choice lives in the URL, so a view can be linked
-for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in state) state[k] = v;
+// the choice lives in the URL, so a view can be linked; what the URL leaves out goes back to the default
+function readHash() {
+  Object.assign(state, DEFAULTS);
+  for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (Object.hasOwn(DEFAULTS, k)) state[k] = v;
+}
+readHash();
 function validate() {
-  options.sort[1] = (METRICS[state.prompt] || METRICS.short).map(([id, name]) => [id, name]);
+  options.sort[1] = (Object.hasOwn(METRICS, state.prompt) ? METRICS[state.prompt] : METRICS.short).map(([id, name]) => [id, name]);
   for (const k of ["mac", "engine", "draft", "prompt", "sort"])
-    if (!options[k][1].some(([v]) => v === state[k])) state[k] = k === "sort" ? "code" : options[k][1][0][0];
+    if (!options[k][1].some(([v]) => v === state[k])) state[k] = k === "sort" ? DEFAULTS.sort : options[k][1][0][0];
 }
 
 function drawFilters() {
@@ -149,49 +162,54 @@ function current() {
     .filter(r => macs.includes(r.mac) && r[state.prompt])
     .filter(r => state.engine === "all" || r.engine === state.engine)
     .filter(r => state.draft === "all" || r.draft === state.draft)
-    .sort((a, b) => b[state.prompt][state.sort] - a[state.prompt][state.sort]);
-  const best = Object.fromEntries(metrics.map(([id]) => [id, Math.max(...rows.map(r => r[state.prompt][id]))]));
+    .sort((a, b) => (b[state.prompt][state.sort] ?? -1) - (a[state.prompt][state.sort] ?? -1));
+  const best = Object.fromEntries(metrics.map(([id]) => [id, Math.max(...rows.map(r => r[state.prompt][id] ?? 0))]));
   return { metrics, macs, rows, best };
 }
 
 function headline({ metrics, rows }) {
   const [, name, digits] = metrics.find(([id]) => id === state.sort);
   const r = rows[0];
-  return [r[state.prompt][state.sort].toFixed(digits), `${r.engine} on ${r.mac.name}: ${name[0].toLowerCase() + name.slice(1)}, ${r.mac.model}`];
+  return [num(r[state.prompt][state.sort], digits), `${r.engine} on ${r.mac.name}: ${name[0].toLowerCase() + name.slice(1)}, ${r.mac.model}`];
 }
 
 function draw() {
   const { metrics, macs, rows, best } = current();
   document.getElementById("png").disabled = !rows.length;
   const view = document.getElementById("view");
+  const status = document.getElementById("status");
   if (!rows.length) {
+    status.textContent = "No measurements for this choice.";
     view.replaceChildren(el("p", { className: "empty", textContent: "No measurements for this choice yet. Try another Mac, engine or draft, or add your own results with a pull request." }));
   } else {
     const [value, caption] = headline({ metrics, rows });
-    const head = el("tr", {}, el("th", { scope: "col", textContent: "Engine" }),
-      ...metrics.map(([, name]) => el("th", { scope: "col", textContent: name })));
-    const body = rows.map(r => el("tr", {},
-      el("th", { scope: "row" }, el("span", { className: "engine", textContent: r.engine }), el("span", { className: "detail", textContent: where(r) }),
+    status.textContent = `${rows.length} setup${rows.length > 1 ? "s" : ""} shown. Fastest: ${value} tokens per second, ${caption}.`;
+    // explicit roles keep the table a table for screen readers when the narrow layout turns it into blocks
+    const head = el("tr", { role: "row" }, el("th", { scope: "col", role: "columnheader", textContent: "Engine" }),
+      ...metrics.map(([, name]) => el("th", { scope: "col", role: "columnheader", textContent: name })));
+    const body = rows.map(r => el("tr", { role: "row" },
+      el("th", { scope: "row", role: "rowheader" }, el("span", { className: "engine", textContent: r.engine }), el("span", { className: "detail", textContent: where(r) }),
         el("span", { className: "links" }, ...[["weights", r.weights_repo], ["draft", r.draft_repo]].filter(([, ref]) => ref)
-          .map(([name, ref]) => el("a", { href: hf(ref), title: ref, textContent: name, ariaLabel: `${name}: ${ref}` })))),
+          .map(([name, ref]) => el("a", { href: hf(ref), title: short(ref), textContent: name, ariaLabel: `${name}: ${short(ref).split("@")[0]}` })))),
       ...metrics.map(([id, name, d]) => {
-        const v = r[state.prompt][id];
+        const v = r[state.prompt][id], top = v != null && v >= TIE * best[id];
         const bar = el("span", { className: "bar" });
-        bar.style.width = 100 * v / best[id] + "%";
+        bar.style.width = v == null ? "0" : 100 * v / best[id] + "%";
         const cell = el("div", { className: "cell" }, el("span", { className: "label", textContent: name }),
-          el("span", { className: "track" }, bar), el("span", { className: "num" }, v.toFixed(d), el("span", { className: "gap", textContent: behind(v, best[id]) })));
-        return el("td", { className: v >= TIE * best[id] ? "top" : "" }, cell);
+          el("span", { className: "track" }, bar), el("span", { className: "num" }, num(v, d), el("span", { className: "gap", textContent: behind(v, best[id]) }),
+            ...(top ? [el("span", { className: "vh", textContent: " (fastest shown, or within 2%)" })] : [])));
+        return el("td", { role: "cell", className: top ? "top" : "" }, cell);
       })));
     view.replaceChildren(
       el("div", { className: "hero" },
         el("div", {}, el("b", { textContent: value }), el("span", { textContent: "tok/s" })),
         el("p", { textContent: caption })),
       el("p", { className: "key" }, el("span", {}, el("i"), "fastest shown, or within 2% of it; −% is the gap to the fastest"), el("span", { textContent: "tokens per second, higher is better" })),
-      el("table", {}, el("thead", {}, head), el("tbody", {}, ...body)));
+      el("table", { role: "table" }, el("thead", { role: "rowgroup" }, head), el("tbody", { role: "rowgroup" }, ...body)));
   }
   document.getElementById("foot").replaceChildren(
     ...macs.flatMap(m => [el("p", {}, el("a", { href: `${REPO}/tree/main/results/${m.id}`, textContent: m.name }),
-      `: files, server commands and caveats. ${m.date}. ${m.versions}. ${m.note}`)]),
+      `: files, server commands and caveats. ${macNote(m)}`)]),
     ...(state.prompt === "long" ? longNotes(macs).map(t => el("p", { textContent: t })) : []),
     el("p", {}, el("a", { href: `${REPO}#add-your-mac`, textContent: "Add your Mac" })));
 }
@@ -215,7 +233,7 @@ function picture() {
   };
   const details = rows.map(r => wrap(where(r), 14, NAME - 16));
   const heights = details.map(d => ROW + 18 * (d.length - 1));
-  const notes = macs.flatMap(m => wrap(`${m.name}: ${m.date}. ${m.versions}. ${m.note}`, 15, W - 2 * PAD));
+  const notes = macs.flatMap(m => wrap(`${m.name}: ${macNote(m)}`, 15, W - 2 * PAD));
   if (state.prompt === "long") notes.push(...longNotes(macs).flatMap(t => wrap(t, 15, W - 2 * PAD)));
   const top = 276, bottom = top + heights.reduce((a, b) => a + b, 0) + 20;
   const H = bottom + 32 + 22 * notes.length + 40;
@@ -241,10 +259,10 @@ function picture() {
     text(r.engine, PAD, y + 22, 20);
     details[n].forEach((line, i) => text(line, PAD, y + 42 + 18 * i, 14, "--t2"));
     metrics.forEach(([id, , d], i) => {
-      const v = r[state.prompt][id], lead = v >= TIE * best[id], x = PAD + NAME + i * colW, w = Math.max(2, (colW - 88) * v / best[id]);
+      const v = r[state.prompt][id], lead = v != null && v >= TIE * best[id], x = PAD + NAME + i * colW, w = v == null ? 0 : Math.max(2, (colW - 88) * v / best[id]);
       c.fillStyle = color(lead ? "--lead" : "--bar");
       c.beginPath(); c.roundRect(x, y + 12, w, 20, [0, 4, 4, 0]); c.fill();
-      text(v.toFixed(d), x + w + 8, y + 29, 18, "--t1", lead ? 600 : 400);
+      text(num(v, d), x + w + 8, y + 29, 18, "--t1", lead ? 600 : 400);
       text(behind(v, best[id]), x + w + 8, y + 46, 13, "--t2");
     });
     y += heights[n];
@@ -280,7 +298,7 @@ document.getElementById("png").onclick = () => picture().toBlob(blob => {
 validate();
 drawFilters();
 draw();
-window.onhashchange = () => { for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in state) state[k] = v; validate(); drawFilters(); draw(); };
+window.onhashchange = () => { readHash(); validate(); drawFilters(); draw(); };
 </script>
 </body>
 </html>

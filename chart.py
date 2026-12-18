@@ -5,7 +5,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
-from summarize import load, median
+from summarize import load, median, prefill
 from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 330, 60, 26
@@ -18,10 +18,6 @@ PANELS = [
 
 def decode(r):
     return r["decode_tok_s"]
-
-
-def prefill(r):
-    return r["prompt_tokens"] / r["ttft_s"]
 
 
 def med(rows, group, f):
@@ -37,6 +33,17 @@ def bar(x, y, w, h, cls):
 def text(x, y, s, cls, size, anchor="start", weight=400):
     return (f'<text x="{x}" y="{y}" class="{cls}" font-size="{size}" font-weight="{weight}" '
             f'text-anchor="{anchor}">{escape(s)}</text>')
+
+
+def wrap(s, width):
+    lines, cur = [], ""
+    for w in s.split():
+        if cur and len(cur) + len(w) >= width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    return lines + [cur]
 
 
 def main(folder):
@@ -68,23 +75,26 @@ def main(folder):
     for i, (title, unit, _, _) in enumerate(PANELS):
         out.append(text(PAD + NAME_W + i * panel_w, y, title, "t2", 19))
     y += 24
+    tops = [max(r["values"][i] for r in rows) for i in range(len(PANELS))]
     for row in rows:
         mid = y + ROW_H / 2
-        cls = "lead" if row["engine"] == lead else "bar"
-        out.append(text(PAD, mid - 2, row["engine"], "t1", 26, weight=600 if cls == "lead" else 400))
+        out.append(text(PAD, mid - 2, row["engine"], "t1", 26, weight=600 if row is rows[0] else 400))
         out.append(text(PAD, mid + 22, row["detail"], "t2", 16))
         for i, (_, _, _, fmt) in enumerate(PANELS):
-            top = max(r["values"][i] for r in rows)
+            top = tops[i]
             x0 = PAD + NAME_W + i * panel_w
             w = (panel_w - 92) * row["values"][i] / top
-            out.append(bar(x0, mid - BAR_H / 2, w, BAR_H, cls))
+            # the lead colour marks the fastest setup of each column, not every column of the fastest engine
+            out.append(bar(x0, mid - BAR_H / 2, w, BAR_H, "lead" if row["values"][i] == top else "bar"))
             out.append(text(x0 + w + 10, mid + 9, fmt.format(row["values"][i]), "t1 num", 24))
         y += ROW_H
     y += 28
     out.append(f'<line class="rule" x1="0" x2="{W}" y1="{y}" y2="{y}"/>')
-    out.append(text(PAD, y + 40, spec["versions"], "t2", 18))
-    out.append(text(PAD, y + 70, spec["note"], "t2", 18))
-    h = y + 100
+    y += 40
+    for line in [spec["versions"]] + wrap(spec["note"], 120):
+        out.append(text(PAD, y, line, "t2", 18))
+        y += 30
+    h = y
 
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 0 {W} {h:.0f}" '
            f'role="img" aria-label="{escape(spec["title"])} on {escape(spec["subtitle"])}: decode and prefill speed by engine">'

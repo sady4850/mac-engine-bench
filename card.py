@@ -6,7 +6,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
-from summarize import median
+from summarize import load, median
 from theme import css
 
 W, PAD = 1200, 64
@@ -38,7 +38,7 @@ def main(folder, theme=None, out_name="card.svg"):
     card = spec["card"]
     rows = []
     for r in card["rows"]:
-        data = json.load(open(os.path.join(folder, r["file"])))["rows"]
+        data = load(folder, r)  # "file", or "files" for runs pooled
         rows.append({**r, "value": median(x["decode_tok_s"] for x in data if x["group"] == "code")})
     rows.sort(key=lambda r: -r["value"])
     top = rows[0]["value"]

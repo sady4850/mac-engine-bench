@@ -22,6 +22,7 @@ Speed only: nothing here measures answer quality.
 ## Run it
 
 ```sh
+export BENCH_ENGINE="engine and version" BENCH_SERVER_CMD="the server command, with files and revisions"
 python3 bench/bench_engine.py http://127.0.0.1:8000/v1/chat/completions MODEL LABEL out.json '{"reasoning_effort": "none"}'
 python3 bench/long_ctx.py http://127.0.0.1:8000/v1/chat/completions MODEL LABEL out_29k.json '{"reasoning_effort": "none"}'
 ```
@@ -29,8 +30,19 @@ python3 bench/long_ctx.py http://127.0.0.1:8000/v1/chat/completions MODEL LABEL 
 `bench_engine.py`: 4 warm-up requests, then 3 prefill requests of ~1K and ~8K target tokens (the
 prompts come out at ~770 and ~5,880 tokens with this tokenizer; each starts with a random nonce, so
 nothing is cached), 3 code answers and 3 prose answers of 256 tokens. Timing is the client's: prefill
-is prompt tokens over time to the first streamed token, decode is tokens after the first over the
-time between the first and the last.
+is prompt tokens over time to the first streamed token, so it includes the chat template, tokenizing and the
+first decode step; decode is tokens after the first over the time between the first and the last streamed
+chunk. If the engine reports loading the model inside a request (oMLX's `model_load_duration`), that time is
+left out of prefill. Each result file also keeps the engine's own prefill figure where it reports one
+(`server_prefill_tok_s`), the time and size of every streamed chunk (an engine that streams a block of
+drafted tokens at once shows it there), the finish reason, the full answer, and a `meta` record: the Mac,
+macOS, power, `BENCH_ENGINE`, `BENCH_SERVER_CMD` and the server's `/v1/models`. A request whose stream
+carries an error or no token count stops the run; an answer shorter than 256 tokens prints a warning. The
+file is written after every request.
+
+`long_ctx.py` sends one short warm-up request, then twice: a new ~29K-token document with a code question,
+and the same document with a prose question. Cold prefill on the pages is the first question of each
+repetition; the second shows whether the engine reuses the document.
 
 `long_ctx.py` downloads its document, the WikiText-2 test text, from
 [sady4850/quant-references](https://huggingface.co/datasets/sady4850/quant-references) on first use
@@ -52,20 +64,19 @@ and checks its sha256.
 
 ### llama.cpp: converting a DFlash2 draft
 
-llama.cpp 1.1.1 (commit 1579b0254) has `draft-dflash2`, but its converter fails on the Qwen4-35B-A3B draft (`RadixArk/Qwen4-35B-A3B-Dflash2`):
-`DFlashModel.set_vocab` calls the Qwen4 class's `set_vocab`, which calls `super()` on a DFlash
-instance (`TypeError: super(type, obj)`). It converts when the target directory names the draft's
-own architecture, so the draft takes the plain Qwen3 vocabulary path:
+Use llama.cpp b13435 or later (Homebrew's 1.2.0 is older). Before
+[#33695](https://github.com/ggml-org/llama.cpp/pull/33695) llama.cpp gave Qwen4-35B-A3B's DFlash2 drafts
+the wrong hidden state, and its converter failed on them. Now the converter writes
+`dflash.target_feature_tap = attn_input` into the draft, and llama.cpp reads it; a draft converted by an older
+llama.cpp lacks the key and still runs the old way, so convert it again:
 
 ```sh
-# target: config.json and tokenizer-compat/* of Qwen/Qwen4-35B-A3B
-mkdir target && cp tokenizer-compat/* target/
-python3 -c "import json; c = json.load(open('config.json')); c['architectures'] = ['DFlash2DraftModel']; json.dump(c, open('target/config.json', 'w'))"
+# target: config.json, tokenizer_config.json and tokenizer-compat/* of Qwen/Qwen4-35B-A3B
 python3 convert_hf_to_gguf.py <RadixArk/Qwen4-35B-A3B-Dflash2 snapshot> --target-model-dir target \
   --outtype q8_0 --outfile dflash2-Qwen4-35B-A3B-Q8_0.gguf
 ```
 
-The draft GGUF then says pre-tokenizer `qwen35` against the target's `qwen4`; it loads and drafts.
+Check the result: `dflash.target_feature_tap` is `attn_input` and `tokenizer.ggml.pre` is `qwen4`.
 
 ## License
 

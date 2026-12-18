@@ -4,17 +4,17 @@ const DATA = [
   "id": "m1-pro-16c-32gb",
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
-  "date": "Measured 8-17 Dec 2026",
-  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp 1.1.1 · Strata 0.1.77 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Magnitude: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "date": "Measured 8-18 Dec 2026",
+  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.1.77 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
    {
     "engine": "Splash",
     "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
-    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
      "code": 94.2,
      "prose": 49.7,
@@ -31,7 +31,7 @@ const DATA = [
     "engine": "uzu",
     "detail": "Mirai-M (4-bit), own speculator",
     "draft": "Own speculator",
-    "weights_repo": "trymirai/Qwen4-35B-A3B-M@7822ea7a",
+    "weights_repo": "trymirai/Qwen4-35B-A3B-M@7822ea7a2ffbde94054b8f5fc9bf4d158bf4c111",
     "draft_repo": null,
     "short": {
      "code": 80.5,
@@ -42,15 +42,15 @@ const DATA = [
     "long": {
      "code": 75.3,
      "prose": 34.5,
-     "prefill29k": 357.0
+     "prefill29k": 354.0
     }
    },
    {
     "engine": "oMLX",
     "detail": "MLX 4-bit, DFlash2, FP16 activations",
     "draft": "DFlash2",
-    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992",
-    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
     "short": {
      "code": 67.0,
      "prose": 45.6,
@@ -67,8 +67,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "MLX 4-bit, DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992",
-    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
     "short": {
      "code": 60.1,
      "prose": 38.7,
@@ -85,7 +85,7 @@ const DATA = [
     "engine": "uzu",
     "detail": "Mirai-S (trellis), own speculator",
     "draft": "Own speculator",
-    "weights_repo": "trymirai/Qwen4-35B-A3B-S@91e7a5a",
+    "weights_repo": "trymirai/Qwen4-35B-A3B-S@91e7a5a73748f7b27a43d0434474ae984dc45ab2",
     "draft_repo": null,
     "short": {
      "code": 45.5,
@@ -96,32 +96,32 @@ const DATA = [
     "long": {
      "code": 41.8,
      "prose": 20.2,
-     "prefill29k": 309.0
+     "prefill29k": 305.0
     }
    },
    {
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
     "draft": "DFlash2",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
-    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
     "short": {
-     "code": 37.2,
-     "prose": 27.3,
-     "prefill1k": 334.0,
-     "prefill8k": 276.0
+     "code": 48.4,
+     "prose": 32.4,
+     "prefill1k": 338.0,
+     "prefill8k": 306.0
     },
     "long": {
-     "code": 34.7,
-     "prose": 24.9,
-     "prefill29k": 288.0
+     "code": 43.6,
+     "prose": 29.0,
+     "prefill29k": 281.0
     }
    },
    {
     "engine": "Strata",
     "detail": "own IQ4_XS pack, MTP, 3 tokens",
     "draft": "MTP",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
     "draft_repo": null,
     "short": {
      "code": 35.5,
@@ -135,7 +135,7 @@ const DATA = [
     "engine": "Kapitsa",
     "detail": "Nace MLX 4-bit, MTP depth 2",
     "draft": "MTP",
-    "weights_repo": "nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918",
+    "weights_repo": "nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918330af8f80d23b56821e02394efa4f71f4",
     "draft_repo": null,
     "short": {
      "code": 35.2,
@@ -153,22 +153,26 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, no draft",
     "draft": "None",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a5118",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
     "short": {
-     "code": 30.8,
-     "prose": 30.8,
-     "prefill1k": 347.0,
-     "prefill8k": 318.0
+     "code": 30.3,
+     "prose": 30.4,
+     "prefill1k": 354.0,
+     "prefill8k": 321.0
     },
-    "long": null
+    "long": {
+     "code": 28.2,
+     "prose": 28.0,
+     "prefill29k": 306.0
+    }
    },
    {
     "engine": "Magnitude",
     "detail": "UD-IQ4_XS GGUF, own DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
-    "draft_repo": "magnitudedev/Qwen4-35B-A3B-GGUF@8cc98e9",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "magnitudedev/Qwen4-35B-A3B-GGUF@8cc98e98b3d032819822cb24e6f1c3053e81af16",
     "short": {
      "code": 28.1,
      "prose": 16.1,
@@ -178,14 +182,28 @@ const DATA = [
     "long": {
      "code": 21.7,
      "prose": 14.3,
-     "prefill29k": 281.0
+     "prefill29k": 282.0
     }
+   },
+   {
+    "engine": "Magnitude",
+    "detail": "UD-IQ4_XS GGUF, MTP",
+    "draft": "MTP",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 22.2,
+     "prose": 17.1,
+     "prefill1k": 274.0,
+     "prefill8k": 398.0
+    },
+    "long": null
    },
    {
     "engine": "Magnitude",
     "detail": "UD-IQ4_XS GGUF, no draft",
     "draft": "None",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
     "short": {
      "code": 17.3,
@@ -196,7 +214,7 @@ const DATA = [
     "long": {
      "code": 14.3,
      "prose": 18.2,
-     "prefill29k": 273.0
+     "prefill29k": 274.0
     }
    }
   ]
@@ -208,14 +226,14 @@ const DATA = [
   "date": "Measured 10 Dec 2026",
   "versions": "Splash 1.8.0-m1 · oMLX 0.8.6rc1 · llama.cpp b13083",
   "note": "macOS 26.7.3, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
-  "long_note": "Measured 17 Dec 2026. oMLX's cold prefill differed a lot between its two requests: 392 and 677 with FP16 activations, 383 and 503 without.",
+  "long_note": "Measured 17 Dec 2026. Cold prefill is the first question of each repetition. oMLX loaded the model inside its first request (26.4 s with FP16 activations, 16.8 s without); that time is left out.",
   "rows": [
    {
     "engine": "Splash",
     "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
-    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
      "code": 125.8,
      "prose": 61.2,
@@ -232,8 +250,8 @@ const DATA = [
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2, FP16 activations",
     "draft": "DFlash2",
-    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
-    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
      "code": 94.1,
      "prose": 61.7,
@@ -243,15 +261,15 @@ const DATA = [
     "long": {
      "code": 77.3,
      "prose": 48.9,
-     "prefill29k": 535.0
+     "prefill29k": 641.0
     }
    },
    {
     "engine": "oMLX",
     "detail": "oQ4e MLX, DFlash2 draft",
     "draft": "DFlash2",
-    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
-    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
      "code": 74.5,
      "prose": 52.9,
@@ -261,15 +279,15 @@ const DATA = [
     "long": {
      "code": 68.8,
      "prose": 44.6,
-     "prefill29k": 443.0
+     "prefill29k": 497.0
     }
    },
    {
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
     "draft": "DFlash2",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
-    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
      "code": 52.3,
      "prose": 38.3,
@@ -286,7 +304,7 @@ const DATA = [
     "engine": "llama.cpp",
     "detail": "UD-IQ4_XS GGUF, no draft",
     "draft": "None",
-    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
     "short": {
      "code": 41.2,

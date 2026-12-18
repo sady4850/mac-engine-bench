@@ -4,14 +4,14 @@
   "date": "Measured 10 Dec 2026",
   "versions": "Splash 1.8.0-m1 · oMLX 0.8.6rc1 · llama.cpp b13083",
   "note": "macOS 26.7.3, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
-  "long_note": "Measured 17 Dec 2026. oMLX's cold prefill differed a lot between its two requests: 392 and 677 with FP16 activations, 383 and 503 without.",
+  "long_note": "Measured 17 Dec 2026. Cold prefill is the first question of each repetition. oMLX loaded the model inside its first request (26.4 s with FP16 activations, 16.8 s without); that time is left out.",
   "rows": [
     {
       "engine": "Splash",
       "detail": "UD-IQ4_XS GGUF, Inco DFlash2 draft",
       "draft": "DFlash2",
-      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
-      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
       "files": [
         "splash_180_inco.json",
         "splash_180_inco_run2.json"
@@ -21,31 +21,31 @@
       "engine": "oMLX",
       "detail": "oQ4e MLX, DFlash2, FP16 activations",
       "draft": "DFlash2",
-      "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
-      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+      "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
       "file": "omlx_dflash_fp16.json"
     },
     {
       "engine": "oMLX",
       "detail": "oQ4e MLX, DFlash2 draft",
       "draft": "DFlash2",
-      "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a3",
-      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+      "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
       "file": "omlx_dflash.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
       "draft": "DFlash2",
-      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
-      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
       "file": "llamacpp_dflash2_n3.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, no draft",
       "draft": "None",
-      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "file": "llamacpp_nospec.json"
     }
   ]

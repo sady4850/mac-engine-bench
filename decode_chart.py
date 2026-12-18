@@ -6,7 +6,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
-from summarize import median
+from summarize import load as load_rows, median
 from theme import css
 
 W, PAD = 1200, 56
@@ -49,7 +49,7 @@ def passes(r):
 
 
 def load(folder, point):
-    rows = [r for r in json.load(open(os.path.join(folder, point["file"])))["rows"] if r["group"] == "code"]
+    rows = [r for r in load_rows(folder, point) if r["group"] == "code"]
     decode = median(r["decode_tok_s"] for r in rows)
     if point["draft"] == "none":
         per_pass = 1.0
@@ -57,6 +57,10 @@ def load(folder, point):
         per_pass = decode / point["passes_per_s"]
     else:
         per_pass = median(n / p for p, n in map(passes, rows) if p)
+    if "passes_per_s" not in point and point["draft"] != "none":
+        # passes per second of each request, then the median, rather than one median divided by another
+        rates = [r["decode_tok_s"] * p / n for r in rows for p, n in [passes(r)] if p]
+        return {**point, "decode": decode, "per_pass": per_pass, "rate": median(rates)}
     return {**point, "decode": decode, "per_pass": per_pass, "rate": decode / per_pass}
 
 
@@ -170,12 +174,16 @@ def mechanism(folder, spec):
         else:
             out.append(text(cx + 14, cy - 56, label, "t1", 26, "end"))
             out.append(text(cx + 14, cy - 26, val, "t1 num", 26, "end", 600))
-    cl = [p for p in pts if p.get("cluster")]
-    cx = sum(sx(p["rate"]) for p in cl) / len(cl)
-    cy = sy(min(p["per_pass"] for p in cl)) + 50
-    lo, hi = min(p["decode"] for p in cl), max(p["decode"] for p in cl)
-    out.append(text(cx, cy, pm["cluster_label"], "t1", 26, "middle"))
-    out.append(text(cx, cy + 30, f"{lo:.1f}-{hi:.1f}", "t1 num", 26, "middle", 600))
+    # setups too close to label one by one share a label: "cluster" names the group in "clusters"
+    for key, group in pm["clusters"].items():
+        cl = [p for p in pts if p.get("cluster") == key]
+        lo, hi = min(p["decode"] for p in cl), max(p["decode"] for p in cl)
+        if group.get("pos") == "left":
+            cx, cy, anchor = min(sx(p["rate"]) for p in cl) - 24, sy(sum(p["per_pass"] for p in cl) / len(cl)) - 2, "end"
+        else:
+            cx, cy, anchor = sum(sx(p["rate"]) for p in cl) / len(cl), sy(min(p["per_pass"] for p in cl)) + 50, "middle"
+        out.append(text(cx, cy, group["label"], "t1", 26, anchor))
+        out.append(text(cx, cy + 30, f"{lo:.1f}-{hi:.1f}", "t1 num", 26, anchor, 600))
 
     h = footer(out, py1 + 96, pm["notes"] + [spec["note"], spec["versions"]])
     save(folder, "passes.svg", out, h, f'{pm["title"]}: {pm["subtitle"]}')

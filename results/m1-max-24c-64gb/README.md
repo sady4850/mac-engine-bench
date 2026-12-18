@@ -48,14 +48,17 @@ same document in front. Two repetitions, both shown in order:
 | Engine | Cold prefill | Decode code | Decode prose | Second question: first token, s | Cached tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Splash | 633 / 636 | **110.3 / 105.7** | **56.5 / 54.0** | 7.7 / 7.7 | 24,576 |
-| oMLX, FP16 activations | 392 / 677 | 73.8 / 80.9 | 48.4 / 49.5 | 1.5 / 1.4 | 28,672 |
-| oMLX | 383 / 503 | 64.6 / 72.9 | 45.7 / 43.4 | 1.7 / 1.7 | 28,672 |
+| oMLX, FP16 activations | 605 / 677 | 73.8 / 80.9 | 48.4 / 49.5 | 1.5 / 1.4 | 28,672 |
+| oMLX | 490 / 503 | 64.6 / 72.9 | 45.7 / 43.4 | 1.7 / 1.7 | 28,672 |
 | llama.cpp, DFlash2, 3 tokens | 423 / 446 | 41.6 / 49.9 | 32.6 / 33.0 | 0.6 / 0.6 | 28,937-28,939 |
 | llama.cpp, no draft | 460 / 461 | 38.2 / 38.0 | 37.5 / 37.9 | 0.6 / 0.6 | 28,937-28,938 |
 
-Splash leads on decode. On cold prefill it is the steady one; oMLX was much slower on its first repetition than
-on its second in both modes, and with FP16 activations its second one (677) is the fastest here, so two
-repetitions do not settle that column. On the second question Splash is the slowest to the first token: it
+Splash leads on decode. oMLX loads the model inside its first request, and these runs had no warm-up
+before the document: the first repetition's time to the first token included 26.4 s of loading with FP16
+activations and 16.8 s without (oMLX reports it as `model_load_duration`). The cold prefill column leaves that
+out; with it, the first repetitions read 392 and 383. Without the load, oMLX with FP16 activations prefills the
+document as fast as Splash or faster (605 / 677 against 633 / 636), and without FP16 at about 500. `long_ctx.py`
+now sends a short warm-up request first. On the second question Splash is the slowest to the first token: it
 reuses 24,576 tokens and prefills the last ~4.6K again, while llama.cpp and oMLX reuse nearly all of the document.
 
 ## Setups
@@ -68,17 +71,22 @@ reuses 24,576 tokens and prefills the last ~4.6K again, while llama.cpp and oMLX
 
 ### Converting the Inco draft for llama.cpp
 
-The workaround of the main README works with the converter of llama.cpp b12999, with one more step: the
+These runs used the workaround that llama.cpp needed before b13435, with the converter of b12999, and one more step: the
 current `tokenizer-compat/tokenizer_config.json` of `Qwen/Qwen4-35B-A3B` names `TokenizersBackend`, a
 tokenizer class that the converter's transformers does not have (`ValueError: Tokenizer class
 TokenizersBackend does not exist`). Setting `tokenizer_class` to `Qwen2TokenizerFast` in the copy in the
-target folder converts it; the vocabulary files are unchanged.
+target folder converts it; the vocabulary files are unchanged. From b13435 on, convert as in the
+[main README](../../README.md#llamacpp-converting-a-dflash2-draft) instead.
 
 ## Caveats
 
 - Different weights on oMLX: an oQ4e build instead of `mlx-community/Qwen4-35B-A3B-4bit-text`, and Inco's
   draft instead of RadixArk's. The oMLX rows compare engines on this Mac, not the same file as the M1 Pro page.
-- llama.cpp b13083 with Inco's draft here, 1.1.1 with RadixArk's on the M1 Pro page; UD-IQ4_XS at a newer
+- llama.cpp b13083 predates [ggml-org/llama.cpp#33695](https://github.com/ggml-org/llama.cpp/pull/33695),
+  which gives Qwen4's DFlash2 drafts the hidden state they were trained on. Its DFlash2 rows here understate
+  llama.cpp: on the M1 Pro the fix (b13435, with the draft converted again) took code decode with 3 draft
+  tokens from 37.2 to 48.4 tok/s and tokens per cycle from 2.81 to 3.71. Not re-measured on this Mac.
+- llama.cpp b13083 with Inco's draft here, b13435 with RadixArk's on the M1 Pro page; UD-IQ4_XS at a newer
   revision of its first part.
 - macOS 26.7.3 here, 27.2.1 on the M1 Pro page.
 - One run per setup (two for Splash on the short prompts). Speed only: nothing here measures answer quality.

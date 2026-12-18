@@ -3,7 +3,7 @@ import glob
 import json
 import os
 
-from summarize import load, median
+from summarize import load, long as summary_long, short as summary_short
 
 
 def rounded(value, digits):
@@ -11,23 +11,20 @@ def rounded(value, digits):
 
 
 def short(rows):
-    group = lambda g: [r for r in rows if r["group"] == g]
-    prefill = lambda g: rounded(median(r["prompt_tokens"] / r["ttft_s"] for r in group(g)), 0)
-    decode = lambda g: rounded(median(r["decode_tok_s"] for r in group(g)), 1)
-    return {"code": decode("code"), "prose": decode("prose"),
-            "prefill1k": prefill("prefill 1K"), "prefill8k": prefill("prefill 8K")}
+    s = summary_short(rows)
+    return {"code": rounded(s["code"], 1), "prose": rounded(s["prose"], 1),
+            "prefill1k": rounded(s["prefill1k"], 0), "prefill8k": rounded(s["prefill8k"], 0)}
 
 
 def long(folder, row):
-    """The same setup after a ~29K-token document (<file>_29k.json), if it was run; prefill from uncached requests"""
+    """The same setup after a ~29K-token document (<file>_29k.json), if it was run; prefill from the first question
+    of each repetition (summarize.cold)"""
     files = [f.replace(".json", "_29k.json") for f in row.get("files") or [row["file"]]]
     files = [f for f in files if os.path.exists(os.path.join(folder, f))]
     if not files:
         return None
-    rows = load(folder, {"files": files})
-    decode = lambda g: rounded(median(r["decode_tok_s"] for r in rows if r["group"] == g), 1)
-    cold = [r["prompt_tokens"] / r["ttft_s"] for r in rows if (r.get("cached") or 0) < 1000]
-    return {"code": decode("code"), "prose": decode("prose"), "prefill29k": rounded(median(cold), 0)}
+    s = summary_long(load(folder, {"files": files}))
+    return {"code": rounded(s["code"], 1), "prose": rounded(s["prose"], 1), "prefill29k": rounded(s["prefill29k"], 0)}
 
 
 def main():
