@@ -4,8 +4,8 @@ const DATA = [
   "id": "m1-pro-16c-32gb",
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
-  "date": "Measured 8-18 Dec 2026",
-  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "date": "Measured 8-22 Dec 2026",
+  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
@@ -16,15 +16,15 @@ const DATA = [
     "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
     "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
     "short": {
-     "code": 94.2,
-     "prose": 49.7,
-     "prefill1k": 460.0,
-     "prefill8k": 460.0
+     "code": 110.1,
+     "prose": 56.8,
+     "prefill1k": 532.0,
+     "prefill8k": 546.0
     },
     "long": {
-     "code": 82.6,
-     "prose": 40.1,
-     "prefill29k": 416.0
+     "code": 96.8,
+     "prose": 49.7,
+     "prefill29k": 519.0
     }
    },
    {

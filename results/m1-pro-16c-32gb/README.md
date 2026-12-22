@@ -1,7 +1,7 @@
 # M1 Pro, 16-core GPU, 32 GB
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
-(Magnitude: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December).
+(Magnitude: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1: 22 December).
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files in
 [`runs/`](runs), one folder per engine version.
 
@@ -14,7 +14,7 @@ Temperature 0, thinking off, 256 tokens out.
 
 | Engine | Weights | Draft | Prefill ~770 | Prefill ~5,880 | Decode code | Decode prose |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Splash (splash-m1 1.8.0-m1) | UD-IQ4_XS GGUF | DFlash2 (Inco) | **460** | **460** | **94.2** | **49.7** |
+| Splash (splash-m1 1.9.1-m1) | UD-IQ4_XS GGUF | DFlash2 (Inco) | **532** | **546** | **110.1** | **56.8** |
 | uzu (mirai CLI 0.7.11) | Mirai-M (4-bit) | own speculator | 338 | 340 | 80.5 | 37.5 |
 | oMLX 0.8.6rc1, FP16 activations | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 366 | 413 | 67.0 | 45.6 |
 | oMLX 0.8.6rc1 | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 300 | 326 | 60.1 | 38.7 |
@@ -36,7 +36,7 @@ of one verify pass, the second is how well the draft guesses:
 
 | Engine, draft | Tokens per cycle, code / prose | Cycles per second |
 | --- | --- | ---: |
-| Splash, Inco DFlash2 (16-row block) | 5.7-6.2 / 2.9-3.1 | 15-17 |
+| Splash, Inco DFlash2 (16-row block) | 5.6-6.4 / 2.8-3.0 | 17-20 |
 | uzu Mirai-M, own speculator | 5.6-5.7 / 2.6 | ~14.4 |
 | uzu Mirai-S, own speculator | 5.6-5.7 / 2.3-2.5 | ~8.0 |
 | oMLX, DFlash2, block 4, adaptive (default) | 3.3-3.4 / 1.9 | ~18-20 |
@@ -66,7 +66,7 @@ of each repetition (code, after a new document), the same two requests for every
 
 | Engine | Cold prefill | Decode code | Decode prose |
 | --- | ---: | --- | --- |
-| Splash | 415-417 | 83.7 / 81.5 | 40.8 / 39.4 |
+| Splash | 518-519 | 102.0 / 91.7 | 48.5 / 50.8 |
 | uzu, Mirai-M | 349-359 | 74.8 / 75.7 | 35.8 / 33.2 |
 | uzu, Mirai-S | 301-309 | 43.0 / 40.6 | 20.8 / 19.6 |
 | llama.cpp, DFlash2, 3 tokens | 281 | 43.7 / 43.4 | 26.9 / 31.2 |
@@ -81,7 +81,7 @@ of each repetition (code, after a new document), the same two requests for every
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
 document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
-cache did not take it) and Magnitude's (~105 s to the first token both times); Splash reused it both times (~12 s, the last 4.6K tokens prefilled again), and Strata reused 16K of the ~29K tokens (~39 s).
+cache did not take it) and Magnitude's (~105 s to the first token both times); Splash reused it both times (~9 s, the last 4.6K tokens prefilled again), and Strata reused 16K of the ~29K tokens (~39 s).
 
 ### What stands out
 
@@ -97,8 +97,8 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
   code but 24.6 on prose; the charts keep 3. The draft has to be converted again with b13435 or later (see
   Setups): an older GGUF has no `dflash.target_feature_tap` key and runs as before. The 1.1.1 files are in
   [`runs/llamacpp-1.1.1/`](runs/llamacpp-1.1.1).
-- uzu with Mirai-M is the closest, and the gap shrinks with a long document: at 29K, Splash leads
-  by about 1.1x on decode and 1.17x on prefill.
+- uzu with Mirai-M is the closest on code. Splash leads it by about 1.4x on code and 1.5x on prose, and at 29K
+  by about 1.3x on code, 1.4x on prose and 1.5x on prefill.
 - Kapitsa and Strata with MTP land at 35-37 tok/s: an MTP head drafts 2-3 tokens, here 2.6-2.8 tokens
   per cycle at ~13-14 cycles per second. Kapitsa's KFlash tree has only the MTP head's candidates to work
   with here: it takes no block drafter for Qwen4. llama.cpp's MTP reaches 46.0 on code with 3.71 tokens per
@@ -123,7 +123,16 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
 - FP16 activations (oMLX's opt-in `activation_fp16_enabled`) add 22-27% to prefill and 11-18% to decode.
   M1 and M2 have no native bfloat16 arithmetic, so a bf16 forward is emulated. The table keeps both rows
   because the option is off by default; nothing here checks whether FP16 changes answer quality.
-- Splash's own update did not move it much here. 1.8.0-m1 brought faster Qwen4 decode and Inco's DFlash2
+- Splash 1.9.1-m1 against 1.8.0-m1 (9 December), same weights, draft and flags: prefill +16% on ~770 tokens and +19% on
+  ~5,880, decode +17% on code and +14% on prose. At 29K cold prefill is up 25% (519 against 416) and decode 17% on
+  code and 24% on prose. Tokens per cycle did not change (6.17 on code, 2.93 on prose), so the decode gain is in
+  cycles per second. The 1.9.1-m1 row is the median of 6 requests from two server starts, the 29K row is from one.
+- Splash's `--kv-format nvfp4`, the 4-bit KV cache Qwen4 was trained with, costs little speed on this Mac: 518 / 535 on
+  prefill, 108.8 on code and 54.7 on prose, 1-4% below the default int8, and about the spread between server starts. By
+  Splash's own memory plan it keeps 450,545 tokens of context in memory against 262,129 with int8 (at
+  `--max-memory 24G`). All int8 runs came first, then all NVFP4 runs, and a browser was open when the NVFP4 session
+  began. The table keeps the default; the files are `inco_nvfp4*.json` in [`runs/splash-1.9.1/`](runs/splash-1.9.1).
+- The update before that did not move Splash much here. 1.8.0-m1 brought faster Qwen4 decode and Inco's DFlash2
   draft (fine-tuned from RadixArk's on long contexts) as the default. On this Mac the engine change alone is
   within run-to-run noise, and the new draft adds about 3% on code and 4% on prose from tokens per cycle
   (prose in both runs, code only in the pooled median). The 1.8.0-m1 rows are medians of 6 requests from two
@@ -134,6 +143,7 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
   | 1.7.7-m1 | RadixArk @cb9d9b2 (its default) | 478 / 463 | 93.7 | 48.8 |
   | 1.8.0-m1 | RadixArk @cb9d9b2 | 444 / 457 | 91.5 | 47.9 |
   | 1.8.0-m1 | Inco @c5a9152 (its default) | 460 / 460 | 94.2 | 49.7 |
+  | 1.9.1-m1 | Inco @c5a9152 (its default) | 532 / 546 | 110.1 | 56.8 |
 
 - Magnitude 0.3.36 prefills a ~5,880-token prompt faster than llama.cpp on the same file (413 against 321), but its
   decode is slow on this Mac: 17 tok/s without a draft against llama.cpp's 30, and 28 on code with its DFlash2.
@@ -162,7 +172,7 @@ temperature 0, thinking off, the same prompts.
 
 | Engine | Files | Server |
 | --- | --- | --- |
-| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118 (the main branch has a newer first part since 7 December), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152, 1.8.0-m1's default (1.7.7-m1 rows: `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2) | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --revision 85a51187d937d87d799be9a10fa30732ee31432c --language-only --max-memory 24G --max-context 131072`, plus `--draft-model <draft> --draft-revision <rev>` to pin a draft; request `reasoning_effort: none`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings` |
+| Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118 (the main branch has a newer first part since 7 December), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152, the default since 1.8.0-m1 (1.7.7-m1 rows: `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2) | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --revision 85a51187d937d87d799be9a10fa30732ee31432c --language-only --max-memory 24G --max-context 131072`, plus `--draft-model <draft> --draft-revision <rev>` to pin a draft; request `reasoning_effort: none`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings` |
 | uzu | `trymirai/Qwen4-35B-A3B-M` @7822ea7a and `trymirai/Qwen4-35B-A3B-S` @91e7a5a, the revisions mirai 0.7.11 pins | `mirai server --model trymirai/Qwen4-35B-A3B-M --port 8090`; request `reasoning_effort: disabled`; tokens per cycle from `usage.spec_verify_ct` |
 | llama.cpp | b13435 (commit 0c93da0) built from source with Metal; Homebrew's 1.2.0 predates the DFlash2 fix. The UD-IQ4_XS GGUF @3260a77, the newer upload (the 1.1.1 rows: @85a5118, see Caveats); the RadixArk draft @cb9d9b2 converted to GGUF Q8_0 with b13435's converter ([how](../../README.md#llamacpp-converting-a-dflash2-draft)) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` or `--spec-type draft-mtp --spec-draft-n-max 3`; request `reasoning_effort: none` |
 | Strata | Strata Terminal 0.2.34 (Control and engine 0.1.84, Metal) from the signed release; the UD-IQ4_XS GGUF @3260a77, placed in Strata's models folder (setup writes a 19.9 GB trunk view of it and its own pack); MTP sidecar `Qwen4-35B-A3B-MTP.strata` sha256 33251c4b..., the one 0.2.34 pins (0.1.77 rows: a88c15d2..., files in [`runs/strata-0.1.77/`](runs/strata-0.1.77)) | `strata launch --family qwen4-35b-a3b --model ud-iq4_xs --context 128k --vision off --parallel 1 --tune skip --drafting mtp` (the engine then runs `--mtp <rt> --spec 3`, all 10,240 experts in its arena) or `--drafting off`; request `reasoning_effort: off`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. MTP rows: medians of 6 requests from two server starts |

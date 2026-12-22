@@ -1,8 +1,8 @@
 {
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
-  "date": "Measured 8-18 Dec 2026",
-  "versions": "Splash 1.8.0-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "date": "Measured 8-22 Dec 2026",
+  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "rows": [
     {
@@ -11,7 +11,10 @@
       "draft": "DFlash2",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
       "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
-      "file": "runs/splash-1.8.0/inco.json"
+      "files": [
+        "runs/splash-1.9.1/inco.json",
+        "runs/splash-1.9.1/inco_run2.json"
+      ]
     },
     {
       "engine": "uzu",
@@ -128,12 +131,15 @@
         },
         {
           "label": "Splash, Inco DFlash2 draft",
-          "file": "runs/splash-1.8.0/inco.json",
+          "files": [
+            "runs/splash-1.9.1/inco.json",
+            "runs/splash-1.9.1/inco_run2.json"
+          ],
           "draft": "block"
         }
       ],
       "notes": [
-        "Both engines load unsloth's UD-IQ4_XS file (llama.cpp the newer upload, whose tensors differ only in the MTP head). llama.cpp's draft is the RadixArk DFlash2 converted to GGUF Q8_0 with b13435's converter; Splash with that same RadixArk draft: 91.5 tok/s. Passes per second = decode / tokens per pass; tokens per pass from the servers' accepted draft token counts."
+        "Both engines load unsloth's UD-IQ4_XS file (llama.cpp the newer upload, whose tensors differ only in the MTP head). llama.cpp's draft is the RadixArk DFlash2 converted to GGUF Q8_0 with b13435's converter; Splash 1.8.0-m1 with that same RadixArk draft: 91.5 tok/s, with Inco's 94.2. Passes per second = decode / tokens per pass; tokens per pass from the servers' accepted draft token counts."
       ]
     },
     "passes": {
@@ -147,7 +153,10 @@
       "points": [
         {
           "label": "Splash",
-          "file": "runs/splash-1.8.0/inco.json",
+          "files": [
+            "runs/splash-1.9.1/inco.json",
+            "runs/splash-1.9.1/inco_run2.json"
+          ],
           "draft": "block",
           "pos": "right"
         },
@@ -225,7 +234,10 @@
         "engine": "Splash",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2",
-        "file": "runs/splash-1.8.0/inco.json"
+        "files": [
+          "runs/splash-1.9.1/inco.json",
+          "runs/splash-1.9.1/inco_run2.json"
+        ]
       },
       {
         "engine": "uzu",
