@@ -2,8 +2,8 @@
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
   "date": "Measured 8-22 Dec 2026",
-  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 and 0.2.38 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "rows": [
     {
       "engine": "Splash",
@@ -56,7 +56,7 @@
     },
     {
       "engine": "Strata",
-      "detail": "UD-IQ4_XS GGUF in its own pack, MTP, 3 tokens",
+      "detail": "0.2.34, UD-IQ4_XS GGUF, MTP",
       "draft": "MTP",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "files": [
@@ -80,10 +80,38 @@
     },
     {
       "engine": "Strata",
-      "detail": "UD-IQ4_XS GGUF in its own pack, no MTP",
+      "detail": "0.2.38, UD-IQ4_XS GGUF, MTP",
+      "draft": "MTP",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "files": [
+        "runs/strata-0.2.38/mtp.json",
+        "runs/strata-0.2.38/mtp_run2.json"
+      ]
+    },
+    {
+      "engine": "Strata",
+      "detail": "0.2.34, UD-IQ4_XS GGUF, no MTP",
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "file": "runs/strata-0.2.34/nodraft.json"
+    },
+    {
+      "engine": "Strata",
+      "detail": "0.2.38, UD-IQ4_XS GGUF, DFlash2 draft",
+      "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@e2d573467f835d61d460885e34eb2b0fdd52f187",
+      "files": [
+        "runs/strata-0.2.38/dflash2.json",
+        "runs/strata-0.2.38/dflash2_run2.json"
+      ]
+    },
+    {
+      "engine": "Strata",
+      "detail": "0.2.38, UD-IQ4_XS GGUF, no draft",
+      "draft": "None",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "file": "runs/strata-0.2.38/nodraft.json"
     },
     {
       "engine": "Magnitude",
@@ -192,7 +220,7 @@
           "cluster": "llama"
         },
         {
-          "label": "Strata, MTP",
+          "label": "Strata 0.2.34, MTP",
           "draft": "mtp",
           "cluster": "mtp",
           "files": [
@@ -222,7 +250,7 @@
           "pos": "left"
         },
         "mtp": {
-          "label": "Strata and Kapitsa, MTP"
+          "label": "Strata 0.2.34, Kapitsa: MTP"
         }
       }
     }
@@ -259,7 +287,7 @@
       },
       {
         "engine": "Strata",
-        "weights": "UD-IQ4_XS GGUF",
+        "weights": "0.2.34, UD-IQ4_XS GGUF",
         "draft": "MTP",
         "files": [
           "runs/strata-0.2.34/mtp.json",
