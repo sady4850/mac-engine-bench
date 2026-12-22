@@ -54,10 +54,13 @@ and checks its sha256.
 2. Start each engine's server, with the files and flags of an existing page where your Mac allows it,
    or with what you run day to day, and write down which.
 3. Run both scripts against each server.
-4. Put the JSON files in `results/<chip>-<gpu cores>c-<memory>gb/` (for example `m4-max-40c-128gb`) with a
-   `README.md` like the existing ones: macOS, power, engine versions, files with revisions, server
-   commands, and a table from `python3 summarize.py results/<folder>`. For charts, add a `chart.json`
-   like the existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`).
+4. Put the JSON files in `results/<chip>-<gpu cores>c-<memory>gb/runs/<engine>-<version>/<setup>.json` (for example
+   `m4-max-40c-128gb/runs/llamacpp-b13435/dflash2_n3.json`). `_run2` marks a second server start and `_29k` the
+   `long_ctx.py` run of the same setup; other conditions get their own folder (`uzu-0.7.11-battery`). A new engine
+   version gets a new folder, and `chart.json` says which files are published. Next to `runs/`, add a
+   `README.md` like the existing ones: macOS, power, engine versions, files with revisions, server commands,
+   and a table from `python3 summarize.py results/<folder>`. For charts, add a `chart.json` like the
+   existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`).
    `python3 build_site.py` adds the same `chart.json` rows to the results page in `docs/`. Open a pull request.
 
 ## Engine notes

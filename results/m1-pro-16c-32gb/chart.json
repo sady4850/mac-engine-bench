@@ -11,14 +11,14 @@
       "draft": "DFlash2",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
       "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
-      "file": "splash_180_inco.json"
+      "file": "runs/splash-1.8.0/inco.json"
     },
     {
       "engine": "uzu",
       "detail": "Mirai-M (4-bit), own speculator",
       "draft": "Own speculator",
       "weights_repo": "trymirai/Qwen4-35B-A3B-M@7822ea7a2ffbde94054b8f5fc9bf4d158bf4c111",
-      "file": "uzu_mirai_m.json"
+      "file": "runs/uzu-0.7.11/mirai_m.json"
     },
     {
       "engine": "oMLX",
@@ -26,7 +26,7 @@
       "draft": "DFlash2",
       "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
       "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
-      "file": "omlx_dflash_fp16.json"
+      "file": "runs/omlx-0.8.6rc1/dflash_fp16.json"
     },
     {
       "engine": "oMLX",
@@ -34,14 +34,14 @@
       "draft": "DFlash2",
       "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
       "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
-      "file": "omlx_dflash.json"
+      "file": "runs/omlx-0.8.6rc1/dflash.json"
     },
     {
       "engine": "uzu",
       "detail": "Mirai-S (trellis), own speculator",
       "draft": "Own speculator",
       "weights_repo": "trymirai/Qwen4-35B-A3B-S@91e7a5a73748f7b27a43d0434474ae984dc45ab2",
-      "file": "uzu_mirai_s.json"
+      "file": "runs/uzu-0.7.11/mirai_s.json"
     },
     {
       "engine": "llama.cpp",
@@ -49,7 +49,7 @@
       "draft": "DFlash2",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
-      "file": "llamacpp_dflash2_n3.json"
+      "file": "runs/llamacpp-b13435/dflash2_n3.json"
     },
     {
       "engine": "Strata",
@@ -57,8 +57,8 @@
       "draft": "MTP",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "files": [
-        "strata_mtp.json",
-        "strata_mtp_run2.json"
+        "runs/strata-0.2.34/mtp.json",
+        "runs/strata-0.2.34/mtp_run2.json"
       ]
     },
     {
@@ -66,21 +66,21 @@
       "detail": "Nace MLX 4-bit, MTP depth 2",
       "draft": "MTP",
       "weights_repo": "nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918330af8f80d23b56821e02394efa4f71f4",
-      "file": "kapitsa_mtp.json"
+      "file": "runs/kapitsa-0.2.45/mtp.json"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, no draft",
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
-      "file": "llamacpp_nospec.json"
+      "file": "runs/llamacpp-b13435/nospec.json"
     },
     {
       "engine": "Strata",
       "detail": "UD-IQ4_XS GGUF in its own pack, no MTP",
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
-      "file": "strata_nodraft.json"
+      "file": "runs/strata-0.2.34/nodraft.json"
     },
     {
       "engine": "Magnitude",
@@ -89,8 +89,8 @@
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "draft_repo": "magnitudedev/Qwen4-35B-A3B-GGUF@8cc98e98b3d032819822cb24e6f1c3053e81af16",
       "files": [
-        "magnitude_dflash2.json",
-        "magnitude_dflash2_run2.json"
+        "runs/magnitude-0.3.36/dflash2.json",
+        "runs/magnitude-0.3.36/dflash2_run2.json"
       ]
     },
     {
@@ -98,7 +98,7 @@
       "detail": "UD-IQ4_XS GGUF, MTP",
       "draft": "MTP",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
-      "file": "magnitude_mtp.json"
+      "file": "runs/magnitude-0.3.36/mtp.json"
     },
     {
       "engine": "Magnitude",
@@ -106,8 +106,8 @@
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "files": [
-        "magnitude_nospec.json",
-        "magnitude_nospec_run2.json"
+        "runs/magnitude-0.3.36/nospec.json",
+        "runs/magnitude-0.3.36/nospec_run2.json"
       ]
     }
   ],
@@ -118,17 +118,17 @@
       "rows": [
         {
           "label": "llama.cpp, no draft",
-          "file": "llamacpp_nospec.json",
+          "file": "runs/llamacpp-b13435/nospec.json",
           "draft": "none"
         },
         {
           "label": "llama.cpp, RadixArk DFlash2 draft, 3 tokens",
-          "file": "llamacpp_dflash2_n3.json",
+          "file": "runs/llamacpp-b13435/dflash2_n3.json",
           "draft": "block"
         },
         {
           "label": "Splash, Inco DFlash2 draft",
-          "file": "splash_180_inco.json",
+          "file": "runs/splash-1.8.0/inco.json",
           "draft": "block"
         }
       ],
@@ -147,38 +147,38 @@
       "points": [
         {
           "label": "Splash",
-          "file": "splash_180_inco.json",
+          "file": "runs/splash-1.8.0/inco.json",
           "draft": "block",
           "pos": "right"
         },
         {
           "label": "uzu, Mirai-M",
-          "file": "uzu_mirai_m.json",
+          "file": "runs/uzu-0.7.11/mirai_m.json",
           "draft": "block",
           "pos": "below"
         },
         {
           "label": "uzu, Mirai-S",
-          "file": "uzu_mirai_s.json",
+          "file": "runs/uzu-0.7.11/mirai_s.json",
           "draft": "block",
           "pos": "left"
         },
         {
           "label": "oMLX, FP16 activations",
-          "file": "omlx_dflash_fp16.json",
+          "file": "runs/omlx-0.8.6rc1/dflash_fp16.json",
           "draft": "block",
           "passes_per_s": 20.5,
           "pos": "right"
         },
         {
           "label": "llama.cpp, DFlash2",
-          "file": "llamacpp_dflash2_n3.json",
+          "file": "runs/llamacpp-b13435/dflash2_n3.json",
           "draft": "block",
           "cluster": "llama"
         },
         {
           "label": "llama.cpp, MTP",
-          "file": "llamacpp_mtp3.json",
+          "file": "runs/llamacpp-b13435/mtp3.json",
           "draft": "mtp",
           "cluster": "llama"
         },
@@ -187,19 +187,19 @@
           "draft": "mtp",
           "cluster": "mtp",
           "files": [
-            "strata_mtp.json",
-            "strata_mtp_run2.json"
+            "runs/strata-0.2.34/mtp.json",
+            "runs/strata-0.2.34/mtp_run2.json"
           ]
         },
         {
           "label": "Kapitsa, MTP",
-          "file": "kapitsa_mtp.json",
+          "file": "runs/kapitsa-0.2.45/mtp.json",
           "draft": "mtp",
           "cluster": "mtp"
         },
         {
           "label": "llama.cpp, no draft",
-          "file": "llamacpp_nospec.json",
+          "file": "runs/llamacpp-b13435/nospec.json",
           "draft": "none",
           "pos": "above"
         }
@@ -225,48 +225,48 @@
         "engine": "Splash",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2",
-        "file": "splash_180_inco.json"
+        "file": "runs/splash-1.8.0/inco.json"
       },
       {
         "engine": "uzu",
         "weights": "Mirai-M",
         "draft": "own speculator",
-        "file": "uzu_mirai_m.json"
+        "file": "runs/uzu-0.7.11/mirai_m.json"
       },
       {
         "engine": "oMLX",
         "weights": "MLX 4-bit, FP16 activations",
         "draft": "DFlash2",
-        "file": "omlx_dflash_fp16.json"
+        "file": "runs/omlx-0.8.6rc1/dflash_fp16.json"
       },
       {
         "engine": "llama.cpp",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2",
-        "file": "llamacpp_dflash2_n3.json"
+        "file": "runs/llamacpp-b13435/dflash2_n3.json"
       },
       {
         "engine": "Strata",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "MTP",
         "files": [
-          "strata_mtp.json",
-          "strata_mtp_run2.json"
+          "runs/strata-0.2.34/mtp.json",
+          "runs/strata-0.2.34/mtp_run2.json"
         ]
       },
       {
         "engine": "Kapitsa",
         "weights": "Nace MLX 4-bit",
         "draft": "MTP",
-        "file": "kapitsa_mtp.json"
+        "file": "runs/kapitsa-0.2.45/mtp.json"
       },
       {
         "engine": "Magnitude",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2",
         "files": [
-          "magnitude_dflash2.json",
-          "magnitude_dflash2_run2.json"
+          "runs/magnitude-0.3.36/dflash2.json",
+          "runs/magnitude-0.3.36/dflash2_run2.json"
         ]
       }
     ],

@@ -2,7 +2,8 @@
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
 (Magnitude: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December).
-`python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files here.
+`python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files in
+[`runs/`](runs), one folder per engine version.
 
 ## Results
 
@@ -95,7 +96,7 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
   prose from 27.3 to 32.4, so a draft now pays on prose too (30.4 without one). 7 draft tokens give 49.8 on
   code but 24.6 on prose; the charts keep 3. The draft has to be converted again with b13435 or later (see
   Setups): an older GGUF has no `dflash.target_feature_tap` key and runs as before. The 1.1.1 files are in
-  [`llamacpp-1.1.1/`](llamacpp-1.1.1).
+  [`runs/llamacpp-1.1.1/`](runs/llamacpp-1.1.1).
 - uzu with Mirai-M is the closest, and the gap shrinks with a long document: at 29K, Splash leads
   by about 1.1x on decode and 1.17x on prefill.
 - Kapitsa and Strata with MTP land at 35-37 tok/s: an MTP head drafts 2-3 tokens, here 2.6-2.8 tokens
@@ -113,8 +114,8 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
   it on and the server picks `--spec 3`. Without MTP its suffix drafter still guesses from the prompt (28-32 of ~50
   drafted tokens accepted on code), so that row is 29.6, not a pure single-token figure. DFlash2 is not offered for
   Qwen4 on a Mac ("DFlash2 is for Qwen3.8-Flash-Next only"), and `STRATA_METAL_F16=1` (fp16 decode windows) changed
-  nothing measurable here (37.6 / 28.8, [`strata_mtp_f16.json`](strata_mtp_f16.json)). The 0.1.77 files are in
-  [`strata-0.1.77/`](strata-0.1.77).
+  nothing measurable here (37.6 / 28.8, [`mtp_f16.json`](runs/strata-0.2.34/mtp_f16.json)). The 0.1.77 files are in
+  [`runs/strata-0.1.77/`](runs/strata-0.1.77).
 - oMLX has the cheapest verify cycle here (18-21 per second) but drafts short: its default block of 4
   verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~6. A block of 8
   does not help on this Mac: its adaptive controller still verifies 3-4 rows, and verifying all 8 halves
@@ -148,7 +149,8 @@ cache did not take it) and Magnitude's (~105 s to the first token both times); S
 - Mirai-S decodes at about half Mirai-M's speed with the same acceptance: on M1 a trellis-coded
   weight costs more to decode than a 4-bit one, so each verify cycle takes ~1.8x longer.
 - Battery: the Mirai-M and llama.cpp 1.1.1 runs were repeated on AC after a first set on battery
-  ([`battery/`](battery)). The short runs were within 2-3% on decode. After the 29K document llama.cpp's prose
+  ([uzu](runs/uzu-0.7.11-battery), [llama.cpp](runs/llamacpp-1.1.1-battery)). The short runs were within
+  2-3% on decode. After the 29K document llama.cpp's prose
   decode was about 6% slower on battery (23.2-23.5 against 24.5-25.2 on AC), its code 2-3%; Mirai-M was within
   run-to-run noise. Every table here is on AC.
 
@@ -163,7 +165,7 @@ temperature 0, thinking off, the same prompts.
 | Splash | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @85a5118 (the main branch has a newer first part since 7 December), draft `incoai/Qwen4-35B-A3B-DFlash2` @c5a9152, 1.8.0-m1's default (1.7.7-m1 rows: `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2) | `splash-m1 serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --revision 85a51187d937d87d799be9a10fa30732ee31432c --language-only --max-memory 24G --max-context 131072`, plus `--draft-model <draft> --draft-revision <rev>` to pin a draft; request `reasoning_effort: none`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings` |
 | uzu | `trymirai/Qwen4-35B-A3B-M` @7822ea7a and `trymirai/Qwen4-35B-A3B-S` @91e7a5a, the revisions mirai 0.7.11 pins | `mirai server --model trymirai/Qwen4-35B-A3B-M --port 8090`; request `reasoning_effort: disabled`; tokens per cycle from `usage.spec_verify_ct` |
 | llama.cpp | b13435 (commit 0c93da0) built from source with Metal; Homebrew's 1.2.0 predates the DFlash2 fix. The UD-IQ4_XS GGUF @3260a77, the newer upload (the 1.1.1 rows: @85a5118, see Caveats); the RadixArk draft @cb9d9b2 converted to GGUF Q8_0 with b13435's converter ([how](../../README.md#llamacpp-converting-a-dflash2-draft)) | `llama-server -m <UD-IQ4_XS-00001-of-00002.gguf> -ngl 99 -c 32768 -np 1 -fa on --jinja --no-mmproj`, plus `-md <draft.gguf> -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 3` or `--spec-type draft-mtp --spec-draft-n-max 3`; request `reasoning_effort: none` |
-| Strata | Strata Terminal 0.2.34 (Control and engine 0.1.84, Metal) from the signed release; the UD-IQ4_XS GGUF @3260a77, placed in Strata's models folder (setup writes a 19.9 GB trunk view of it and its own pack); MTP sidecar `Qwen4-35B-A3B-MTP.strata` sha256 33251c4b..., the one 0.2.34 pins (0.1.77 rows: a88c15d2..., files in [`strata-0.1.77/`](strata-0.1.77)) | `strata launch --family qwen4-35b-a3b --model ud-iq4_xs --context 128k --vision off --parallel 1 --tune skip --drafting mtp` (the engine then runs `--mtp <rt> --spec 3`, all 10,240 experts in its arena) or `--drafting off`; request `reasoning_effort: off`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. MTP rows: medians of 6 requests from two server starts |
+| Strata | Strata Terminal 0.2.34 (Control and engine 0.1.84, Metal) from the signed release; the UD-IQ4_XS GGUF @3260a77, placed in Strata's models folder (setup writes a 19.9 GB trunk view of it and its own pack); MTP sidecar `Qwen4-35B-A3B-MTP.strata` sha256 33251c4b..., the one 0.2.34 pins (0.1.77 rows: a88c15d2..., files in [`runs/strata-0.1.77/`](runs/strata-0.1.77)) | `strata launch --family qwen4-35b-a3b --model ud-iq4_xs --context 128k --vision off --parallel 1 --tune skip --drafting mtp` (the engine then runs `--mtp <rt> --spec 3`, all 10,240 experts in its arena) or `--drafting off`; request `reasoning_effort: off`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. MTP rows: medians of 6 requests from two server starts |
 | Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
 | oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
 | Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. Medians of 6 requests from two server starts with DFlash2 and without a draft, 3 from one start with MTP |

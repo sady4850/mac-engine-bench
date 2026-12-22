@@ -3,7 +3,8 @@
 Qwen4-35B-A3B. macOS 26.7.3, on AC power, 10 December 2026. Measured with `bench/bench_engine.py` of
 mac-engine-bench, unchanged: temperature 0, thinking off (`reasoning_effort: none`), 256 tokens out,
 medians of 3 requests, client-side timing.
-`python3 summarize.py results/m1-max-24c-64gb` prints the medians below from the JSON files here.
+`python3 summarize.py results/m1-max-24c-64gb` prints the medians below from the JSON files in
+[`runs/`](runs), one folder per engine version.
 
 ## Results
 

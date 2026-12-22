@@ -1,6 +1,7 @@
 """Medians from a Mac's results folder, the numbers in its README.md: python3 summarize.py results/<mac>
 
-Prints every JSON file, then every chart.json row (with "files", several runs pooled into one median)."""
+Prints every JSON file in runs/<engine>-<version>/, then every chart.json row
+(with "files", several runs pooled into one median)."""
 import glob
 import json
 import os
@@ -51,25 +52,23 @@ def fmt(v, digits):
 
 
 def main(folder):
-    print(f"{'file':38} {'prefill 1K':>10} {'prefill 8K':>10} {'code':>7} {'prose':>7}")
-    for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
-        if os.path.basename(path) == "chart.json":
-            continue
+    print(f"{'file':44} {'prefill 1K':>10} {'prefill 8K':>10} {'code':>7} {'prose':>7}")
+    for path in sorted(glob.glob(os.path.join(folder, "runs", "*", "*.json"))):
         rows = json.load(open(path))["rows"]
-        name = os.path.basename(path)
+        name = os.path.relpath(path, os.path.join(folder, "runs"))
         if any("rep" in r for r in rows):
             for r in rows:
                 p = f"{prefill(r):.0f}" if r["group"] == "code" else f"cached {r.get('cached') or 0}"
                 note = f" (load {load_s(r):.1f}s left out)" if load_s(r) else ""
-                print(f"{name:38} rep {r['rep']} {r['group']:5} prompt {r['prompt_tokens']} "
+                print(f"{name:44} rep {r['rep']} {r['group']:5} prompt {r['prompt_tokens']} "
                       f"prefill {p:>12} decode {fmt(r['decode_tok_s'], 1):>6}{note}")
             continue
         s = short(rows)
-        print(f"{name:38} {fmt(s['prefill1k'], 0):>10} {fmt(s['prefill8k'], 0):>10} {fmt(s['code'], 1):>7} {fmt(s['prose'], 1):>7}")
+        print(f"{name:44} {fmt(s['prefill1k'], 0):>10} {fmt(s['prefill8k'], 0):>10} {fmt(s['code'], 1):>7} {fmt(s['prose'], 1):>7}")
     spec_path = os.path.join(folder, "chart.json")
     if not os.path.exists(spec_path):
         return
-    print(f"\n{'chart.json row':38} {'prefill 1K':>10} {'prefill 8K':>10} {'code':>7} {'prose':>7}   29K: prefill code prose")
+    print(f"\n{'chart.json row':44} {'prefill 1K':>10} {'prefill 8K':>10} {'code':>7} {'prose':>7}   29K: prefill code prose")
     for row in json.load(open(spec_path))["rows"]:
         s = short(load(folder, row))
         files = [f.replace(".json", "_29k.json") for f in row.get("files") or [row["file"]]]
@@ -77,7 +76,7 @@ def main(folder):
         lc = long(load(folder, {"files": files})) if files else None
         tail = f"   {fmt(lc['prefill29k'], 0)} {fmt(lc['code'], 1)} {fmt(lc['prose'], 1)}" if lc else ""
         name = f"{row['engine']}, {row['detail']}"[:38]
-        print(f"{name:38} {fmt(s['prefill1k'], 0):>10} {fmt(s['prefill8k'], 0):>10} {fmt(s['code'], 1):>7} {fmt(s['prose'], 1):>7}{tail}")
+        print(f"{name:44} {fmt(s['prefill1k'], 0):>10} {fmt(s['prefill8k'], 0):>10} {fmt(s['code'], 1):>7} {fmt(s['prose'], 1):>7}{tail}")
 
 
 if __name__ == "__main__":
