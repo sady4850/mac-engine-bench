@@ -61,7 +61,8 @@ and checks its sha256.
    `README.md` like the existing ones: macOS, power, engine versions, files with revisions, server commands,
    and a table from `python3 summarize.py results/<folder>`. For charts, add a `chart.json` like the
    existing ones and run `python3 chart.py results/<folder>` (and `card.py`, `decode_chart.py`).
-   `python3 build_site.py` adds the same `chart.json` rows to the results page in `docs/`. Open a pull request.
+   `python3 build_site.py` adds the same `chart.json` rows to the results page in `docs/`.
+   After a push to main a GitHub Action runs these four scripts and commits what changed. Open a pull request.
 
 ## Engine notes
 

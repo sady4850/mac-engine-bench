@@ -1,0 +1,56 @@
+# Redraws the SVG charts and docs/data.js after a push that changes results or the scripts, and commits what changed.
+name: Charts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/**"
+      - "*.py"
+      - ".github/workflows/charts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: charts
+
+jobs:
+  charts:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Redraw
+        run: |
+          python3 chart.py
+          python3 card.py
+          python3 decode_chart.py
+          python3 build_site.py
+      - name: Commit what changed
+        id: commit
+        run: |
+          git add docs/data.js 'results/*.svg'
+          if git diff --cached --quiet; then
+            echo "Charts are up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw charts and results page data"
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # a push made with the workflow's own token does not start a Pages build
+      - name: Build Pages
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
