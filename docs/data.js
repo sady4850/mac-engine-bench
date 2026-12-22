@@ -5,8 +5,8 @@ const DATA = [
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8-22 Dec 2026",
-  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with MTP, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34 and 0.2.38 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
    {
@@ -119,7 +119,7 @@ const DATA = [
    },
    {
     "engine": "Strata",
-    "detail": "UD-IQ4_XS GGUF in its own pack, MTP, 3 tokens",
+    "detail": "0.2.34, UD-IQ4_XS GGUF, MTP",
     "draft": "MTP",
     "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
@@ -173,7 +173,25 @@ const DATA = [
    },
    {
     "engine": "Strata",
-    "detail": "UD-IQ4_XS GGUF in its own pack, no MTP",
+    "detail": "0.2.38, UD-IQ4_XS GGUF, MTP",
+    "draft": "MTP",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 29.9,
+     "prose": 23.0,
+     "prefill1k": 290.0,
+     "prefill8k": 314.0
+    },
+    "long": {
+     "code": 29.6,
+     "prose": 21.9,
+     "prefill29k": 302.0
+    }
+   },
+   {
+    "engine": "Strata",
+    "detail": "0.2.34, UD-IQ4_XS GGUF, no MTP",
     "draft": "None",
     "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
@@ -182,6 +200,38 @@ const DATA = [
      "prose": 29.1,
      "prefill1k": 339.0,
      "prefill8k": 355.0
+    },
+    "long": null
+   },
+   {
+    "engine": "Strata",
+    "detail": "0.2.38, UD-IQ4_XS GGUF, DFlash2 draft",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@e2d573467f835d61d460885e34eb2b0fdd52f187",
+    "short": {
+     "code": 29.3,
+     "prose": 23.7,
+     "prefill1k": 319.0,
+     "prefill8k": 346.0
+    },
+    "long": {
+     "code": 28.7,
+     "prose": 22.2,
+     "prefill29k": 320.0
+    }
+   },
+   {
+    "engine": "Strata",
+    "detail": "0.2.38, UD-IQ4_XS GGUF, no draft",
+    "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 29.1,
+     "prose": 29.2,
+     "prefill1k": 312.0,
+     "prefill8k": 343.0
     },
     "long": null
    },
