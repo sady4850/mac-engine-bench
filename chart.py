@@ -6,6 +6,7 @@ import sys
 from xml.sax.saxutils import escape
 
 from summarize import load, median, prefill
+from chart_versions import latest_rows
 from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 330, 60, 26
@@ -49,7 +50,7 @@ def wrap(s, width):
 def main(folder):
     spec = json.load(open(os.path.join(folder, "chart.json")))
     rows = []
-    for row in spec["rows"]:
+    for row in latest_rows(spec["rows"]):
         data = load(folder, row)
         rows.append({**row, "values": [p[2](data) for p in PANELS]})
     rows.sort(key=lambda r: -r["values"][0])
