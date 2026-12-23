@@ -31,6 +31,7 @@ jobs:
           python-version: "3.11"
       - name: Redraw
         run: |
+          python3 sync_chart.py
           python3 chart.py
           python3 card.py
           python3 decode_chart.py
@@ -38,7 +39,7 @@ jobs:
       - name: Commit what changed
         id: commit
         run: |
-          git add docs/data.js 'results/*.svg'
+          git add docs/data.js 'results/*.svg' 'results/*/chart.json'
           if git diff --cached --quiet; then
             echo "Charts are up to date"
             exit 0
