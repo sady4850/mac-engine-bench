@@ -6,8 +6,35 @@ Unknown setups remain available in runs/ for explicit description.
 """
 import glob
 import json
+from datetime import datetime
 from pathlib import Path
 import re
+
+
+def update_date(spec, timestamp):
+    """Extend a same-month measurement range using the run's UTC date."""
+    match = re.fullmatch(r"Measured (\d+)(?:-(\d+))? ([A-Za-z]{3}) (\d{4})", spec.get("date", ""))
+    if not timestamp:
+        return
+    try:
+        if match:
+            start = f"{match[1]} {match[3]} {match[4]}"
+            end = datetime.strptime(f"{match[2] or match[1]} {match[3]} {match[4]}", "%d %b %Y").date()
+        else:
+            parts = spec.get("date", "").removeprefix("Measured ").split(" – ")
+            if len(parts) != 2:
+                return
+            start = parts[0]
+            end = datetime.strptime(parts[1], "%d %b %Y").date()
+        measured = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).date()
+    except (ValueError, TypeError):
+        return
+    if measured <= end:
+        return
+    if match and (measured.year, measured.month) == (end.year, end.month):
+        spec["date"] = f"Measured {match[1]}-{measured.day} {match[3]} {match[4]}"
+    else:
+        spec["date"] = f"Measured {start} – {measured.strftime('%d %b %Y')}"
 
 
 def sync(folder):
@@ -33,6 +60,7 @@ def sync(folder):
         if not source.exists():
             continue
         data = json.loads(source.read_text())
+        update_date(spec, (data.get("meta") or {}).get("utc"))
         model = data.get("meta", {}).get("model") or data.get("model")
         if model:
             templates.setdefault((match[1], first.name, model), []).append((match[2], row))
@@ -62,6 +90,7 @@ def sync(folder):
         else:
             row["file"] = rel
         rows.append(row)
+        update_date(spec, (data.get("meta") or {}).get("utc"))
         used.add(rel)
         label = f'{row["engine"]} {match[2]}'
         if label not in spec["versions"]:

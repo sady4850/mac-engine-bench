@@ -4,7 +4,7 @@ const DATA = [
   "id": "m1-pro-16c-32gb",
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
-  "date": "Measured 8-22 Dec 2026",
+  "date": "Measured 8-23 Dec 2026",
   "versions": "Splash 1.9.1-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
