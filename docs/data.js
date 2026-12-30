@@ -5,9 +5,9 @@ const DATA = [
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8-30 Dec 2026",
-  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36 and 0.3.49 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Magnitude 0.3.49 released both neural drafters before the measured short answers.",
-  "long_note": "Magnitude 0.3.49 shows the selected draft. Memory pressure interrupted speculative decoding.",
+  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49.",
+  "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting.",
   "rows": [
    {
     "engine": "Splash",
@@ -387,6 +387,60 @@ const DATA = [
      "code": 11.3,
      "prose": 11.9,
      "prefill29k": 253.0
+    }
+   },
+   {
+    "engine": "Magnitude",
+    "detail": "0.3.59, UD-IQ4_XS GGUF, DFlash2 selected",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "magnitudedev/Qwen4-35B-A3B-GGUF@8cc98e98b3d032819822cb24e6f1c3053e81af16",
+    "short": {
+     "code": 38.4,
+     "prose": 15.2,
+     "prefill1k": 282.0,
+     "prefill8k": 373.0
+    },
+    "long": {
+     "code": 26.8,
+     "prose": 13.9,
+     "prefill29k": 250.0
+    }
+   },
+   {
+    "engine": "Magnitude",
+    "detail": "0.3.59, UD-IQ4_XS GGUF, MTP selected",
+    "draft": "MTP",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 17.8,
+     "prose": 13.3,
+     "prefill1k": 262.0,
+     "prefill8k": 368.0
+    },
+    "long": {
+     "code": 10.4,
+     "prose": 10.1,
+     "prefill29k": 243.0
+    }
+   },
+   {
+    "engine": "Magnitude",
+    "detail": "0.3.59, UD-IQ4_XS GGUF, no draft",
+    "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 11.2,
+     "prose": 10.8,
+     "prefill1k": 337.0,
+     "prefill8k": 383.0
+    },
+    "long": {
+     "code": 12.0,
+     "prose": 10.2,
+     "prefill29k": 249.0
     }
    }
   ]
