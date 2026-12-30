@@ -1,7 +1,7 @@
 # M1 Pro, 16-core GPU, 32 GB
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
-(Magnitude: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1 and uzu 0.7.19 were measured on 30 December.
+(Magnitude 0.3.36: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1, uzu 0.7.19 and Magnitude 0.3.49 were measured on 30 December.
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files in
 [`runs/`](runs), one folder per engine version.
 
@@ -33,6 +33,9 @@ Temperature 0, thinking off, 256 tokens out.
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | DFlash2 (Magnitude's) | 275 | 413 | 28.1 | 16.1 |
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | MTP | 274 | 398 | 22.2 | 17.1 |
 | Magnitude 0.3.36, 19 GB memory cap | UD-IQ4_XS GGUF | none | 260 | 404 | 17.3 | 17.6 |
+| Magnitude 0.3.49, 19 GB memory cap | UD-IQ4_XS GGUF | DFlash2 selected | 354 | 401 | 11.4 | 11.3 |
+| Magnitude 0.3.49, 19 GB memory cap | UD-IQ4_XS GGUF | MTP selected | 298 | 393 | 11.1 | 7.1 |
+| Magnitude 0.3.49, 19 GB memory cap | UD-IQ4_XS GGUF | none | 314 | 399 | 9.8 | 11.3 |
 | mlx-lm | | | does not run yet: see below | | | |
 
 Decode with a draft model is cycles per second times tokens per cycle. The first is the engine's cost
@@ -54,7 +57,7 @@ of one verify pass, the second is how well the draft guesses:
 | Strata 0.2.38, MTP, 3 tokens | 2.78 / 2.15 | ~10.5-10.8 |
 | Strata 0.2.38, DFlash2 | 3.4-3.6 / 2.1-2.2 | 8.0-8.8 on code, 10.4-11.3 on prose |
 | Kapitsa, MTP depth 2 (KFlash) | 2.56 / 2.12 | ~13.7 |
-| Magnitude, its DFlash2 | 4.3-5.3 / 1.8-2.2 while the draft was on | 5-6.5 on code |
+| Magnitude 0.3.36, its DFlash2 | 4.3-5.3 / 1.8-2.2 while the draft was on | 5-6.5 on code |
 
 ![Decode as verify passes per second times tokens per pass, each setup on this Mac](passes.svg)
 
@@ -82,8 +85,11 @@ of each repetition (code, after a new document), the same two requests for every
 | oMLX, FP16 activations | 368-398 | 52.8 / 59.9 | 34.5 / 38.1 |
 | oMLX | 309-311 | 41.3 / 52.3 | 34.4 / 34.8 |
 | Kapitsa | 229-240 | 29.3 / 35.4 | 24.2 / 29.8 |
-| Magnitude, DFlash2 | 282 | 21.8 / 21.5 | 14.5 / 14.0 |
-| Magnitude, no draft | 274-275 | 13.1 / 15.5 | 17.7 / 18.6 |
+| Magnitude 0.3.36, DFlash2 | 282 | 21.8 / 21.5 | 14.5 / 14.0 |
+| Magnitude 0.3.49, DFlash2 selected | 251-255 | 9.6 / 12.4 | 8.9 / 10.7 |
+| Magnitude 0.3.49, MTP selected | 248-252 | 8.5 / 26.6 | 11.2 / 11.5 |
+| Magnitude 0.3.49, no draft | 253 | 11.0 / 11.6 | 11.3 / 12.4 |
+| Magnitude 0.3.36, no draft | 274-275 | 13.1 / 15.5 | 17.7 / 18.6 |
 | Strata 0.2.34, MTP | 308-331 | 36.7 / 35.8 | 26.5 / 26.0 |
 | Strata 0.2.38, MTP | 290-315 | 29.4 / 29.8 | 21.6 / 22.2 |
 | Strata 0.2.38, DFlash2 | 310-331 | 28.0 / 29.4 | 22.4 / 22.0 |
@@ -91,7 +97,8 @@ of each repetition (code, after a new document), the same two requests for every
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
 document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
-cache did not take it) and Magnitude's (~105 s to the first token both times).
+cache did not take it) and Magnitude 0.3.36's (~105 s to the first token both times).
+Magnitude 0.3.49 reused 24,576 tokens in all six follow-up requests.
 Strata reused 16K of the ~29K tokens (~39 s).
 
 With Chrome closed, Splash 1.9.3-m1 reused 24,576 tokens in both repetitions (8.1 s to the first token
@@ -180,6 +187,17 @@ both times). Splash 1.9.1-m1 reused the same number (9.1 and 9.6 s).
   | 1.9.1-m1 | Inco @c5a9152 (its default) | 532 / 546 | 110.1 | 56.8 |
   | 1.9.3-m1 | Inco @c57d1bb | 581 / 602 | 116.6 | 58.2 |
 
+- Magnitude 0.3.49 ran with Chrome closed, a 19 GiB RAM cap and a fresh model load for each setting.
+  The [server log excerpts](runs/magnitude-0.3.49/draft-summary.txt) show that memory pressure caused
+  the engine to release both neural drafters. Neither ran during the six measured short answers in its
+  respective run. With DFlash2 selected, the engine still tried prompt lookup. DFlash2 also stayed inactive on all four 29K answers. On the 29K code requests
+  MTP ran in zero of 255 rounds in the first repetition and 37 of 40 in the second (8.5 vs 26.6 tok/s).
+  The draft labels describe the requested settings. These measurements do not establish the speed
+  of continuous speculative decoding.
+- A separate [23 GiB MTP run](runs/magnitude-0.3.49-23g/mtp.json) with Chrome closed reached 267 and 403 tok/s
+  on the two prefill sizes and 13.3 and 11.8 tok/s on code and prose. The [log](runs/magnitude-0.3.49-23g/mtp.txt)
+  shows two releases with `bank hold ceiling`. Only the second code answer used MTP (10 of 252 rounds,
+  3 tokens accepted). The tables above keep the 19 GiB cap for comparison across versions.
 - Magnitude 0.3.36 prefills a ~5,880-token prompt faster than llama.cpp on the same file (413 against 321), but its
   decode is slow on this Mac: 17 tok/s without a draft against llama.cpp's 30, and 28 on code with its DFlash2.
   Its draft guesses well on code (4.3-5.3 tokens per cycle); the verify passes are slow, 5-6.5 per second. Its
@@ -187,7 +205,7 @@ both times). Splash 1.9.1-m1 reused the same number (9.1 and 9.6 s).
   [magnitude#532](https://github.com/magnitudedev/magnitude/issues/532).
   The two server starts with DFlash2 differ (31.2 and 22.7 on code, 19.4 and 13.0 on prose): in the second, its
   controller turned the draft off during the prose requests.
-- Magnitude needed a memory cap here. In short trials with its automatic limits, decode without a draft was
+- Magnitude 0.3.36 needed a memory cap here. In short trials with its automatic limits, decode without a draft was
   9-12 tok/s, and with DFlash2 a request hung for over 7 minutes, with the log reporting a memory shortage; a
   22 GB cap failed the first DFlash2 request. 17 to 20.5 GB all worked and were about equally fast with DFlash2;
   19 GB is what the table uses. The cap leaves part of the experts on the SSD: 44-65% were in memory after the runs.
@@ -215,7 +233,7 @@ temperature 0, thinking off, the same prompts.
 | Strata 0.2.41 | Control 0.1.93, Qwen4 engine, UD-IQ4_XS GGUF | Same MTP flags as 0.2.38, including `--set STRATA_METAL_QSA_SCORE_T=0`. Medians of 3 requests from [one server start](runs/strata-0.2.41/mtp.json). |
 | Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
 | oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
-| Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. Medians of 6 requests from two server starts with DFlash2 and without a draft, 3 from one start with MTP |
+| Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36 or 0.3.49), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. 0.3.36 used two starts with DFlash2 and without a draft, one with MTP. [0.3.49](runs/magnitude-0.3.49) used one load per setting, 3 requests per short metric. |
 
 Process memory: uzu 0.7.11 18.6-19.7 GB with Mirai-M, 13.6 GB with Mirai-S (its n-gram table stays on the
 SSD); llama.cpp 19.4-21.9 GB; Kapitsa 21.5 GB; oMLX 19.4 GB at load; Strata 0.2.34 24.4 GB after filling its arena (20.6 GB resident). Splash, Strata and oMLX keep their 11 GB n-gram (PLE) table on the SSD too.
