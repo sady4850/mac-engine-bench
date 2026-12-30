@@ -5,8 +5,8 @@ const DATA = [
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8-30 Dec 2026",
-  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
    {
@@ -43,7 +43,25 @@ const DATA = [
    },
    {
     "engine": "uzu",
-    "detail": "Mirai-M (4-bit), own speculator",
+    "detail": "0.7.19, Mirai-M (4-bit), own speculator",
+    "draft": "Own speculator",
+    "weights_repo": "trymirai/Qwen4-35B-A3B-M@ea7122e605f2b16e5c08d3e3772516ed47b2fdb6",
+    "draft_repo": null,
+    "short": {
+     "code": 76.2,
+     "prose": 34.7,
+     "prefill1k": 314.0,
+     "prefill8k": 339.0
+    },
+    "long": {
+     "code": 71.2,
+     "prose": 33.8,
+     "prefill29k": 346.0
+    }
+   },
+   {
+    "engine": "uzu",
+    "detail": "0.7.11, Mirai-M (4-bit), own speculator",
     "draft": "Own speculator",
     "weights_repo": "trymirai/Qwen4-35B-A3B-M@7822ea7a2ffbde94054b8f5fc9bf4d158bf4c111",
     "draft_repo": null,
@@ -97,7 +115,7 @@ const DATA = [
    },
    {
     "engine": "uzu",
-    "detail": "Mirai-S (trellis), own speculator",
+    "detail": "0.7.11, Mirai-S (trellis), own speculator",
     "draft": "Own speculator",
     "weights_repo": "trymirai/Qwen4-35B-A3B-S@91e7a5a73748f7b27a43d0434474ae984dc45ab2",
     "draft_repo": null,
