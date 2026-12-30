@@ -6,7 +6,7 @@ const DATA = [
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8-30 Dec 2026",
   "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, Magnitude with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "",
   "rows": [
    {
@@ -21,7 +21,11 @@ const DATA = [
      "prefill1k": 581.0,
      "prefill8k": 602.0
     },
-    "long": null
+    "long": {
+     "code": 95.2,
+     "prose": 49.3,
+     "prefill29k": 581.0
+    }
    },
    {
     "engine": "Splash",
