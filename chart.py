@@ -3,11 +3,10 @@ import glob
 import json
 import os
 import sys
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 from summarize import load, short
-from chart_versions import files, version
+from chart_versions import version, version_folder
 from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 244, 78, 23
@@ -55,7 +54,7 @@ def best_rows(folder, setups):
             stats, winner = max(scores, key=lambda pair: pair[0][metric])
             values.append(stats[metric])
             settings.append(winner.get("setting", winner["draft"]))
-        directory = Path(files(scores[0][1])[0]).parent.name
+        directory = version_folder(scores[0][1])
         rows.append({"engine": engine, "detail": directory.rsplit("-", 1)[-1] if latest else "",
                      "values": values, "settings": settings})
     return sorted(rows, key=lambda r: -r["values"][0])

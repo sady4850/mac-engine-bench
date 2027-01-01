@@ -1,9 +1,9 @@
 {
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Pro, 16-core GPU, 32 GB",
-  "date": "Measured 8 Dec 2026 – 01 Jan 2027",
-  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 and 0.8.10rc1 · llama.cpp b13435 and b13842 · Strata 0.2.34, 0.2.38, 0.2.41 and 0.2.48 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, oMLX 0.8.10rc1, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, all Strata 0.2.48 modes, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49.",
+  "date": "Measured 8 Dec 2026 – 02 Jan 2027",
+  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11, 0.7.19 and 0.7.20 · oMLX 0.8.6rc1 and 0.8.10rc1 · llama.cpp b13435, b13842 and b13893 · Strata 0.2.34, 0.2.38, 0.2.41 and 0.2.48 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49, 0.3.59 (19 GiB) and 0.3.60 (23 GiB)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, oMLX 0.8.10rc1, uzu 0.7.19 and 0.7.20, Strata 0.2.34 and 0.2.38 with a draft, all Strata 0.2.48 modes, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49. Magnitude 0.3.60 used DFlash2 on all six answers at 23 GiB.",
   "rows": [
     {
       "engine": "Splash",
@@ -240,6 +240,14 @@
       "setting": "No draft"
     },
     {
+      "engine": "Magnitude",
+      "detail": "0.3.60, UD-IQ4_XS GGUF, DFlash2, 23 GiB",
+      "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "magnitudedev/Qwen4-35B-A3B-GGUF@8cc98e98b3d032819822cb24e6f1c3053e81af16",
+      "file": "runs/magnitude-0.3.60-23g/dflash2.json"
+    },
+    {
       "engine": "llama.cpp",
       "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 2 tokens",
       "draft": "DFlash2",
@@ -340,6 +348,43 @@
         "runs/strata-0.2.48/nodraft_run2.json"
       ],
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+    },
+    {
+      "engine": "uzu",
+      "detail": "0.7.20, Mirai-M (4-bit), own speculator",
+      "draft": "Own speculator",
+      "weights_repo": "trymirai/Qwen4-35B-A3B-M@6c0c749c534c35adf2568fc03747809193c04749",
+      "files": [
+        "runs/uzu-0.7.20/mirai_m.json",
+        "runs/uzu-0.7.20/mirai_m_run2.json"
+      ],
+      "setting": "Mirai-M"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "b13893, UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+      "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "file": "runs/llamacpp-b13893/dflash2_n3.json",
+      "setting": "DFlash2 N3"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "b13893, UD-IQ4_XS GGUF, DFlash2 draft, 6 tokens",
+      "draft": "DFlash2",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "file": "runs/llamacpp-b13893/dflash2_n6.json",
+      "setting": "DFlash2 N6"
+    },
+    {
+      "engine": "llama.cpp",
+      "detail": "b13893, UD-IQ4_XS GGUF, no draft",
+      "draft": "None",
+      "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "file": "runs/llamacpp-b13893/nospec.json",
+      "setting": "No draft"
     }
   ],
   "decode": {
@@ -367,7 +412,7 @@
         }
       ],
       "notes": [
-        "Both engines load unsloth's UD-IQ4_XS file (llama.cpp the newer upload, whose tensors differ only in the MTP head). llama.cpp's draft is the RadixArk DFlash2 converted to GGUF Q8_0 with b13435's converter; Splash 1.8.0-m1 with that same RadixArk draft: 91.5 tok/s, with Inco's 94.2. Passes per second = decode / tokens per pass; tokens per pass from the servers' accepted draft token counts."
+        "This comparison uses llama.cpp b13435 and Splash 1.9.1. Both engines load unsloth's UD-IQ4_XS file (llama.cpp the newer upload, whose tensors differ only in the MTP head). llama.cpp's draft is the RadixArk DFlash2 converted to GGUF Q8_0 with b13435's converter; Splash 1.8.0-m1 with that same RadixArk draft: 91.5 tok/s, with Inco's 94.2. Passes per second = decode / tokens per pass; tokens per pass from the servers' accepted draft token counts."
       ]
     },
     "passes": {
@@ -382,8 +427,8 @@
         {
           "label": "Splash",
           "files": [
-            "runs/splash-1.9.1/inco.json",
-            "runs/splash-1.9.1/inco_run2.json"
+            "runs/splash-1.9.3/inco_128k.json",
+            "runs/splash-1.9.3/inco_128k_run2.json"
           ],
           "draft": "block",
           "pos": "right"
@@ -391,10 +436,10 @@
         {
           "label": "uzu, Mirai-M",
           "draft": "block",
-          "pos": "below",
+          "pos": "right",
           "files": [
-            "runs/uzu-0.7.19/mirai_m.json",
-            "runs/uzu-0.7.19/mirai_m_run2.json"
+            "runs/uzu-0.7.20/mirai_m.json",
+            "runs/uzu-0.7.20/mirai_m_run2.json"
           ]
         },
         {
@@ -415,7 +460,7 @@
         },
         {
           "label": "llama.cpp, DFlash2",
-          "file": "runs/llamacpp-b13435/dflash2_n3.json",
+          "file": "runs/llamacpp-b13893/dflash2_n3.json",
           "draft": "block",
           "cluster": "llama"
         },
@@ -442,13 +487,14 @@
         },
         {
           "label": "llama.cpp, no draft",
-          "file": "runs/llamacpp-b13435/nospec.json",
+          "file": "runs/llamacpp-b13893/nospec.json",
           "draft": "none",
           "pos": "above"
         }
       ],
       "notes": [
-        "Tokens per pass from each server's counters: uzu verify count, Kapitsa cycles; Splash, llama.cpp and Strata as tokens / (tokens - accepted draft tokens). oMLX's API has no counter: we used the median of six code requests (21.86 passes per second), counting cycles from the server logs."
+        "Tokens per pass from each server's counters: uzu verify count, Kapitsa cycles; Splash, llama.cpp and Strata as tokens / (tokens - accepted draft tokens). oMLX's API has no counter: we used the median of six code requests (21.86 passes per second), counting cycles from the server logs.",
+        "llama.cpp uses b13893 for DFlash2 N3 and plain decode, and b13435 for MTP. Mirai-M uses 0.7.20 and Mirai-S uses 0.7.11."
       ],
       "clusters": {
         "llama": {
@@ -465,8 +511,8 @@
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2",
         "files": [
-          "runs/splash-1.9.1/inco.json",
-          "runs/splash-1.9.1/inco_run2.json"
+          "runs/splash-1.9.3/inco_128k.json",
+          "runs/splash-1.9.3/inco_128k_run2.json"
         ]
       },
       {
@@ -474,8 +520,8 @@
         "weights": "Mirai-M",
         "draft": "own speculator",
         "files": [
-          "runs/uzu-0.7.19/mirai_m.json",
-          "runs/uzu-0.7.19/mirai_m_run2.json"
+          "runs/uzu-0.7.20/mirai_m.json",
+          "runs/uzu-0.7.20/mirai_m_run2.json"
         ]
       },
       {
@@ -491,7 +537,7 @@
         "engine": "llama.cpp",
         "weights": "UD-IQ4_XS GGUF",
         "draft": "DFlash2 N6",
-        "file": "runs/llamacpp-b13842/dflash2_n6.json"
+        "file": "runs/llamacpp-b13893/dflash2_n6.json"
       },
       {
         "engine": "Strata",
@@ -510,18 +556,19 @@
       },
       {
         "engine": "Magnitude",
-        "weights": "UD-IQ4_XS GGUF",
+        "weights": "UD-IQ4_XS GGUF · 23 GiB",
         "draft": "DFlash2",
-        "files": [
-          "runs/magnitude-0.3.36/dflash2.json",
-          "runs/magnitude-0.3.36/dflash2_run2.json"
-        ]
+        "file": "runs/magnitude-0.3.60-23g/dflash2.json"
       }
     ],
     "notes": [
       "Selected setups from the latest measured versions, each through its own OpenAI-compatible server. Medians of 3 requests (Splash, uzu and oMLX: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only: weights differ, nothing here measures answer quality."
     ]
   },
-  "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting.",
-  "chart_note": "macOS 27.2.1 on AC power. Three requests per task, six for Splash, uzu and Strata. 256 output tokens, temperature 0, thinking off. Magnitude used a 19 GB cap."
+  "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting. At 23 GiB, Magnitude 0.3.60 kept DFlash2 active on all four answers.",
+  "chart_note": "macOS 27.2.1 on AC power. Three requests per task, six for Splash, uzu, oMLX and Strata. 256 output tokens, temperature 0, thinking off. Magnitude used a 23 GiB cap.",
+  "comparison_only": [
+    "runs/magnitude-0.3.60/dflash2.json",
+    "runs/magnitude-0.3.60/nospec.json"
+  ]
 }

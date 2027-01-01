@@ -7,8 +7,13 @@ def files(row):
     return row.get("files") or [row["file"]]
 
 
+def version_folder(row):
+    """Remove a RAM cap suffix before parsing the engine version."""
+    return re.sub(r"-[0-9]+g$", "", Path(files(row)[0]).parent.name)
+
+
 def version(row):
-    folder = Path(files(row)[0]).parent.name
+    folder = version_folder(row)
     match = re.search(r"-(b?\d+(?:\.\d+)*)(rc\d+)?$", folder)
     if not match:
         return None
@@ -18,7 +23,7 @@ def version(row):
 
 def configuration(row):
     detail = row["detail"]
-    folder = Path(files(row)[0]).parent.name
+    folder = version_folder(row)
     match = re.search(r"-(b?\d+(?:\.\d+)*(?:rc\d+)?)$", folder)
     if match:
         detail = re.sub(r"^" + re.escape(match[1]) + r",\s*", "", detail)

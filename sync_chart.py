@@ -49,6 +49,8 @@ def sync(folder):
             row.pop("file")
             row["files"] = [first, second]
     used = {f for row in rows for f in row.get("files", [row.get("file")]) if f}
+    # Keep diagnostic runs out of the ranked setups, even when filenames match.
+    used.update(spec.get("comparison_only", []))
     templates = {}
     for row in rows:
         files = row.get("files") or [row["file"]]

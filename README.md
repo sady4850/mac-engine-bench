@@ -13,11 +13,11 @@ for their own setups and newest Macs; this puts them next to each other on the M
 Each column shows the best median for each engine’s latest measured version on this Mac.
 The labels below the bars identify the winning settings, which can differ across columns.
 We pool repeated runs of a setup before taking the median and rank settings before rounding.
-See the [full llama.cpp sweep](results/m1-pro-16c-32gb#llamacpp-b13842-on-m1-pro) for all eight configurations.
+See the [three llama.cpp b13893 setups](results/m1-pro-16c-32gb#llamacpp-b13893-on-m1-pro) or the [full b13842 sweep](results/m1-pro-16c-32gb#llamacpp-b13842-on-m1-pro) for all eight configurations.
 
 | Mac | Model | Engines measured | Fastest: prefill ~5,880 / decode code / prose |
 | --- | --- | --- | --- |
-| [M1 Pro, 16-core GPU, 32 GB](results/m1-pro-16c-32gb) | Qwen4-35B-A3B | Splash, uzu, oMLX, llama.cpp, Strata, Kapitsa, Magnitude | 602 (Splash) / 116.6 (Splash) / 58.2 (Splash) |
+| [M1 Pro, 16-core GPU, 32 GB](results/m1-pro-16c-32gb) | Qwen4-35B-A3B | Splash, uzu, oMLX, llama.cpp, Strata, Kapitsa, Magnitude | 602 (Splash) / 142.9 (uzu) / 74.9 (uzu) |
 | [M1 Max, 24-core GPU, 64 GB](results/m1-max-24c-64gb) | Qwen4-35B-A3B | Splash, oMLX, llama.cpp | 695 (Splash) / 125.8 (Splash) / 61.7 (oMLX FP16) |
 
 Each Mac's page has the full tables, the files and server commands, and its caveats. Prefill in prompt

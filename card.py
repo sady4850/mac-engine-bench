@@ -4,11 +4,10 @@ import glob
 import json
 import os
 import sys
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 from summarize import load, median
-from chart_versions import files, latest_for
+from chart_versions import latest_for, version_folder
 from theme import css
 
 W, PAD = 1200, 64
@@ -42,8 +41,8 @@ def main(folder, theme=None, out_name="card.svg"):
     for r in card["rows"]:
         latest = latest_for(r, spec["rows"])
         if latest:
-            old = Path(files(r)[0]).parent.name.rsplit("-", 1)[-1]
-            new = Path(files(latest)[0]).parent.name.rsplit("-", 1)[-1]
+            old = version_folder(r).rsplit("-", 1)[-1]
+            new = version_folder(latest).rsplit("-", 1)[-1]
             r = {**r, "weights": r["weights"].replace(old, new, 1)}
         data = load(folder, latest or r)  # "file", or "files" for runs pooled
         rows.append({**r, "value": median(x["decode_tok_s"] for x in data if x["group"] == "code")})
