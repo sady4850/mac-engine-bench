@@ -7,6 +7,8 @@ Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2
 
 ## Results
 
+[llama.cpp b13842 results for DFlash2 N2–N7, MTP and no draft](#llamacpp-b13842-on-m1-pro)
+
 ![Decode and prefill speed of each engine on this Mac](chart.svg)
 
 Prefill in prompt tokens per second, decode in generated tokens per second, medians of 3 requests.
@@ -109,6 +111,29 @@ Strata reused 16K of the ~29K tokens (~39 s).
 
 With Chrome closed, Splash 1.9.3-m1 reused 24,576 tokens in both repetitions (8.1 s to the first token
 both times). Splash 1.9.1-m1 reused the same number (9.1 and 9.6 s).
+
+### llama.cpp b13842 on M1 Pro
+
+Measured 1 January 2027 on AC power with Metal, commit 627e27c and the same UD-IQ4_XS weights
+(@3260a77) as b13435. DFlash2 uses the RadixArk Q8_0 draft (@cb9d9b2). N is the maximum
+number of draft tokens per step. See the [benchmark script](../../bench/run_llamacpp_b13842.py).
+
+Rates in tokens/s are medians of three short requests or two long requests per task.
+29K prefill uses the cold code requests. Bold marks the best b13842 values at the displayed precision.
+Each row links to both sets of measurements.
+
+| Mode | Prefill ~770 | Prefill ~5,880 | Code | Prose | Prefill 29K | Code 29K | Prose 29K | Data |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| DFlash2 N2 | 354 | 319 | 43.3 | **34.9** | 302 | 40.3 | 31.4 | [short](runs/llamacpp-b13842/dflash2_n2.json) / [29K](runs/llamacpp-b13842/dflash2_n2_29k.json) |
+| DFlash2 N3 | 354 | **324** | 52.6 | 34.5 | 306 | 47.8 | **32.4** | [short](runs/llamacpp-b13842/dflash2_n3.json) / [29K](runs/llamacpp-b13842/dflash2_n3_29k.json) |
+| DFlash2 N4 | 354 | 322 | 56.8 | 33.4 | 304 | 52.9 | 29.0 | [short](runs/llamacpp-b13842/dflash2_n4.json) / [29K](runs/llamacpp-b13842/dflash2_n4_29k.json) |
+| DFlash2 N5 | 357 | 318 | 57.7 | 31.7 | 304 | 55.3 | 25.5 | [short](runs/llamacpp-b13842/dflash2_n5.json) / [29K](runs/llamacpp-b13842/dflash2_n5_29k.json) |
+| DFlash2 N6 | 356 | 318 | **59.1** | 29.7 | 301 | 54.2 | 25.6 | [short](runs/llamacpp-b13842/dflash2_n6.json) / [29K](runs/llamacpp-b13842/dflash2_n6_29k.json) |
+| DFlash2 N7 | **359** | **324** | 56.0 | 27.6 | 306 | **60.5** | 22.6 | [short](runs/llamacpp-b13842/dflash2_n7.json) / [29K](runs/llamacpp-b13842/dflash2_n7_29k.json) |
+| MTP N3 | 344 | 309 | 49.3 | 31.9 | 291 | 44.5 | 28.2 | [short](runs/llamacpp-b13842/mtp3.json) / [29K](runs/llamacpp-b13842/mtp3_29k.json) |
+| No draft | 358 | **324** | 30.9 | 30.9 | **308** | 28.7 | 28.4 | [short](runs/llamacpp-b13842/nospec.json) / [29K](runs/llamacpp-b13842/nospec_29k.json) |
+
+N6 led on short code and N2 on short prose. After the 29K document, N7 led on code and N3 on prose.
 
 ### What stands out
 

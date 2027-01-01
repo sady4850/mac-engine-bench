@@ -15,7 +15,8 @@
       "files": [
         "runs/splash-1.8.0/inco.json",
         "runs/splash-1.8.0/inco_run2.json"
-      ]
+      ],
+      "setting": "Inco DFlash2"
     },
     {
       "engine": "oMLX",
@@ -23,7 +24,8 @@
       "draft": "DFlash2",
       "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
       "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
-      "file": "runs/omlx-0.8.6rc1/dflash_fp16.json"
+      "file": "runs/omlx-0.8.6rc1/dflash_fp16.json",
+      "setting": "DFlash2 · FP16"
     },
     {
       "engine": "oMLX",
@@ -31,7 +33,8 @@
       "draft": "DFlash2",
       "weights_repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@b2ba2a33a33b9885ec2795ad418bcf54735499d1",
       "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
-      "file": "runs/omlx-0.8.6rc1/dflash.json"
+      "file": "runs/omlx-0.8.6rc1/dflash.json",
+      "setting": "DFlash2"
     },
     {
       "engine": "llama.cpp",
@@ -39,14 +42,16 @@
       "draft": "DFlash2",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
       "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2@c5a9152602aa9af9165e518f1df3aa09688217fe",
-      "file": "runs/llamacpp-b13083/dflash2_n3.json"
+      "file": "runs/llamacpp-b13083/dflash2_n3.json",
+      "setting": "DFlash2 N3"
     },
     {
       "engine": "llama.cpp",
       "detail": "UD-IQ4_XS GGUF, no draft",
       "draft": "None",
       "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
-      "file": "runs/llamacpp-b13083/nospec.json"
+      "file": "runs/llamacpp-b13083/nospec.json",
+      "setting": "No draft"
     }
   ]
 }

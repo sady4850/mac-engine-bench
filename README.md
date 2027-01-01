@@ -10,10 +10,15 @@ for their own setups and newest Macs; this puts them next to each other on the M
 
 ![Qwen4-35B-A3B on M1 Pro 32 GB: decode and prefill speed by engine](results/m1-pro-16c-32gb/chart.svg)
 
+Each column shows the best median for each engine’s latest measured version on this Mac.
+The labels below the bars identify the winning settings, which can differ across columns.
+We pool repeated runs of a setup before taking the median and rank settings before rounding.
+See the [full llama.cpp sweep](results/m1-pro-16c-32gb#llamacpp-b13842-on-m1-pro) for all eight configurations.
+
 | Mac | Model | Engines measured | Fastest: prefill ~5,880 / decode code / prose |
 | --- | --- | --- | --- |
-| [M1 Pro, 16-core GPU, 32 GB](results/m1-pro-16c-32gb) | Qwen4-35B-A3B | Splash, uzu, oMLX, llama.cpp, Strata, Kapitsa, Magnitude | Splash: 602 / 116.6 / 58.2 |
-| [M1 Max, 24-core GPU, 64 GB](results/m1-max-24c-64gb) | Qwen4-35B-A3B | Splash, oMLX, llama.cpp | Splash: 695 / 125.8 / 61.2 (prose level with oMLX FP16, 61.7) |
+| [M1 Pro, 16-core GPU, 32 GB](results/m1-pro-16c-32gb) | Qwen4-35B-A3B | Splash, uzu, oMLX, llama.cpp, Strata, Kapitsa, Magnitude | 602 (Splash) / 116.6 (Splash) / 58.2 (Splash) |
+| [M1 Max, 24-core GPU, 64 GB](results/m1-max-24c-64gb) | Qwen4-35B-A3B | Splash, oMLX, llama.cpp | 695 (Splash) / 125.8 (Splash) / 61.7 (oMLX FP16) |
 
 Each Mac's page has the full tables, the files and server commands, and its caveats. Prefill in prompt
 tokens per second, decode in generated tokens per second, temperature 0, thinking off, 256 tokens out.

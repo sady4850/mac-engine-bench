@@ -4,8 +4,8 @@ const DATA = [
   "id": "m1-pro-16c-32gb",
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
-  "date": "Measured 8-30 Dec 2026",
-  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
+  "date": "Measured 8 Dec 2026 – 01 Jan 2027",
+  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 and b13842 · Strata 0.2.34, 0.2.38 and 0.2.41 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49.",
   "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting.",
   "rows": [
@@ -137,7 +137,7 @@ const DATA = [
    },
    {
     "engine": "llama.cpp",
-    "detail": "UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+    "detail": "b13435, UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
     "draft": "DFlash2",
     "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
@@ -191,7 +191,7 @@ const DATA = [
    },
    {
     "engine": "llama.cpp",
-    "detail": "UD-IQ4_XS GGUF, no draft",
+    "detail": "b13435, UD-IQ4_XS GGUF, no draft",
     "draft": "None",
     "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
     "draft_repo": null,
@@ -441,6 +441,150 @@ const DATA = [
      "code": 12.0,
      "prose": 10.2,
      "prefill29k": 249.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 2 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 43.3,
+     "prose": 34.9,
+     "prefill1k": 354.0,
+     "prefill8k": 319.0
+    },
+    "long": {
+     "code": 40.3,
+     "prose": 31.4,
+     "prefill29k": 302.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 3 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 52.6,
+     "prose": 34.5,
+     "prefill1k": 354.0,
+     "prefill8k": 324.0
+    },
+    "long": {
+     "code": 47.8,
+     "prose": 32.4,
+     "prefill29k": 306.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 4 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 56.8,
+     "prose": 33.4,
+     "prefill1k": 354.0,
+     "prefill8k": 322.0
+    },
+    "long": {
+     "code": 52.9,
+     "prose": 29.0,
+     "prefill29k": 304.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 5 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 57.7,
+     "prose": 31.7,
+     "prefill1k": 357.0,
+     "prefill8k": 318.0
+    },
+    "long": {
+     "code": 55.3,
+     "prose": 25.5,
+     "prefill29k": 304.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 6 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 59.1,
+     "prose": 29.7,
+     "prefill1k": 356.0,
+     "prefill8k": 318.0
+    },
+    "long": {
+     "code": 54.2,
+     "prose": 25.6,
+     "prefill29k": 301.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, DFlash2 draft, 7 tokens",
+    "draft": "DFlash2",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 56.0,
+     "prose": 27.6,
+     "prefill1k": 359.0,
+     "prefill8k": 324.0
+    },
+    "long": {
+     "code": 60.5,
+     "prose": 22.6,
+     "prefill29k": 306.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, MTP, 3 tokens",
+    "draft": "MTP",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 49.3,
+     "prose": 31.9,
+     "prefill1k": 344.0,
+     "prefill8k": 309.0
+    },
+    "long": {
+     "code": 44.5,
+     "prose": 28.2,
+     "prefill29k": 291.0
+    }
+   },
+   {
+    "engine": "llama.cpp",
+    "detail": "b13842, UD-IQ4_XS GGUF, no draft",
+    "draft": "None",
+    "weights_repo": "unsloth/Qwen4-35B-A3B-GGUF@3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draft_repo": null,
+    "short": {
+     "code": 30.9,
+     "prose": 30.9,
+     "prefill1k": 358.0,
+     "prefill8k": 324.0
+    },
+    "long": {
+     "code": 28.7,
+     "prose": 28.4,
+     "prefill29k": 308.0
     }
    }
   ]
