@@ -1,13 +1,15 @@
 # M1 Pro, 16-core GPU, 32 GB
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
-(Magnitude 0.3.36: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1, uzu 0.7.19, Magnitude 0.3.49 and 0.3.59 were measured on 30 December.
+(Magnitude 0.3.36: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1, uzu 0.7.19, Magnitude 0.3.49 and 0.3.59 were measured on 30 December. Strata 0.2.48 and llama.cpp b13842 were measured on 1 January 2027.
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files in
 [`runs/`](runs), one folder per engine version.
 
 ## Results
 
 [llama.cpp b13842 results for DFlash2 N2–N7, MTP and no draft](#llamacpp-b13842-on-m1-pro)
+
+[Strata 0.2.48 results for MTP, DFlash2 and no draft](#strata-0248-on-m1-pro)
 
 ![Decode and prefill speed of each engine on this Mac](chart.svg)
 
@@ -107,10 +109,31 @@ document for the second question (first token in ~1 s), and so did oMLX (~3 s); 
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
 cache did not take it) and Magnitude 0.3.36's (~105 s to the first token both times).
 Magnitude 0.3.49 and 0.3.59 each reused 24,576 tokens in all six follow-up requests.
-Strata reused 16K of the ~29K tokens (~39 s).
+Strata reused 16,384 tokens of the ~29K document in each follow-up request on 0.2.48.
 
 With Chrome closed, Splash 1.9.3-m1 reused 24,576 tokens in both repetitions (8.1 s to the first token
 both times). Splash 1.9.1-m1 reused the same number (9.1 and 9.6 s).
+
+### Strata 0.2.48 on M1 Pro
+
+DFlash2 gave the fastest code answers. With drafting off, Strata read prompts fastest and
+generated prose at 30.0 tokens/s, 15% faster than DFlash2. The chart uses the best median
+in each column across these three settings. Short medians pool six requests per task from
+two server starts. The 29K medians use two repetitions on the second start, with cold
+prefill measured on the code question.
+
+| Mode | Prefill ~770 | Prefill ~5,880 | Code | Prose | Prefill 29K | Code 29K | Prose 29K | Data |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| DFlash2 | 361 | 426 | **33.7** | 26.0 | 414 | **32.2** | 25.6 | [1](runs/strata-0.2.48/dflash2.json) / [2](runs/strata-0.2.48/dflash2_run2.json) / [29K](runs/strata-0.2.48/dflash2_29k.json) |
+| MTP | 345 | 418 | 33.0 | 25.5 | 416 | 30.6 | 23.5 | [1](runs/strata-0.2.48/mtp.json) / [2](runs/strata-0.2.48/mtp_run2.json) / [29K](runs/strata-0.2.48/mtp_29k.json) |
+| No draft | **382** | **433** | 30.1 | **30.0** | **424** | 29.3 | **28.7** | [1](runs/strata-0.2.48/nodraft.json) / [2](runs/strata-0.2.48/nodraft_run2.json) / [29K](runs/strata-0.2.48/nodraft_29k.json) |
+
+The [runner](../../bench/run_strata_0_2_48.py) uses Control and Qwen4 Metal 0.1.100,
+the same UD-IQ4_XS weights and draft files as 0.2.38, and the default QSA settings.
+Run `python3 bench/run_strata_0_2_48.py --run` for MTP and DFlash2. Add `--mode nodraft`
+for the separate baseline. It sets `--drafting off --set suffix-draft=0 --set lookup-max-t=0`
+because turning off MTP and DFlash2 alone still allows prompt lookup. All 28 baseline
+requests reported `drafter=none` and zero proposed tokens.
 
 ### llama.cpp b13842 on M1 Pro
 
