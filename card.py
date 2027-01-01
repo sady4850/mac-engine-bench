@@ -6,6 +6,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
+from measurement_dates import measurement_label
 from summarize import load, median
 from chart_versions import latest_for, version_folder
 from theme import css
@@ -38,12 +39,14 @@ def main(folder, theme=None, out_name="card.svg"):
     spec = json.load(open(os.path.join(folder, "chart.json")))
     card = spec["card"]
     rows = []
+    sources = []
     for r in card["rows"]:
         latest = latest_for(r, spec["rows"])
         if latest:
             old = version_folder(r).rsplit("-", 1)[-1]
             new = version_folder(latest).rsplit("-", 1)[-1]
             r = {**r, "weights": r["weights"].replace(old, new, 1)}
+        sources.append(latest or r)
         data = load(folder, latest or r)  # "file", or "files" for runs pooled
         rows.append({**r, "value": median(x["decode_tok_s"] for x in data if x["group"] == "code")})
     rows.sort(key=lambda r: -r["value"])
@@ -84,7 +87,8 @@ def main(folder, theme=None, out_name="card.svg"):
         for line in wrap(note, 108):
             out.append(text(PAD, y, line, "t2", 19))
             y += 28
-    out.append(text(PAD, y + 6, spec["date"], "t2", 19))
+    if label := measurement_label(folder, spec, sources):
+        out.append(text(PAD, y + 6, label, "t2", 19))
     h = y + 40
 
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 0 {W} {h:.0f}" '

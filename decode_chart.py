@@ -6,6 +6,7 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
+from measurement_dates import measurement_label
 from summarize import load as load_rows, median
 from theme import css
 
@@ -64,10 +65,10 @@ def load(folder, point):
     return {**point, "decode": decode, "per_pass": per_pass, "rate": decode / per_pass}
 
 
-def header(spec, title, subtitle):
+def header(title, subtitle, date_label):
     out = [text(PAD, PAD + 40, title, "t1", 40, weight=600), text(PAD, PAD + 86, subtitle, "t2", 28)]
-    if spec.get("date"):
-        out.append(text(W - PAD, PAD + 86, spec["date"], "t2", 24, "end"))
+    if date_label:
+        out.append(text(W - PAD, PAD + 86, date_label, "t2", 24, "end"))
     y = PAD + 126
     out.append(f'<line class="rule" x1="0" x2="{W}" y1="{y}" y2="{y}"/>')
     return out, y
@@ -95,7 +96,7 @@ def save(folder, name, out, h, label):
 def same_file(folder, spec):
     sf = spec["decode"]["same_file"]
     rows = [load(folder, r) for r in sf["rows"]]
-    out, y = header(spec, sf["title"], sf["subtitle"])
+    out, y = header(sf["title"], sf["subtitle"], measurement_label(folder, spec, sf["rows"]))
     top = max(r["decode"] for r in rows)
     x0, bar_w, bar_h, row_h = PAD, W - 2 * PAD - 260, 60, 190
     y += 50
@@ -124,7 +125,7 @@ def same_file(folder, spec):
 def mechanism(folder, spec):
     pm = spec["decode"]["passes"]
     pts = [load(folder, p) for p in pm["points"]]
-    out, y = header(spec, pm["title"], pm["subtitle"])
+    out, y = header(pm["title"], pm["subtitle"], measurement_label(folder, spec, pm["points"]))
     y += 52
     for line in pm["how_to_read"]:
         out.append(text(PAD, y, line, "t1", 26))

@@ -1,7 +1,14 @@
 {
   "title": "Qwen4-35B-A3B",
   "subtitle": "Apple M1 Max, 24-core GPU, 64 GB",
-  "date": "Measured 10 Dec 2026",
+  "legacy_dates": {
+    "runs/splash-1.8.0/inco.json": "2026-12-10",
+    "runs/splash-1.8.0/inco_run2.json": "2026-12-10",
+    "runs/omlx-0.8.6rc1/dflash_fp16.json": "2026-12-10",
+    "runs/omlx-0.8.6rc1/dflash.json": "2026-12-10",
+    "runs/llamacpp-b13083/dflash2_n3.json": "2026-12-10",
+    "runs/llamacpp-b13083/nospec.json": "2026-12-10"
+  },
   "versions": "Splash 1.8.0-m1 · oMLX 0.8.6rc1 · llama.cpp b13083",
   "note": "macOS 26.7.3, on AC. Medians of 3 requests (Splash: 6, two server starts), 256 tokens out, temperature 0, thinking off. Speed only.",
   "long_note": "Measured 17 Dec 2026. Cold prefill is the first question of each repetition. oMLX loaded the model inside its first request (26.4 s with FP16 activations, 16.8 s without); that time is left out.",

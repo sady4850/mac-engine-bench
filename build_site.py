@@ -3,6 +3,7 @@ import glob
 import json
 import os
 
+from measurement_dates import measurement_label
 from summarize import load, long as summary_long, short as summary_short
 
 
@@ -33,7 +34,7 @@ def main():
         folder = os.path.dirname(path)
         spec = json.load(open(path))
         macs.append({"id": os.path.basename(folder), "name": spec["subtitle"].removeprefix("Apple "), "model": spec["title"],
-                     "date": spec.get("date", ""), "versions": spec["versions"], "note": spec["note"],
+                     "date": measurement_label(folder, spec, spec["rows"]), "versions": spec["versions"], "note": spec["note"],
                      "long_note": spec.get("long_note", ""),
                      "rows": [{"engine": r["engine"], "detail": r["detail"], "draft": r["draft"],
                                "weights_repo": r.get("weights_repo"), "draft_repo": r.get("draft_repo"),

@@ -4,7 +4,7 @@ const DATA = [
   "id": "m1-pro-16c-32gb",
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
-  "date": "Measured 8 Dec 2026 – 02 Jan 2027",
+  "date": "Dated runs 18 Dec 2026 – 2 Jan 2027",
   "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11, 0.7.19 and 0.7.20 · oMLX 0.8.6rc1 and 0.8.10rc1 · llama.cpp b13435, b13842 and b13893 · Strata 0.2.34, 0.2.38, 0.2.41 and 0.2.48 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49, 0.3.59 (19 GiB) and 0.3.60 (23 GiB)",
   "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, oMLX 0.8.10rc1, uzu 0.7.19 and 0.7.20, Strata 0.2.34 and 0.2.38 with a draft, all Strata 0.2.48 modes, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49. Magnitude 0.3.60 used DFlash2 on all six answers at 23 GiB.",
   "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting. At 23 GiB, Magnitude 0.3.60 kept DFlash2 active on all four answers.",

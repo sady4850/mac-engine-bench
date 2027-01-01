@@ -96,7 +96,7 @@ const METRICS = {
 const TIE = 0.98;
 const LONG_NOTE = "After a 29K-token document: two repetitions, each a new document with a code question, then the same document with a prose question. Decode: medians of the 2 requests of each kind. Cold prefill: the first question of each repetition.";
 // the short runs' note (sample counts) only under short prompts; the long view has its own notes
-const macNote = m => state.prompt === "long" ? `${m.versions}.` : `${m.date}. ${m.versions}. ${m.note}`;
+const macNote = m => state.prompt === "long" ? `${m.versions}.` : [m.date, m.versions, m.note].filter(Boolean).join(". ");
 const longNotes = macs => [LONG_NOTE, ...macs.filter(m => m.long_note).map(m => `${m.name}: ${m.long_note}`)];
 const uniq = a => [...new Set(a)];
 const rowsAll = DATA.flatMap(m => m.rows.map(r => ({ ...r, mac: m })));

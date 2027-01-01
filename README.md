@@ -53,6 +53,12 @@ repetition; the second shows whether the engine reuses the document.
 [sady4850/quant-references](https://huggingface.co/datasets/sady4850/quant-references) on first use
 and checks its sha256.
 
+Chart dates come from `meta.utc` in the runs behind the displayed values, including pooled starts.
+The main SVG counts only the settings that win a column. The results page covers all published short runs.
+Set `timezone` in the Mac’s `chart.json` to an IANA zone for local dates (default UTC).
+“Dated runs” means some results lack timestamps. For older files with a documented date,
+`legacy_dates` maps individual filenames to ISO dates.
+
 ## Add your Mac
 
 1. Plug in, close other heavy apps.

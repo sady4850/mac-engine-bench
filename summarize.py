@@ -16,7 +16,11 @@ def median(values):
 
 def load(folder, row):
     """Requests behind one chart.json row: "file", or "files" for several runs pooled"""
-    return [r for f in row.get("files") or [row["file"]] for r in json.load(open(os.path.join(folder, f)))["rows"]]
+    rows = []
+    for name in row.get("files") or [row["file"]]:
+        with open(os.path.join(folder, name)) as stream:
+            rows.extend(json.load(stream)["rows"])
+    return rows
 
 
 def load_s(r):

@@ -5,8 +5,9 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
+from measurement_dates import measurement_label
 from summarize import load, short
-from chart_versions import version, version_folder
+from chart_versions import files, version, version_folder
 from theme import css
 
 W, PAD, NAME_W, ROW_H, BAR_H = 1200, 48, 244, 78, 23
@@ -49,14 +50,15 @@ def best_rows(folder, setups):
     for engine, candidates in groups.items():
         latest = max(filter(None, map(version, candidates)), default=None)
         scores = [(short(load(folder, r)), r) for r in candidates if version(r) == latest]
-        values, settings = [], []
+        values, settings, sources = [], [], []
         for _, metric, _ in PANELS:
             stats, winner = max(scores, key=lambda pair: pair[0][metric])
             values.append(stats[metric])
+            sources.extend(files(winner))
             settings.append(winner.get("setting", winner["draft"]))
         directory = version_folder(scores[0][1])
         rows.append({"engine": engine, "detail": directory.rsplit("-", 1)[-1] if latest else "",
-                     "values": values, "settings": settings})
+                     "values": values, "settings": settings, "files": sources})
     return sorted(rows, key=lambda r: -r["values"][0])
 
 
@@ -69,8 +71,8 @@ def main(folder):
     y = PAD + 36
     out.append(text(PAD, y, spec["title"], "t1", 36, weight=600))
     out.append(text(PAD, y + 40, spec["subtitle"], "t2", 24))
-    if spec.get("date"):
-        out.append(text(W - PAD, y, spec["date"], "t1", 24, "end"))
+    if label := measurement_label(folder, spec, rows):
+        out.append(text(W - PAD, y, label, "t1", 24, "end"))
     y += 80
     out.append(f'<line class="rule" x1="0" x2="{W}" y1="{y}" y2="{y}"/>')
     y += 92
