@@ -1,7 +1,7 @@
 # M1 Pro, 16-core GPU, 32 GB
 
 Qwen4-35B-A3B. macOS 27.2.1, on AC power, Low Power Mode off, 8 and 9 December 2026
-(Magnitude 0.3.36: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1, uzu 0.7.19, Magnitude 0.3.49 and 0.3.59 were measured on 30 December. Strata 0.2.48 and llama.cpp b13842 were measured on 1 January 2027.
+(Magnitude 0.3.36: 17 December; llama.cpp b13435 and Strata 0.2.34: 18 December; Splash 1.9.1-m1 and Strata 0.2.38: 22 December, Strata 0.2.41: 23 December). Splash 1.9.3-m1, uzu 0.7.19, Magnitude 0.3.49 and 0.3.59 were measured on 30 December. oMLX 0.8.10rc1, Strata 0.2.48 and llama.cpp b13842 were measured on 1 January 2027.
 `python3 summarize.py results/m1-pro-16c-32gb` prints the medians below from the JSON files in
 [`runs/`](runs), one folder per engine version.
 
@@ -20,6 +20,7 @@ Temperature 0, thinking off, 256 tokens out.
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | Splash (splash-m1 1.9.3-m1) | UD-IQ4_XS GGUF | DFlash2 (Inco) | **581** | **602** | **116.6** | **58.2** |
 | uzu (mirai CLI 0.7.19) | Mirai-M (4-bit) | own speculator | 314 | 339 | 76.2 | 34.7 |
+| [oMLX 0.8.10rc1](runs/omlx-0.8.10rc1), FP16 activations | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 400 | 490 | 75.6 | 51.2 |
 | oMLX 0.8.6rc1, FP16 activations | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 366 | 413 | 67.0 | 45.6 |
 | oMLX 0.8.6rc1 | `mlx-community` MLX 4-bit (text) | DFlash2, block 4 | 300 | 326 | 60.1 | 38.7 |
 | llama.cpp b13435 | UD-IQ4_XS GGUF | DFlash2, 7 tokens | 338 | 295 | 49.8 | 24.6 |
@@ -53,7 +54,8 @@ of one verify pass, the second is how well the draft guesses:
 | Splash 1.9.1, Inco DFlash2 (16-row block) | 5.6-6.4 / 2.8-3.0 | 17-20 |
 | uzu 0.7.19 Mirai-M, own speculator | 5.4-5.8 / 2.3-2.6 | ~13.4 |
 | uzu 0.7.11 Mirai-S, own speculator | 5.6-5.7 / 2.3-2.5 | ~8.0 |
-| oMLX, DFlash2, block 4, adaptive (default) | 3.3-3.4 / 1.9 | ~18-20 |
+| oMLX 0.8.10rc1, DFlash2, block 4, adaptive, FP16 | 3.41–3.51 / 1.92–2.29 | 21.86 on code |
+| oMLX 0.8.6rc1, DFlash2, block 4, adaptive (default) | 3.3-3.4 / 1.9 | ~18-20 |
 | oMLX, the same with FP16 activations | 3.2-3.6 / 2.1 | ~20-21 |
 | oMLX, DFlash2, block 8, adaptive | 3.5-3.7 / 1.85 | ~15-21 |
 | oMLX, DFlash2, block 8, all rows verified | 5.22 / 2.44 | ~10 |
@@ -89,8 +91,9 @@ of each repetition (code, after a new document), the same two requests for every
 | uzu 0.7.11, Mirai-S | 301-309 | 43.0 / 40.6 | 20.8 / 19.6 |
 | llama.cpp, DFlash2, 3 tokens | 281 | 43.7 / 43.4 | 26.9 / 31.2 |
 | llama.cpp, no draft | 306 | 28.2 / 28.1 | 28.1 / 27.8 |
-| oMLX, FP16 activations | 368-398 | 52.8 / 59.9 | 34.5 / 38.1 |
-| oMLX | 309-311 | 41.3 / 52.3 | 34.4 / 34.8 |
+| [oMLX 0.8.10rc1, FP16](runs/omlx-0.8.10rc1/dflash_fp16_29k.json) | 474 | 68.1 / 73.7 | 47.2 / 47.4 |
+| oMLX 0.8.6rc1, FP16 activations | 368-398 | 52.8 / 59.9 | 34.5 / 38.1 |
+| oMLX 0.8.6rc1 | 309-311 | 41.3 / 52.3 | 34.4 / 34.8 |
 | Kapitsa | 229-240 | 29.3 / 35.4 | 24.2 / 29.8 |
 | Magnitude 0.3.59, DFlash2 selected | 249-252 | 28.3 / 25.2 | 13.3 / 14.5 |
 | Magnitude 0.3.59, MTP selected | 240-246 | 9.6 / 11.2 | 11.6 / 8.7 |
@@ -105,7 +108,9 @@ of each repetition (code, after a new document), the same two requests for every
 | Strata 0.2.38, DFlash2 | 310-331 | 28.0 / 29.4 | 22.4 / 22.0 |
 
 Each repetition asks for code, then for prose with the same document in front. llama.cpp reused the
-document for the second question (first token in ~1 s), and so did oMLX (~3 s); uzu reuses a prefix only when the new prompt
+document for the second question (first token in ~1 s), and so did oMLX 0.8.6rc1 (~3 s).
+oMLX 0.8.10rc1 reused 28,672 tokens both times (1.85 and 2.13 s to the first token).
+uzu reuses a prefix only when the new prompt
 extends the previous one, so its second question prefilled cold, and so did Kapitsa's (its SSD prefix
 cache did not take it) and Magnitude 0.3.36's (~105 s to the first token both times).
 Magnitude 0.3.49 and 0.3.59 each reused 24,576 tokens in all six follow-up requests.
@@ -206,11 +211,17 @@ N6 led on short code and N2 on short prose. After the 29K document, N7 led on co
   ([Strata#10821](https://github.com/Niko1221/Strata/issues/10821)); with `STRATA_METAL_QSA_SCORE_T=0` all 7 were right, so the
   table's 0.2.38 rows use it. It is not what slows decode: one MTP start without it gave 28.4 / 22.0 (a browser was open when
   it began).
-- oMLX has the cheapest verify cycle here (18-21 per second) but drafts short: its default block of 4
+- With Chrome closed, oMLX 0.8.10rc1 reached 75.6 tok/s on code and 51.2 on prose. Each short
+  median pools six requests across [two](runs/omlx-0.8.10rc1/dflash_fp16.json)
+  [server starts](runs/omlx-0.8.10rc1/dflash_fp16_run2.json). Compared with 0.8.6rc1 at FP16,
+  prefill rose 19% at 5,880 tokens and 24% at 29K. The two cold 29K requests took 63.25 and
+  61.12 seconds to return the first token. The six short code answers took 75, 74, 73, 74, 74
+  and 75 verification cycles, according to the server logs.
+- On oMLX 0.8.6rc1, the default block of 4
   verifies at most 3 draft tokens, about 3.3 tokens per cycle on code against Splash's ~6. A block of 8
   does not help on this Mac: its adaptive controller still verifies 3-4 rows, and verifying all 8 halves
   the cycles per second (code 52.4, prose 24.9).
-- FP16 activations (oMLX's opt-in `activation_fp16_enabled`) add 22-27% to prefill and 11-18% to decode.
+- On 0.8.6rc1, FP16 activations (oMLX's opt-in `activation_fp16_enabled`) add 22-27% to prefill and 11-18% to decode.
   M1 and M2 have no native bfloat16 arithmetic, so a bf16 forward is emulated. The table keeps both rows
   because the option is off by default; nothing here checks whether FP16 changes answer quality.
 - At `--max-context 131072`, Splash 1.9.3-m1 gained 9.3% and 10.2% on prefill and 5.9% and 2.5% on
@@ -295,7 +306,8 @@ temperature 0, thinking off, the same prompts.
 | Strata 0.2.38 | Control 0.1.90 and Qwen4 engine 0.1.89 (Metal) from the signed feed; the same GGUF and MTP sidecar; draft `RadixArk/Qwen4-35B-A3B-Dflash2` @e2d5734. 0.2.38 rejects the draft pack it builds itself ([Strata#10718](https://github.com/Niko1221/Strata/issues/10718)), so the pack was made with 0.2.34's `dflash2_pack.py`, which gives the SHA-256 0.2.38 expects | as above with `--set STRATA_METAL_QSA_SCORE_T=0` and `--drafting mtp`, `dflash2` or `off`. Medians of 6 requests from two server starts with a draft, 3 from one start without. In [`runs/strata-0.2.38/`](runs/strata-0.2.38): `mtp_default.json` is without that setting, `mtp_engine0184.json` with engine 0.1.84 |
 | Strata 0.2.41 | Control 0.1.93, Qwen4 engine, UD-IQ4_XS GGUF | Same MTP flags as 0.2.38, including `--set STRATA_METAL_QSA_SCORE_T=0`. Medians of 3 requests from [one server start](runs/strata-0.2.41/mtp.json). |
 | Kapitsa | `nace-ai/Qwen4-35B-A3B-MLX-4bit` @cfe6918, its own MTP head (its GGUF import refuses the `qwen4exp` architecture, and it takes no block drafter for Qwen4) | `kapitsa serve --model nace-ai/Qwen4-35B-A3B-MLX-4bit@cfe6918... --context 128k --slots 1 --private`; request `reasoning_effort: none`; tokens per cycle from `usage.kapitsa.kflash.cycles` |
-| oMLX | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
+| [oMLX 0.8.10rc1](../../bench/run_omlx_0_8_10rc1.py) | Same target and draft revisions as 0.8.6rc1, MLX 0.33.0 with native kernels | `python3 bench/run_omlx_0_8_10rc1.py --run` uses FP16 activations, PLE on SSD, adaptive DFlash2 block 4 with draft quantization off, one concurrent request and memory guard off. The second start also runs 29K. |
+| oMLX 0.8.6rc1 | `mlx-community/Qwen4-35B-A3B-4bit-text` @a273992 (31.3 GB, affine 4-bit, group 64), draft `RadixArk/Qwen4-35B-A3B-Dflash2` @cb9d9b2; installed from the v0.8.6rc1 tag with its native kernels built | `omlx serve --model-dir <dir> --max-concurrent-requests 1 --memory-guard off`, model settings `dflash_enabled: true`, `dflash_draft_model: <draft dir>`, `qwen4_ple_ssd_offload: true`, and `activation_fp16_enabled: true` for the FP16 row; request `reasoning_effort: none`; tokens per cycle from its `MTP[n] finish` log lines. The default memory guard refused the model (it leaves room for other apps: 15.4 GB against the 20.1 GB needed) |
 | Magnitude | `unsloth/Qwen4-35B-A3B-GGUF` UD-IQ4_XS @3260a77, found in the Hugging Face cache; draft `magnitudedev/Qwen4-35B-A3B-GGUF` `Qwen4-35B-A3B-DFlash2-BF16.gguf` @8cc98e9 | `magnitude serve` (CLI, pinned to 0.3.36, 0.3.49 or 0.3.59), `magnitude memory set --ram-max 19G`, `magnitude models context <id> 32k`, `magnitude models drafter <id> <draft>`, `built-in` (MTP) or `none`; request `reasoning_effort: none` on `/inference/v1/chat/completions`; tokens per cycle as tokens / (tokens - accepted draft tokens) from `timings`. 0.3.36 used two starts with DFlash2 and without a draft, one with MTP. [0.3.49](runs/magnitude-0.3.49) and [0.3.59](runs/magnitude-0.3.59) used one load per setting, 3 requests per short metric. |
 
 Process memory: uzu 0.7.11 18.6-19.7 GB with Mirai-M, 13.6 GB with Mirai-S (its n-gram table stays on the

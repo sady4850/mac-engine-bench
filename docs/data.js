@@ -5,8 +5,8 @@ const DATA = [
   "name": "M1 Pro, 16-core GPU, 32 GB",
   "model": "Qwen4-35B-A3B",
   "date": "Measured 8 Dec 2026 – 01 Jan 2027",
-  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 · llama.cpp b13435 and b13842 · Strata 0.2.34, 0.2.38, 0.2.41 and 0.2.48 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
-  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, all Strata 0.2.48 modes, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49.",
+  "versions": "Splash 1.9.1-m1 and 1.9.3-m1 · uzu (mirai CLI) 0.7.11 and 0.7.19 · oMLX 0.8.6rc1 and 0.8.10rc1 · llama.cpp b13435 and b13842 · Strata 0.2.34, 0.2.38, 0.2.41 and 0.2.48 · Kapitsa 0.2.45 · Magnitude 0.3.36, 0.3.49 and 0.3.59 (19 GB cap)",
+  "note": "macOS 27.2.1, on AC. Medians of 3 requests (Splash, oMLX 0.8.10rc1, uzu 0.7.19, Strata 0.2.34 and 0.2.38 with a draft, all Strata 0.2.48 modes, Magnitude 0.3.36 with DFlash2 and without a draft: 6, two starts), 256 tokens out, temperature 0, thinking off. Speed only. Both Magnitude drafters participated in all six short answers per setting on 0.3.59 and none on 0.3.49.",
   "long_note": "Magnitude 0.3.49 released its drafters under memory pressure. On 0.3.59 both drafters participated in all four 29K answers per setting.",
   "rows": [
    {
@@ -83,7 +83,25 @@ const DATA = [
    },
    {
     "engine": "oMLX",
-    "detail": "MLX 4-bit, DFlash2, FP16 activations",
+    "detail": "0.8.10rc1, MLX 4-bit, DFlash2, FP16 activations",
+    "draft": "DFlash2",
+    "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+    "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "short": {
+     "code": 75.6,
+     "prose": 51.2,
+     "prefill1k": 400.0,
+     "prefill8k": 490.0
+    },
+    "long": {
+     "code": 70.9,
+     "prose": 47.3,
+     "prefill29k": 474.0
+    }
+   },
+   {
+    "engine": "oMLX",
+    "detail": "0.8.6rc1, MLX 4-bit, DFlash2, FP16 activations",
     "draft": "DFlash2",
     "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
     "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
@@ -101,7 +119,7 @@ const DATA = [
    },
    {
     "engine": "oMLX",
-    "detail": "MLX 4-bit, DFlash2 draft",
+    "detail": "0.8.6rc1, MLX 4-bit, DFlash2 draft",
     "draft": "DFlash2",
     "weights_repo": "mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
     "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",

@@ -1,0 +1,1269 @@
+{
+ "label": "oMLX 0.8.10rc1 FP16",
+ "url": "http://127.0.0.1:8093/v1/chat/completions",
+ "model": "Qwen4-35B-A3B-4bit-text",
+ "extra": {
+  "reasoning_effort": "none"
+ },
+ "meta": {
+  "utc": "2027-01-01T19:17:27+00:00",
+  "url": "http://127.0.0.1:8093/v1/chat/completions",
+  "model": "Qwen4-35B-A3B-4bit-text",
+  "extra": {
+   "reasoning_effort": "none"
+  },
+  "engine": "oMLX 0.8.10rc1 FP16 DFlash2 block 4",
+  "server_cmd": "~/Applications/omlx-0.8.10rc1/.venv/bin/omlx serve --base-path <run>/home --model-dir <run>/models --no-hf-cache --host 127.0.0.1 --port 8093 --max-concurrent-requests 1 --memory-guard off (mlx-community/Qwen4-35B-A3B-4bit-text@a273992c21ffb7ce7fdfd67c360a6497d5bb364f, RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7, PLE SSD, FP16, adaptive block 4, draft quantization off)",
+  "mac": "MacBookPro18,1",
+  "chip": "Apple M1 Pro",
+  "memory_bytes": "34359738368",
+  "macos": "27.2.1",
+  "macos_build": "26B131",
+  "power": "Now drawing from 'AC Power'",
+  "low_power_mode": false,
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+  "server_models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "Qwen4-35B-A3B-4bit-text",
+     "object": "model",
+     "created": 1798831047,
+     "owned_by": "omlx",
+     "model_type": "llm",
+     "max_model_len": 1048576
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "prompt_tokens": 773,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.9077124999967054,
+   "wall_s": 1.9081597499971394,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 411.4,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     1.9077,
+     1
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 773,
+    "completion_tokens": 1,
+    "total_tokens": 774,
+    "input_tokens": 773,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 1.88,
+    "time_to_first_visible_token": 1.9,
+    "total_time": 1.9,
+    "prompt_eval_duration": 1.88,
+    "generation_duration": 0.02,
+    "prompt_tokens_per_second": 411.4,
+    "generation_tokens_per_second": 44.27
+   },
+   "text": "#",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 774,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.9542113749994314,
+   "wall_s": 1.9547870000023977,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 402.16,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     1.9542,
+     1
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 774,
+    "completion_tokens": 1,
+    "total_tokens": 775,
+    "input_tokens": 774,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 1.92,
+    "time_to_first_visible_token": 1.95,
+    "total_time": 1.95,
+    "prompt_eval_duration": 1.92,
+    "generation_duration": 0.02,
+    "prompt_tokens_per_second": 402.16,
+    "generation_tokens_per_second": 43.99
+   },
+   "text": "#",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 773,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 1.9678356669974164,
+   "wall_s": 1.9684510419974686,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 398.74,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     1.9678,
+     2
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 773,
+    "completion_tokens": 1,
+    "total_tokens": 774,
+    "input_tokens": 773,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 1.94,
+    "time_to_first_visible_token": 1.96,
+    "total_time": 1.96,
+    "prompt_eval_duration": 1.94,
+    "generation_duration": 0.02,
+    "prompt_tokens_per_second": 398.74,
+    "generation_tokens_per_second": 41.95
+   },
+   "text": "##",
+   "group": "prefill 1K"
+  },
+  {
+   "prompt_tokens": 5881,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 11.972249792001094,
+   "wall_s": 11.972705042004236,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 493.48,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     11.9722,
+     2
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5881,
+    "completion_tokens": 1,
+    "total_tokens": 5882,
+    "input_tokens": 5881,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 11.92,
+    "time_to_first_visible_token": 11.96,
+    "total_time": 11.96,
+    "prompt_eval_duration": 11.92,
+    "generation_duration": 0.04,
+    "prompt_tokens_per_second": 493.48,
+    "generation_tokens_per_second": 23.99
+   },
+   "text": "**",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 5883,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 12.112027250004758,
+   "wall_s": 12.112568125005055,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 487.93,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     12.112,
+     1
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5883,
+    "completion_tokens": 1,
+    "total_tokens": 5884,
+    "input_tokens": 5883,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 12.06,
+    "time_to_first_visible_token": 12.1,
+    "total_time": 12.1,
+    "prompt_eval_duration": 12.06,
+    "generation_duration": 0.04,
+    "prompt_tokens_per_second": 487.93,
+    "generation_tokens_per_second": 24.32
+   },
+   "text": "#",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 5880,
+   "completion_tokens": 1,
+   "cached": 0,
+   "ttft_s": 11.668105249998916,
+   "wall_s": 11.668558165998547,
+   "load_s": null,
+   "decode_tok_s": null,
+   "server_prefill_tok_s": 506.37,
+   "finish_reason": "length",
+   "n_chunks": 1,
+   "chunks": [
+    [
+     11.6681,
+     3
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 5880,
+    "completion_tokens": 1,
+    "total_tokens": 5881,
+    "input_tokens": 5880,
+    "output_tokens": 1,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 11.61,
+    "time_to_first_visible_token": 11.65,
+    "total_time": 11.65,
+    "prompt_eval_duration": 11.61,
+    "generation_duration": 0.04,
+    "prompt_tokens_per_second": 506.37,
+    "generation_tokens_per_second": 24.04
+   },
+   "text": "The",
+   "group": "prefill 8K"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.11281604200485162,
+   "wall_s": 3.48911287500232,
+   "load_s": null,
+   "decode_tok_s": 75.53777434397742,
+   "server_prefill_tok_s": 47.26,
+   "finish_reason": "length",
+   "n_chunks": 25,
+   "chunks": [
+    [
+     0.1128,
+     3
+    ],
+    [
+     0.2729,
+     32
+    ],
+    [
+     0.4152,
+     31
+    ],
+    [
+     0.5491,
+     42
+    ],
+    [
+     0.6833,
+     33
+    ],
+    [
+     0.8203,
+     33
+    ],
+    [
+     0.9559,
+     31
+    ],
+    [
+     1.0923,
+     28
+    ],
+    [
+     1.2275,
+     42
+    ],
+    [
+     1.4093,
+     40
+    ],
+    [
+     1.5441,
+     53
+    ],
+    [
+     1.6794,
+     35
+    ],
+    [
+     1.8178,
+     50
+    ],
+    [
+     1.9555,
+     29
+    ],
+    [
+     2.0587,
+     37
+    ],
+    [
+     2.235,
+     50
+    ],
+    [
+     2.3753,
+     26
+    ],
+    [
+     2.5159,
+     40
+    ],
+    [
+     2.6323,
+     40
+    ],
+    [
+     2.7897,
+     35
+    ],
+    [
+     2.9271,
+     32
+    ],
+    [
+     3.0664,
+     43
+    ],
+    [
+     3.203,
+     51
+    ],
+    [
+     3.3405,
+     46
+    ],
+    [
+     3.4886,
+     33
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.11,
+    "time_to_first_visible_token": 0.11,
+    "total_time": 3.48,
+    "prompt_eval_duration": 0.11,
+    "generation_duration": 3.38,
+    "prompt_tokens_per_second": 47.26,
+    "generation_tokens_per_second": 75.81
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n  if (typeof minimumCount !== \"number\" || minimumCount < 1 || !Number.isInteger(minimumCount)) {\n    throw new TypeError(\"minimumCount must be a positive integer\");\n  }\n\n  const valuesBySite = new Map<string, number[]>();\n  const daysBySite = new Map<string, Set<string>>();\n\n  for (const point of dataPoints) {\n    if (typeof point.site !== \"string\" || typeof point.day !== \"string\" || typeof point.value !== \"number\") {\n      throw new TypeError(\"Each data point must have string 'site', string 'day', and number '",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.058743834000779316,
+   "wall_s": 3.42952337499446,
+   "load_s": null,
+   "decode_tok_s": 75.66014778528367,
+   "server_prefill_tok_s": 92.65,
+   "finish_reason": "length",
+   "n_chunks": 25,
+   "chunks": [
+    [
+     0.0587,
+     3
+    ],
+    [
+     0.1867,
+     30
+    ],
+    [
+     0.3637,
+     33
+    ],
+    [
+     0.4989,
+     42
+    ],
+    [
+     0.6331,
+     33
+    ],
+    [
+     0.7677,
+     33
+    ],
+    [
+     0.8932,
+     24
+    ],
+    [
+     1.0293,
+     34
+    ],
+    [
+     1.2115,
+     43
+    ],
+    [
+     1.3626,
+     28
+    ],
+    [
+     1.4966,
+     39
+    ],
+    [
+     1.6314,
+     53
+    ],
+    [
+     1.7662,
+     41
+    ],
+    [
+     1.9025,
+     26
+    ],
+    [
+     2.0376,
+     47
+    ],
+    [
+     2.1789,
+     54
+    ],
+    [
+     2.3191,
+     28
+    ],
+    [
+     2.5068,
+     44
+    ],
+    [
+     2.6419,
+     40
+    ],
+    [
+     2.7779,
+     42
+    ],
+    [
+     2.9151,
+     42
+    ],
+    [
+     3.0526,
+     49
+    ],
+    [
+     3.1886,
+     49
+    ],
+    [
+     3.3289,
+     29
+    ],
+    [
+     3.4291,
+     29
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.05,
+    "time_to_first_visible_token": 0.05,
+    "total_time": 3.43,
+    "prompt_eval_duration": 0.05,
+    "generation_duration": 3.37,
+    "prompt_tokens_per_second": 92.65,
+    "generation_tokens_per_second": 75.93
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n  if (typeof minimumCount !== \"number\" || minimumCount < 1 || !Number.isInteger(minimumCount)) {\n    throw new TypeError(\"minimumCount must be a positive integer\");\n  }\n\n  const valuesBySite = new Map<string, number[]>();\n  const daysBySite = new Map<string, Set<string>>();\n\n  for (const point of dataPoints) {\n    if (typeof point.site !== \"string\" || typeof point.day !== \"string\" || typeof point.value !== \"number\") {\n      throw new TypeError(\"Each data point must have string 'site', string 'day', and number '",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 366,
+   "completion_tokens": 256,
+   "cached": 361,
+   "ttft_s": 0.05819233300280757,
+   "wall_s": 3.4347912079974776,
+   "load_s": null,
+   "decode_tok_s": 75.53304856464025,
+   "server_prefill_tok_s": 93.45,
+   "finish_reason": "length",
+   "n_chunks": 25,
+   "chunks": [
+    [
+     0.0582,
+     3
+    ],
+    [
+     0.1861,
+     30
+    ],
+    [
+     0.3636,
+     33
+    ],
+    [
+     0.499,
+     42
+    ],
+    [
+     0.6332,
+     33
+    ],
+    [
+     0.7678,
+     33
+    ],
+    [
+     0.9061,
+     23
+    ],
+    [
+     1.0426,
+     35
+    ],
+    [
+     1.2249,
+     43
+    ],
+    [
+     1.4066,
+     40
+    ],
+    [
+     1.5411,
+     53
+    ],
+    [
+     1.6767,
+     35
+    ],
+    [
+     1.8076,
+     50
+    ],
+    [
+     1.9425,
+     9
+    ],
+    [
+     2.0825,
+     47
+    ],
+    [
+     2.2276,
+     54
+    ],
+    [
+     2.3302,
+     22
+    ],
+    [
+     2.4679,
+     36
+    ],
+    [
+     2.6046,
+     47
+    ],
+    [
+     2.7403,
+     40
+    ],
+    [
+     2.8782,
+     34
+    ],
+    [
+     3.016,
+     43
+    ],
+    [
+     3.1513,
+     51
+    ],
+    [
+     3.2886,
+     46
+    ],
+    [
+     3.4342,
+     33
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 366,
+    "completion_tokens": 256,
+    "total_tokens": 622,
+    "input_tokens": 366,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 361
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.05,
+    "time_to_first_visible_token": 0.05,
+    "total_time": 3.43,
+    "prompt_eval_duration": 0.05,
+    "generation_duration": 3.38,
+    "prompt_tokens_per_second": 93.45,
+    "generation_tokens_per_second": 75.8
+   },
+   "text": "```typescript\ninterface DataPoint {\n  day: string;\n  site: string;\n  value: number;\n}\n\ninterface SiteSummary {\n  site: string;\n  days: number;\n  count: number;\n  mean: number;\n  low: number;\n  high: number;\n}\n\nfunction groupSiteData(\n  dataPoints: DataPoint[],\n  minimumCount: number\n): SiteSummary[] {\n  if (!Array.isArray(dataPoints)) {\n    throw new TypeError(\"dataPoints must be an array\");\n  }\n  if (typeof minimumCount !== \"number\" || minimumCount < 1 || !Number.isInteger(minimumCount)) {\n    throw new TypeError(\"minimumCount must be a positive integer\");\n  }\n\n  const valuesBySite = new Map<string, number[]>();\n  const daysBySite = new Map<string, Set<string>>();\n\n  for (const point of dataPoints) {\n    if (typeof point.site !== \"string\" || typeof point.day !== \"string\" || typeof point.value !== \"number\") {\n      throw new TypeError(\"Each data point must have string 'site', string 'day', and number '",
+   "group": "code"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.05627266599913128,
+   "wall_s": 5.054284582998662,
+   "load_s": null,
+   "decode_tok_s": 51.02450238442488,
+   "server_prefill_tok_s": 95.76,
+   "finish_reason": "length",
+   "n_chunks": 38,
+   "chunks": [
+    [
+     0.0563,
+     1
+    ],
+    [
+     0.2247,
+     26
+    ],
+    [
+     0.3581,
+     42
+    ],
+    [
+     0.4977,
+     28
+    ],
+    [
+     0.681,
+     25
+    ],
+    [
+     0.816,
+     36
+    ],
+    [
+     1.0001,
+     43
+    ],
+    [
+     1.1371,
+     43
+    ],
+    [
+     1.2742,
+     32
+    ],
+    [
+     1.4093,
+     50
+    ],
+    [
+     1.5492,
+     37
+    ],
+    [
+     1.7316,
+     39
+    ],
+    [
+     1.8683,
+     31
+    ],
+    [
+     2.0049,
+     46
+    ],
+    [
+     2.1421,
+     49
+    ],
+    [
+     2.326,
+     33
+    ],
+    [
+     2.4645,
+     29
+    ],
+    [
+     2.6474,
+     46
+    ],
+    [
+     2.7777,
+     28
+    ],
+    [
+     2.9125,
+     34
+    ],
+    [
+     3.0403,
+     53
+    ],
+    [
+     3.187,
+     24
+    ],
+    [
+     3.2902,
+     20
+    ],
+    [
+     3.4176,
+     33
+    ],
+    [
+     3.5297,
+     20
+    ],
+    [
+     3.6335,
+     30
+    ],
+    [
+     3.7684,
+     38
+    ],
+    [
+     3.938,
+     35
+    ],
+    [
+     4.0396,
+     35
+    ],
+    [
+     4.1453,
+     19
+    ],
+    [
+     4.3116,
+     56
+    ],
+    [
+     4.4173,
+     42
+    ],
+    [
+     4.5221,
+     41
+    ],
+    [
+     4.6582,
+     40
+    ],
+    [
+     4.7929,
+     40
+    ],
+    [
+     4.8958,
+     43
+    ],
+    [
+     4.9994,
+     27
+    ],
+    [
+     5.0539,
+     17
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.05,
+    "time_to_first_visible_token": 0.05,
+    "total_time": 5.05,
+    "prompt_eval_duration": 0.05,
+    "generation_duration": 5.0,
+    "prompt_tokens_per_second": 95.76,
+    "generation_tokens_per_second": 51.21
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array. Ideally, each key maps to a unique slot, but this isn't always possible. When two different keys produce the same index, a collision occurs, and the hash map must employ a strategy to resolve it.\n\nThe most common approach is called separate chaining. In this method, each slot in the array holds a reference to a linked list (or another container). When a collision happens, the new key-value pair is simply appended to the list at that slot. To retrieve a value, the hash map computes the index, then walks through the linked list at that position, comparing keys until it finds a match. This approach is straightforward and handles an arbitrary number of keys per slot, though it degrades toward linear search if too many keys pile up in the same bucket.\n\nThe alternative is open addressing, where every entry lives directly in the array itself. When a collision occurs, the hash map probes for the next available slot using a predefined sequence. Common probing strategies include linear probing, which checks the next consecutive index; quadratic probing, which increases the step size with each attempt; and double hashing, which uses a second hash function to determine the step size. Open addressing",
+   "group": "prose"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.056889833002060186,
+   "wall_s": 4.987680958001874,
+   "load_s": null,
+   "decode_tok_s": 51.72083674635158,
+   "server_prefill_tok_s": 94.24,
+   "finish_reason": "length",
+   "n_chunks": 38,
+   "chunks": [
+    [
+     0.0569,
+     1
+    ],
+    [
+     0.2286,
+     26
+    ],
+    [
+     0.361,
+     42
+    ],
+    [
+     0.5008,
+     28
+    ],
+    [
+     0.6715,
+     25
+    ],
+    [
+     0.7996,
+     36
+    ],
+    [
+     0.9641,
+     43
+    ],
+    [
+     1.1189,
+     36
+    ],
+    [
+     1.2534,
+     39
+    ],
+    [
+     1.3892,
+     50
+    ],
+    [
+     1.5269,
+     37
+    ],
+    [
+     1.7088,
+     39
+    ],
+    [
+     1.8474,
+     31
+    ],
+    [
+     1.9791,
+     46
+    ],
+    [
+     2.1074,
+     49
+    ],
+    [
+     2.2904,
+     33
+    ],
+    [
+     2.4289,
+     29
+    ],
+    [
+     2.612,
+     46
+    ],
+    [
+     2.7488,
+     39
+    ],
+    [
+     2.8522,
+     23
+    ],
+    [
+     2.9791,
+     53
+    ],
+    [
+     3.1279,
+     24
+    ],
+    [
+     3.2301,
+     20
+    ],
+    [
+     3.3575,
+     33
+    ],
+    [
+     3.4708,
+     20
+    ],
+    [
+     3.5744,
+     30
+    ],
+    [
+     3.7091,
+     38
+    ],
+    [
+     3.8789,
+     35
+    ],
+    [
+     3.9801,
+     35
+    ],
+    [
+     4.0842,
+     19
+    ],
+    [
+     4.249,
+     56
+    ],
+    [
+     4.3542,
+     42
+    ],
+    [
+     4.4587,
+     41
+    ],
+    [
+     4.595,
+     40
+    ],
+    [
+     4.7277,
+     40
+    ],
+    [
+     4.8297,
+     43
+    ],
+    [
+     4.9332,
+     27
+    ],
+    [
+     4.9872,
+     17
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.05,
+    "time_to_first_visible_token": 0.05,
+    "total_time": 4.98,
+    "prompt_eval_duration": 0.05,
+    "generation_duration": 4.93,
+    "prompt_tokens_per_second": 94.24,
+    "generation_tokens_per_second": 51.91
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array. Ideally, each key maps to a unique slot, but this isn't always possible. When two different keys produce the same index, a collision occurs, and the hash map must employ a strategy to resolve it.\n\nThe most common approach is called separate chaining. In this method, each slot in the array holds a reference to a linked list (or another container). When a collision happens, the new key-value pair is simply appended to the list at that slot. To retrieve a value, the hash map computes the index, then walks through the linked list at that position, comparing keys until it finds a match. This approach is straightforward and handles an arbitrary number of keys per slot, though it degrades toward linear search if too many keys pile up in the same bucket.\n\nThe alternative is open addressing, where every entry lives directly in the array itself. When a collision occurs, the hash map probes for the next available slot using a predefined sequence. Common probing strategies include linear probing, which checks the next consecutive index; quadratic probing, which increases the step size with each attempt; and double hashing, which uses a second hash function to determine the step size. Open addressing",
+   "group": "prose"
+  },
+  {
+   "prompt_tokens": 43,
+   "completion_tokens": 256,
+   "cached": 38,
+   "ttft_s": 0.05712504200346302,
+   "wall_s": 5.027405792003265,
+   "load_s": null,
+   "decode_tok_s": 51.309443838598305,
+   "server_prefill_tok_s": 94.01,
+   "finish_reason": "length",
+   "n_chunks": 39,
+   "chunks": [
+    [
+     0.0571,
+     1
+    ],
+    [
+     0.2287,
+     26
+    ],
+    [
+     0.3621,
+     42
+    ],
+    [
+     0.5,
+     28
+    ],
+    [
+     0.6813,
+     33
+    ],
+    [
+     0.8044,
+     30
+    ],
+    [
+     0.9512,
+     41
+    ],
+    [
+     1.0538,
+     24
+    ],
+    [
+     1.1567,
+     24
+    ],
+    [
+     1.2817,
+     27
+    ],
+    [
+     1.4122,
+     41
+    ],
+    [
+     1.5488,
+     46
+    ],
+    [
+     1.7315,
+     39
+    ],
+    [
+     1.8564,
+     31
+    ],
+    [
+     1.987,
+     45
+    ],
+    [
+     2.1699,
+     50
+    ],
+    [
+     2.3536,
+     33
+    ],
+    [
+     2.4786,
+     29
+    ],
+    [
+     2.6124,
+     41
+    ],
+    [
+     2.7789,
+     44
+    ],
+    [
+     2.8828,
+     23
+    ],
+    [
+     3.0094,
+     53
+    ],
+    [
+     3.1557,
+     24
+    ],
+    [
+     3.2588,
+     20
+    ],
+    [
+     3.386,
+     33
+    ],
+    [
+     3.4976,
+     20
+    ],
+    [
+     3.6012,
+     30
+    ],
+    [
+     3.7359,
+     38
+    ],
+    [
+     3.9062,
+     35
+    ],
+    [
+     4.0084,
+     35
+    ],
+    [
+     4.1137,
+     19
+    ],
+    [
+     4.2698,
+     56
+    ],
+    [
+     4.3735,
+     42
+    ],
+    [
+     4.4773,
+     41
+    ],
+    [
+     4.6137,
+     40
+    ],
+    [
+     4.7471,
+     40
+    ],
+    [
+     4.8494,
+     43
+    ],
+    [
+     4.9816,
+     27
+    ],
+    [
+     5.027,
+     17
+    ]
+   ],
+   "server_timings": {},
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 256,
+    "total_tokens": 299,
+    "input_tokens": 43,
+    "output_tokens": 256,
+    "prompt_tokens_details": {
+     "cached_tokens": 38
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "time_to_first_token": 0.05,
+    "time_to_first_visible_token": 0.05,
+    "total_time": 5.02,
+    "prompt_eval_duration": 0.05,
+    "generation_duration": 4.97,
+    "prompt_tokens_per_second": 94.01,
+    "generation_tokens_per_second": 51.5
+   },
+   "text": "A hash map stores key-value pairs by using a hash function to compute an index into an underlying array. Ideally, each key maps to a unique slot, but this isn't always possible. When two different keys produce the same index, a collision occurs, and the hash map must employ a strategy to resolve it.\n\nThe most common approach is called separate chaining. In this method, each slot in the array holds a reference to a linked list (or another container). When a collision happens, the new key-value pair is simply appended to the list at that slot. To retrieve a value, the hash map computes the index, then walks through the linked list at that position, comparing keys until it finds a match. This approach is straightforward and handles an arbitrary number of keys per slot, though it degrades toward linear search if too many keys pile up in the same bucket.\n\nThe alternative is open addressing, where every entry lives directly in the array itself. When a collision occurs, the hash map probes for the next available slot using a predefined sequence. Common probing strategies include linear probing, which checks the next consecutive index; quadratic probing, which increases the step size with each attempt; and double hashing, which uses a second hash function to determine the step size. Open addressing",
+   "group": "prose"
+  }
+ ]
+}
